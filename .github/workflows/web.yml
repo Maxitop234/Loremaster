@@ -17,7 +17,17 @@ jobs:
     outputs:
       scaffolded: ${{ steps.check.outputs.scaffolded }}
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout cannot fetch from SHA-256 repositories yet, so clone directly.
+      # On pull requests this tests the head branch, not GitHub's merge commit.
+      - name: Checkout (SHA-256 repository)
+        working-directory: .
+        env:
+          REF: ${{ github.head_ref || github.ref_name }}
+          TOKEN: ${{ github.token }}
+        run: |
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $auth" clone --depth 1 --branch "$REF" \
+            "https://github.com/${{ github.repository }}.git" .
       - id: check
         run: |
           if [ -f apps/web/composer.json ]; then echo "scaffolded=true" >> "$GITHUB_OUTPUT"; else echo "scaffolded=false" >> "$GITHUB_OUTPUT"; echo "apps/web not scaffolded yet, skipping."; fi
@@ -48,7 +58,17 @@ jobs:
       DB_USERNAME: loremaster
       DB_PASSWORD: secret
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout cannot fetch from SHA-256 repositories yet, so clone directly.
+      # On pull requests this tests the head branch, not GitHub's merge commit.
+      - name: Checkout (SHA-256 repository)
+        working-directory: .
+        env:
+          REF: ${{ github.head_ref || github.ref_name }}
+          TOKEN: ${{ github.token }}
+        run: |
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $auth" clone --depth 1 --branch "$REF" \
+            "https://github.com/${{ github.repository }}.git" .
       - uses: shivammathur/setup-php@v2
         with:
           php-version: "8.4"

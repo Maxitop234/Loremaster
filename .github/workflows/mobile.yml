@@ -18,7 +18,17 @@ jobs:
       app: ${{ steps.check.outputs.app }}
       converter: ${{ steps.check.outputs.converter }}
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout cannot fetch from SHA-256 repositories yet, so clone directly.
+      # On pull requests this tests the head branch, not GitHub's merge commit.
+      - name: Checkout (SHA-256 repository)
+        working-directory: .
+        env:
+          REF: ${{ github.head_ref || github.ref_name }}
+          TOKEN: ${{ github.token }}
+        run: |
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $auth" clone --depth 1 --branch "$REF" \
+            "https://github.com/${{ github.repository }}.git" .
       - id: check
         run: |
           [ -f apps/mobile/pubspec.yaml ] && echo "app=true" >> "$GITHUB_OUTPUT" || echo "app=false" >> "$GITHUB_OUTPUT"
@@ -32,7 +42,17 @@ jobs:
       run:
         working-directory: packages/tiptap_converter
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout cannot fetch from SHA-256 repositories yet, so clone directly.
+      # On pull requests this tests the head branch, not GitHub's merge commit.
+      - name: Checkout (SHA-256 repository)
+        working-directory: .
+        env:
+          REF: ${{ github.head_ref || github.ref_name }}
+          TOKEN: ${{ github.token }}
+        run: |
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $auth" clone --depth 1 --branch "$REF" \
+            "https://github.com/${{ github.repository }}.git" .
       - uses: dart-lang/setup-dart@v1
       - run: dart pub get
       - run: dart format --output=none --set-exit-if-changed .
@@ -48,7 +68,17 @@ jobs:
       run:
         working-directory: apps/mobile
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout cannot fetch from SHA-256 repositories yet, so clone directly.
+      # On pull requests this tests the head branch, not GitHub's merge commit.
+      - name: Checkout (SHA-256 repository)
+        working-directory: .
+        env:
+          REF: ${{ github.head_ref || github.ref_name }}
+          TOKEN: ${{ github.token }}
+        run: |
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $auth" clone --depth 1 --branch "$REF" \
+            "https://github.com/${{ github.repository }}.git" .
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
