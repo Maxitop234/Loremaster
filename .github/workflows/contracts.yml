@@ -1,0 +1,34 @@
+name: contracts
+
+on:
+  push:
+    branches: [main]
+    paths: ["contracts/**", ".github/workflows/contracts.yml"]
+  pull_request:
+    paths: ["contracts/**", ".github/workflows/contracts.yml"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout cannot fetch from SHA-256 repositories yet, so clone directly.
+      # On pull requests this tests the head branch, not GitHub's merge commit.
+      - name: Checkout (SHA-256 repository)
+        working-directory: .
+        env:
+          REF: ${{ github.head_ref || github.ref_name }}
+          TOKEN: ${{ github.token }}
+        run: |
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $auth" clone --depth 1 --branch "$REF" \
+            "https://github.com/${{ github.repository }}.git" .
+      - name: Fixtures are valid JSON
+        run: |
+          shopt -s nullglob
+          for f in contracts/tiptap/fixtures/*.json; do
+            python3 -m json.tool "$f" > /dev/null || { echo "Invalid JSON: $f"; exit 1; }
+          done
+      - name: Lint OpenAPI spec
+        if: hashFiles('contracts/openapi/v1.yaml') != ''
+        run: npx --yes @redocly/cli@latest lint contracts/openapi/v1.yaml
+# Drift check (regenerate spec from apps/web and diff) is added in Phase 2.

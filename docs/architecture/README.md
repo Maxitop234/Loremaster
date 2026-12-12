@@ -1,0 +1,9 @@
+# Architecture
+
+Design documents that describe how the system works (ADRs record *why*).
+
+Planned:
+
+- `erd.md`: entity-relationship diagram and indexing strategy (Phase 1)
+- `rich-text-pipeline.md`: TipTap JSON storage, `content_text` and mention extraction (Phase 1)
+- `api-v1.md` and `sync-protocol.md`: REST contract and offline delta sync (Phase 2)
