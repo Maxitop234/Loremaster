@@ -1,0 +1,63 @@
+name: mobile
+
+on:
+  push:
+    branches: [main]
+    paths: ["apps/mobile/**", "packages/**", "contracts/**", ".github/workflows/mobile.yml"]
+  pull_request:
+    paths: ["apps/mobile/**", "packages/**", "contracts/**", ".github/workflows/mobile.yml"]
+
+concurrency:
+  group: mobile-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      app: ${{ steps.check.outputs.app }}
+      converter: ${{ steps.check.outputs.converter }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        run: |
+          [ -f apps/mobile/pubspec.yaml ] && echo "app=true" >> "$GITHUB_OUTPUT" || echo "app=false" >> "$GITHUB_OUTPUT"
+          [ -f packages/tiptap_converter/pubspec.yaml ] && echo "converter=true" >> "$GITHUB_OUTPUT" || echo "converter=false" >> "$GITHUB_OUTPUT"
+
+  converter:
+    needs: detect
+    if: needs.detect.outputs.converter == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/tiptap_converter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+      - run: dart pub get
+      - run: dart format --output=none --set-exit-if-changed .
+      - run: dart analyze
+      - name: Round-trip tests against contracts/tiptap/fixtures
+        run: dart test
+
+  app:
+    needs: detect
+    if: needs.detect.outputs.app == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Generated code is up to date
+        run: |
+          dart run build_runner build --delete-conflicting-outputs
+          git diff --exit-code
+        if: hashFiles('apps/mobile/build.yaml') != ''
+      - run: flutter analyze
+      - run: flutter test

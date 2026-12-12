@@ -1,0 +1,24 @@
+name: contracts
+
+on:
+  push:
+    branches: [main]
+    paths: ["contracts/**", ".github/workflows/contracts.yml"]
+  pull_request:
+    paths: ["contracts/**", ".github/workflows/contracts.yml"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fixtures are valid JSON
+        run: |
+          shopt -s nullglob
+          for f in contracts/tiptap/fixtures/*.json; do
+            python3 -m json.tool "$f" > /dev/null || { echo "Invalid JSON: $f"; exit 1; }
+          done
+      - name: Lint OpenAPI spec
+        if: hashFiles('contracts/openapi/v1.yaml') != ''
+        run: npx --yes @redocly/cli@latest lint contracts/openapi/v1.yaml
+# Drift check (regenerate spec from apps/web and diff) is added in Phase 2.
