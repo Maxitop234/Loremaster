@@ -1,0 +1,18 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
+
+# Generated files: collapsed in diffs, excluded from language stats
+contracts/openapi/*.yaml linguist-generated=true
+**/*.g.dart linguist-generated=true
+**/*.freezed.dart linguist-generated=true
+**/*.drift.dart linguist-generated=true
+apps/mobile/lib/core/api/generated/** linguist-generated=true
