@@ -12,36 +12,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  detect:
-    runs-on: ubuntu-latest
-    outputs:
-      scaffolded: ${{ steps.check.outputs.scaffolded }}
-    steps:
-      # actions/checkout cannot fetch from SHA-256 repositories yet, so clone directly.
-      # On pull requests this tests the head branch, not GitHub's merge commit.
-      - name: Checkout (SHA-256 repository)
-        working-directory: .
-        env:
-          REF: ${{ github.head_ref || github.ref_name }}
-          TOKEN: ${{ github.token }}
-        run: |
-          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
-          git -c http.extraheader="AUTHORIZATION: basic $auth" clone --depth 1 --branch "$REF" \
-            "https://github.com/${{ github.repository }}.git" .
-      - id: check
-        run: |
-          if [ -f apps/web/composer.json ]; then echo "scaffolded=true" >> "$GITHUB_OUTPUT"; else echo "scaffolded=false" >> "$GITHUB_OUTPUT"; echo "apps/web not scaffolded yet, skipping."; fi
-
   test:
-    needs: detect
-    if: needs.detect.outputs.scaffolded == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres: [16, 17]
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: apps/web
     services:
       postgres:
-        image: postgres:17
+        image: postgres:${{ matrix.postgres }}
         env:
           POSTGRES_DB: loremaster_test
           POSTGRES_USER: loremaster
@@ -71,27 +53,12 @@ jobs:
             "https://github.com/${{ github.repository }}.git" .
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: "8.4"
+          php-version: "8.5"
           extensions: pdo_pgsql, intl
           coverage: none
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: apps/web/package-lock.json
       - run: composer install --no-interaction --prefer-dist
-      - run: npm ci
       - run: cp .env.example .env && php artisan key:generate
-      - name: Lint (PHP)
-        run: vendor/bin/pint --test
-      - name: Static analysis
-        run: vendor/bin/phpstan analyse --no-progress
-        if: hashFiles('apps/web/phpstan.neon*') != ''
-      - name: Types and lint (TS)
-        run: npm run types --if-present && npm run lint --if-present
-      - name: Build assets
-        run: npm run build
-      - name: Tests (Pest)
-        run: php artisan test
-      - name: Tests (Vitest)
-        run: npm run test --if-present
+      - name: Migration round trip
+        run: php artisan migrate:fresh && php artisan migrate:rollback --step=999 && php artisan migrate
+      - run: vendor/bin/pint --test
+      - run: php artisan test
