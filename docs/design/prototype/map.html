@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map | Loremaster</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="lore.js"></script>
+<script defer src="interface.js"></script>
+</head>
+<body class="web" id="map">
+<aside>
+<a class="logo" href="index.html"><span class="brand"><svg aria-hidden="true" viewBox="0 0 36 36"><path d="M2 9v20c6-2 10-1 16 3 6-4 10-5 16-3V9M7 5v19q6-1 11 4 5-5 11-4V5Q23 5 18 10 13 5 7 5Z"/><path d="M18 10v17M11 11l3 2m8 0 3-2"/></svg>Loremaster</span></a>
+<a class="switch row" data-switch href="empty.html"><img class="" src="art/sea.webp" alt=""><strong>The Glass Sea</strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></a>
+<button class="row search" data-search><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5"/></svg>Search<kbd>Ctrl K</kbd></button>
+<nav><a href="home.html" class="row "><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z"/></svg>World home</a>
+<a href="entity.html?kind=All" class="row "><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6V20"/></svg>Entities</a>
+<a href="graph.html" class="row "><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M10 8l-4 7m8-7 4 7M8 18h8"/></svg>Relationships</a>
+<a href="map.html" class="row selected" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5 9 2l6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg>Map</a>
+<a href="time.html" class="row "><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h11m4 0h3M3 12h3m4 0h11M3 18h11m4 0h3M16 4v4m-8 2v4m8 2v4"/></svg>Timeline</a>
+</nav>
+<section>
+<h3>Browse by kind</h3><a href="entity.html?kind=Character" class="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-1c0-8 16-8 16 0v1"/></svg>Characters<span>2</span></a>
+<a href="entity.html?kind=Location" class="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>Locations<span>5</span></a>
+<a href="entity.html?kind=Faction" class="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 22V4q4-3 8 0t7 0v10q-3 3-7 0t-8 0"/></svg>Factions<span>3</span></a>
+<a href="entity.html?kind=Event" class="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v15H3ZM3 10h18M8 3v5m8-5v5M8 15h2m4 0h2"/></svg>Events<span>2</span></a>
+<a href="entity.html?kind=Item" class="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 10 6-10 6L2 8Zm10 6v9l-10 5-10-5V8m10 6v8"/></svg>Items<span>1</span></a>
+</section>
+<section>
+<h3>Pinned</h3><a href="entity.html" class="row"><img class="thumb" src="art/iria.webp" alt="">Iria Vale</a>
+<a href="#port" data-peek="port" class="row"><img class="thumb" src="art/port.webp" alt="">Vesper Quay</a>
+<a href="#fleet" data-peek="fleet" class="row"><img class="thumb" src="art/fleet.webp" alt="">Red Fleet</a>
+</section>
+<footer class="row"><span class="avatar">ML</span>Mara Lin<button class="theme icon" aria-label="Switch theme"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button>
+</footer>
+</aside>
+<main class="visual">
+<header class="row"><a href="home.html">The Glass Sea</a><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg><strong>Map</strong>
+<div class="actions row"><strong>Inner islands</strong></div>
+</header>
+<div class="atlas">
+<div class="sea"><img class="chart" src="art/chart.webp" alt="Islands of the Glass Sea"><svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M18 24Q15 35 27 42T36 55C45 75 44 46 59 54" vector-effect="non-scaling-stroke"/></svg>
+<button class="marker " data-pin="gate" aria-label="Salt Gate" style="left:18%;top:24%"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></button>
+<button class="marker " data-pin="needle" aria-label="Needle Isle" style="left:36%;top:55%"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></button>
+<button class="marker port" data-pin="port" aria-label="Vesper Quay" style="left:59%;top:54%"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></button>
+<button class="marker " data-pin="deep" aria-label="Deepwell" style="left:71%;top:73%"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></button>
+<button class="marker " data-pin="hollow" aria-label="The Hollow" style="left:82%;top:32%"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></button></div>
+ <details open class="layer"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>Map layers</summary>
+<label><input type="checkbox" data-layer="town" checked>Ports</label>
+<label><input type="checkbox" data-layer="wild" checked>Landmarks</label>
+<label><input type="checkbox" data-layer="route" checked>Fleet route</label>
+</details>
+<div class="zoom">
+<button aria-label="Zoom in" data-zoom="1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button aria-label="Zoom out" data-zoom="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
+ <div class="popover" hidden>
+<button class="icon" aria-label="Close" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
+<div></div></div></div>
+</main>
+
+<dialog id="peek" aria-labelledby="peek-title">
+<button class="icon" aria-label="Close" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
+<div></div>
+</dialog>
+<dialog id="create" aria-label="Create entity">
+<button class="icon" aria-label="Close" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
+<h2>Create entity</h2>
+<form>
+<label>Name<input required maxlength="70" name="title" placeholder="Entity name"></label>
+<label>Kind<select name="kind"><option>Character</option><option>Location</option><option>Faction</option><option>Event</option><option>Item</option><option>Custom</option><option>Species</option><option>System</option></select></label>
+<button class="primary">Create entity</button>
+</form>
+</dialog>
+<div role="status" class="toast" hidden></div>
+</body></html>

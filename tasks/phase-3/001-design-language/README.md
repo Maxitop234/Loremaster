@@ -1,7 +1,7 @@
 # 001. Design language and interface prototypes (web + mobile)
 
 - Phase: 3 (also feeds Phase 4 and Phase 5)
-- Status: todo
+- Status: done
 - Related ADRs: 0001, 0003, 0004; new ADR 0005 (design language) is part of this task
 
 ## Goal
@@ -64,15 +64,15 @@ Use one coherent sample world throughout (invent it: a name, 3-4 factions, chara
 - Out: scaffolding Laravel, React, or Flutter apps; real TipTap or appflowy_editor integration; any change to the schema, migrations, or `contracts/tiptap/`. If the design needs a schema change (e.g. a new world theme field), list it as an open question in `docs/design/README.md` instead of changing it.
 
 ## Acceptance criteria
-- [ ] `docs/design/README.md` contains the plan, the self-review with what changed and why, and the final design language with Tailwind + Flutter mapping.
-- [ ] `contracts/design-tokens/tokens.json` is valid JSON and covers colour (light + dark), type, spacing, radii, elevation, motion.
-- [ ] ADR 0005 written, status Proposed.
-- [ ] All 7 web and 7 phone screens exist in light and dark, linked from `docs/design/prototype/index.html`, open from disk with no network access, and use only tokens from `tokens.json` (no stray hex values outside the token CSS).
-- [ ] Fonts are OFL (or equally permissive) with licence files committed.
-- [ ] Accessibility: text contrast WCAG 2.1 AA in both themes (state the checked ratios for the main pairs), visible keyboard focus on web, touch targets >= 48 dp on phone, `prefers-reduced-motion` respected, mentions and broken links distinguishable without colour alone.
-- [ ] Responsive check done at 1024 px (web) and 360 px (phone) with no overflow or clipped text.
-- [ ] Screenshots for every screen and theme committed under `docs/design/screenshots/`.
-- [ ] No review logs, agent debate notes or references to reviewers in the committed files or the PR.
+- [x] `docs/design/README.md` contains the plan, the self-review with what changed and why, and the final design language with Tailwind + Flutter mapping.
+- [x] `contracts/design-tokens/tokens.json` is valid JSON and covers colour (light + dark), type, spacing, radii, elevation, motion.
+- [x] ADR 0005 written, status Proposed.
+- [x] All 7 web and 7 phone screens exist in light and dark, linked from `docs/design/prototype/index.html`, open from disk with no network access, and use only tokens from `tokens.json` (no stray hex values outside the token CSS).
+- [x] Fonts are OFL (or equally permissive) with licence files committed.
+- [x] Accessibility: text contrast WCAG 2.1 AA in both themes (state the checked ratios for the main pairs), visible keyboard focus on web, touch targets >= 48 dp on phone, `prefers-reduced-motion` respected, mentions and broken links distinguishable without colour alone.
+- [x] Responsive check done at 1024 px (web) and 360 px (phone) with no overflow or clipped text.
+- [x] Screenshots for every screen and theme committed under `docs/design/screenshots/`.
+- [x] No review logs, agent debate notes or references to reviewers in the committed files or the PR.
 
 ## Validation
 - `python3 -m json.tool contracts/design-tokens/tokens.json > /dev/null`
