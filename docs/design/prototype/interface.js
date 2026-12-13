@@ -187,7 +187,26 @@ if (page === "capture") $(".capture").onsubmit = e => {
   $(".capture button").textContent = "Saved on this phone";
   $(".capture button").disabled = true;
 };
-if (page === "sync") $("[data-sync]").onclick = () => notify("Still offline. Reconnect to sync your edits.");
+if (page === "sync" && params.get("online") === "1") {
+  $(".offline").hidden = true;
+  $(".online").hidden = false;
+  $("#sync-reason").hidden = true;
+  const sync = $("[data-sync]");
+  sync.removeAttribute("aria-describedby");
+  sync.disabled = false;
+  sync.onclick = () => {
+    sync.disabled = true;
+    sync.textContent = "Syncing…";
+    setTimeout(() => {
+      $(".online").hidden = true;
+      $("#queue").hidden = true;
+      $("#pending").textContent = "No pending changes";
+      $("#last-sync").textContent = "Just now";
+      sync.textContent = "Synced";
+      notify("Both changes synced.");
+    }, 900);
+  };
+}
 all("[data-event]").forEach(el => el.onclick = () => {
   all("[data-event]").forEach(button => button.ariaPressed = String(el === button));
   all(".event-detail").forEach(card => card.hidden = card.id !== "event-" + el.dataset.event);

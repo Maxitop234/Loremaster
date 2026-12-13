@@ -51,9 +51,41 @@ Keep the paired brackets a writer types. A live name carries two close strokes a
 
 Open [the screen index](prototype/index.html) from disk. The sun or moon switches the theme and carries it into linked views. Use Ctrl+K or Cmd+K in the workspace. Search for “glass”, follow a source from Iria's entry or open the missing Ninth Bell. Select an event to read it, drag a zoomed map or tap a pin. On phone, tap Capture, enter text, then tap Save idea. The direct capture link shows a note in progress. This is a static study. Creation, saving and sync are illustrated interactions with no backing store. Reloading restores the sample data.
 
-The [screenshots](screenshots/) use Chromium at twice the logical resolution, including separate empty-world and empty-search frames. The filenames follow the index links and end in `-light` or `-dark`. The extra `entity-blocks`, `read-sources` and `atlas-location` frames show the lower manuscript, incoming references and a tapped pin.
+The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the phone at 390 × 844. Playwright captures both in Chromium at twice the logical resolution. Lossy WebP at quality 82 keeps the full set small enough to browse offline.
+
+<details>
+<summary>Browse the screenshots by screen and theme</summary>
+
+| Screen | Light | Dark |
+| --- | --- | --- |
+| Screen index | [Light](screenshots/index-light.webp) | [Dark](screenshots/index-dark.webp) |
+| World home | [Light](screenshots/home-light.webp) | [Dark](screenshots/home-dark.webp) |
+| Entity page | [Light](screenshots/entity-light.webp) | [Dark](screenshots/entity-dark.webp) |
+| Lower manuscript | [Light](screenshots/entity-blocks-light.webp) | [Dark](screenshots/entity-blocks-dark.webp) |
+| Command palette | [Light](screenshots/palette-light.webp) | [Dark](screenshots/palette-dark.webp) |
+| Relationships | [Light](screenshots/graph-light.webp) | [Dark](screenshots/graph-dark.webp) |
+| Map | [Light](screenshots/map-light.webp) | [Dark](screenshots/map-dark.webp) |
+| Timeline | [Light](screenshots/time-light.webp) | [Dark](screenshots/time-dark.webp) |
+| New world | [Light](screenshots/empty-light.webp) | [Dark](screenshots/empty-dark.webp) |
+| Empty search | [Light](screenshots/no-results-light.webp) | [Dark](screenshots/no-results-dark.webp) |
+| Phone worlds | [Light](screenshots/worlds-light.webp) | [Dark](screenshots/worlds-dark.webp) |
+| Entity list | [Light](screenshots/list-light.webp) | [Dark](screenshots/list-dark.webp) |
+| Read entity | [Light](screenshots/read-light.webp) | [Dark](screenshots/read-dark.webp) |
+| Incoming references | [Light](screenshots/read-sources-light.webp) | [Dark](screenshots/read-sources-dark.webp) |
+| Edit entity | [Light](screenshots/edit-light.webp) | [Dark](screenshots/edit-dark.webp) |
+| Mention suggestions | [Light](screenshots/edit-mention-light.webp) | [Dark](screenshots/edit-mention-dark.webp) |
+| Preserved blocks | [Light](screenshots/edit-blocks-light.webp) | [Dark](screenshots/edit-blocks-dark.webp) |
+| Quick capture | [Light](screenshots/capture-light.webp) | [Dark](screenshots/capture-dark.webp) |
+| Offline | [Light](screenshots/sync-light.webp) | [Dark](screenshots/sync-dark.webp) |
+| Back online | [Light](screenshots/sync-online-light.webp) | [Dark](screenshots/sync-online-dark.webp) |
+| Phone map | [Light](screenshots/atlas-light.webp) | [Dark](screenshots/atlas-dark.webp) |
+| Selected location | [Light](screenshots/atlas-location-light.webp) | [Dark](screenshots/atlas-location-dark.webp) |
+
+</details>
 
 In the first captures, a map layer covered a western pin at 1024, the handset's inline hit areas opened gaps in paragraphs and incoming sources were hard to discover below the fold. The final layout puts the layer key at bottom left, centres each 48 dp link on a reading line and offers a source count at the top of the phone. Direction marks clarify who taught whom in the graph. Removed the home page's saved indicator because nothing there is editable.
+
+On the phone, docking six writing controls above the keyboard keeps them within reach as the manuscript scrolls. Type `[[` or tap Mention to [search local names](prototype/edit.html?mention=1) with the insertion point still visible. Labelled fields make the Pilot details editable in place, while distinct icons help writers recognise each preserved web block. [Offline](prototype/sync.html), a note below the disabled Sync now button tells writers they need a connection. [Back online](prototype/sync.html?online=1), the button becomes available and the queue stays visible until sync finishes.
 
 ## Implementation language
 
@@ -127,6 +159,8 @@ Read the JSON once during each client build. Resolve group types and brace refer
 | elevation, motion | Extend boxShadow with a reference to the active shadow. Map duration keys to transitionDuration and provide motion-reduce variants. | Emit BoxShadow and Duration values. Use zero duration when reduced motion is enabled. |
 
 Attach a typed `ThemeExtension<LoreTheme>` to both themes for mention, broken, offline, warning, success, sync, kind pairs, tints, shadows and geometry outside Material's scheme. Implement copyWith for world overrides and lerp for theme transitions. Read it with `Theme.of(context).extension<LoreTheme>()`. Keep semantic colours intact when a world changes.
+
+For phone editing, let `Scaffold` resize its body for the keyboard. Stack an `Expanded` manuscript list, a height-limited suggestions list and a bottom `SafeArea` in a `Column`. Give each of the six actions an equal share of the row and at least 48 × 48 dp. Keep the document selection while searching, then insert the chosen mention and return focus to the text.
 
 ### Open questions
 

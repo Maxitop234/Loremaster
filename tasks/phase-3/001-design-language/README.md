@@ -54,7 +54,7 @@ The owner's brief, in their words: "design a banger interface for this system bo
     6. Offline and sync states: offline banner/indicator, pending changes, a sync conflict notice (last-write-wins, so it is informational).
     7. Map view (view-only, pin tap opens the location).
   - Light and dark theme for every screen (toggle in the prototype is fine).
-- `docs/design/screenshots/`: PNG of every screen in both themes, rendered with Playwright at deviceScaleFactor 2.
+- `docs/design/screenshots/`: lossy WebP of every screen in both themes, rendered with Playwright at deviceScaleFactor 2. Keep the set under 8 MB.
 
 ## Content
 Use one coherent sample world throughout (invent it: a name, 3-4 factions, characters, places, an era/calendar, a map) so screens feel real. No lorem ipsum, no "Character 1". Write UI copy from the user's view: plain verbs, sentence case, buttons that say exactly what happens ("Create entity", "Link to…", "Sync now"), the same name for an action through the whole flow, errors that say what happened and how to fix it.

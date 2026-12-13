@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>Edit entity | Loremaster</title>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="style.css">
 <script defer src="lore.js"></script>
 <script defer src="interface.js"></script>
+<script defer src="edit.js"></script>
 </head>
 <body class="phone" id="edit">
 <main>
@@ -15,6 +16,11 @@
 </header>
 <div class="scroll">
 <h1>Iria Vale</h1>
+<div class="fields" role="group" aria-label="Pilot template fields">
+<label>Home port<input name="home_port" value="Vesper Quay"></label>
+<label>Allegiance<input name="allegiance" value="Red Fleet"></label>
+<label>Born<input name="born" value="8 Drift, 34 AS" aria-description="Tide calendar date"></label>
+</div>
 <article class="story">
 <h2>The ninth note</h2>
 <p>Iria can hear a coastline before she sees it. At sixteen, she guided the last ship out of <a class="mention" href="#port" data-peek="port">Vesper Quay</a> by listening to the bells beneath the harbour.</p>
@@ -24,14 +30,30 @@
 </article>
 <div class="fallback"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3ZM12 4v16"/></svg>
 <div><strong>Two columns (read only)</strong><span>Preserved here. Edit this block on the web.</span></div></div>
-<div class="fallback"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3ZM12 4v16"/></svg>
+<div class="fallback"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5l6 5-6 5ZM14 7h7m-7 6h7M4 20h17"/></svg>
 <div><strong>Toggle (read only)</strong><span>Preserved here. Edit this block on the web.</span></div></div>
-<div class="fallback"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3ZM12 4v16"/></svg>
+<div class="fallback"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20v-7h3v7Zm7 0V4h3v16Zm7 0V9h3v11Z"/></svg>
 <div><strong>Stat block (read only)</strong><span>Preserved here. Edit this block on the web.</span></div></div>
-<div class="fallback"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3ZM12 4v16"/></svg>
+<div class="fallback"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3ZM3 9h18M3 14h18M9 9v11"/></svg>
 <div><strong>Table (read only)</strong><span>Preserved here. Edit this block on the web.</span></div></div>
-<div class="fallback"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3ZM12 4v16"/></svg>
+<div class="fallback"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h15v14H6ZM3 7v14h14M6 14l5-5 4 4 2-2 4 4M16 7h.5"/></svg>
 <div><strong>Gallery (read only)</strong><span>Preserved here. Edit this block on the web.</span></div></div></div>
+<section id="mentions" aria-label="Insert mention" hidden>
+<div class="row">
+<label class="find"><span aria-hidden="true">[[</span><input aria-label="Find an entity to mention" placeholder="Find an entity" autocomplete="off"></label>
+<button class="icon" aria-label="Close suggestions"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
+</div>
+<div id="suggestions" aria-live="polite"></div>
+</section>
+<div class="format" role="group" aria-label="Writing controls">
+<button data-block="heading"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4v16M19 4v16M5 12h14"/></svg>Heading</button>
+<button data-block="list"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h1m-1 6h1m-1 6h1M9 6h12M9 12h12M9 18h12"/></svg>List</button>
+<button data-block="quote"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 6H3v7h4q0 3-3 5 6-1 6-7Zm11 0h-7v7h4q0 3-3 5 6-1 6-7Z"/></svg>Quote</button>
+<button data-block="callout"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v13l-5 5H4Zm11 18v-5h5M8 8h8m-8 4h5"/></svg>Callout</button>
+<button id="add-image"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3ZM3 16l6-6 5 5 3-3 4 4M16 8h.5"/></svg>Image</button>
+<button id="add-mention" aria-label="Insert mention" aria-controls="mentions" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4H3v16h3M11 4H8v16h3M13 12h9m-4.5-4.5v9"/></svg>Mention</button>
+</div>
+<input type="file" accept="image/*" hidden id="image-file">
 </main>
 
 <dialog id="peek" aria-labelledby="peek-title">

@@ -40,7 +40,8 @@ kbd,.tags span {font:var(--weight-medium) var(--t-13)/var(--l-20) var(--family-u
 .cover {width:100%;height:clamp(176px,16vw,252px);border-radius:var(--r-image)}
 .index main {max-width:1060px;padding:var(--s-24) var(--s-32);margin:auto}
 .index header {margin-bottom:var(--s-24)}
-.index h1 {margin:var(--s-20) 0 var(--s-28)}
+.index h1 {margin:var(--s-16) 0 var(--s-20)}
+.index .cover {max-height:212px}
 .directory,.columns {display:grid;grid-template-columns:1fr 1fr;gap:var(--s-48)}
 .directory h2 {margin-bottom:var(--s-12)}
 .directory a {display:flex;align-items:center;justify-content:space-between;padding:var(--s-12) var(--s-4);border-top:1px solid var(--line);border-radius:0}
@@ -285,14 +286,45 @@ input::placeholder,textarea::placeholder {opacity:1;color:var(--secondary)}
 .phone .refs {margin-top:var(--s-24)}
 .fallback {background:var(--ground);margin:var(--s-16) 0}
 .fallback span {color:var(--secondary)}
+/* Keep the sheet and writing controls above the keyboard as the viewport shrinks. */
+.fields {display:grid;gap:var(--s-12);margin-bottom:var(--s-28)}
+.fields label {display:grid;grid-template-columns:var(--s-96) 1fr;align-items:center;color:var(--secondary);font-size:var(--t-14)}
+.fields input {width:100%;padding:0 var(--s-12);font-size:var(--t-16);color:var(--text);border:1px solid var(--control);border-radius:var(--r-control)}
+#edit .story {overflow-wrap:anywhere;caret-color:var(--accent)}
+#edit .story [contenteditable=true] {min-height:var(--s-48)}
+#edit .story>h2 {display:block;margin:0;padding:var(--s-8) 0}
+#edit .story img {width:100%;margin-bottom:var(--s-16);border-radius:var(--r-control)}
+#edit .story .list {display:list-item;margin-left:var(--s-24)}
+#edit .story .quote {border-left:3px solid var(--accent);padding-left:var(--s-16)}
+#edit .story [data-hint]:empty::before {content:attr(data-hint);color:var(--secondary)}
+.format {display:flex;flex:none;padding:var(--s-6) var(--s-8) max(var(--s-6),env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--raised)}
+.format button {flex:1;flex-direction:column;gap:var(--s-4);min-height:var(--s-56);font-size:var(--t-12);line-height:var(--l-16)}
+.format svg {width:var(--s-24);height:var(--s-24)}
+#add-mention,.draft-mention {color:var(--mention)}
+#add-mention[aria-expanded=true],.draft-mention {background:var(--tint)}
+.draft-mention,#mentions .find span {font:var(--weight-bold) var(--t-18)/var(--l-24) var(--family-ui);letter-spacing:-.08em}
+.draft-mention {padding-inline:var(--s-4);border-right:2px solid;scroll-margin-block:var(--s-24)}
+#mentions {display:flex;flex-direction:column;max-height:44dvh;background:var(--raised);border-top:1px solid var(--line);padding:var(--s-20) var(--s-12) var(--s-12) var(--s-20)}
+#mentions .find {flex:1;min-width:0;color:var(--mention);border:1px solid var(--control)}
+#mentions .find:focus-within {border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+#mentions input {outline:none}
+#suggestions {margin-top:var(--s-8);max-height:calc(3 * var(--s-56));overflow:auto;overscroll-behavior:contain}
+#suggestions button {justify-content:start;width:100%;gap:var(--s-12);min-height:var(--s-56);padding:var(--s-6) var(--s-8)}
+#suggestions button:focus-visible {outline-offset:-3px}
+#suggestions small {margin-left:auto;font-size:var(--t-14);font-weight:var(--weight-regular)}
 .capture>.row {font-weight:var(--weight-semi);margin-bottom:var(--s-24)}
 .capture textarea {font:var(--weight-regular) var(--t-18)/var(--l-30) var(--family-book);resize:none;min-height:224px}
 .capture .quiet {font-size:var(--t-14);margin:var(--s-24) 0;color:var(--secondary)}
 .notice {margin:var(--s-16) 0 var(--s-24)}
 .offline {background:var(--warning);color:var(--offline)}
+.online {color:var(--accent)}
 .conflict {background:var(--lilac);color:var(--sync)}
 .conflict a {display:flex;align-items:center;font-weight:var(--weight-bold)}
 #sync .primary {margin:var(--s-12) 0 var(--s-24)}
+#sync .primary:disabled {background:var(--ground);color:var(--secondary);box-shadow:none;outline:none;cursor:default}
+#sync .primary[aria-describedby] {margin-bottom:var(--s-4)}
+#sync-reason {text-align:center;font-size:var(--t-14);margin-bottom:var(--s-16)}
+#sync .notice {margin-bottom:var(--s-16)}
 #sync h2 {margin-bottom:var(--s-8)}
 #sync .entry {padding:var(--s-10) 0}
 #atlas .scroll {padding:0;display:flex}
@@ -334,7 +366,6 @@ input::placeholder,textarea::placeholder {opacity:1;color:var(--secondary)}
 aside .row[aria-current] {color:var(--accent)}
 .map-focus:focus-visible,.marker:focus-visible {outline-color:var(--pin);box-shadow:0 0 0 6px var(--paper)}
 [contenteditable=true]:focus-visible {background:var(--ground);outline-offset:4px}
-#edit .story>h2 {display:block}
 @media(max-width:1180px) {
  .network>span {font-size:var(--t-12);padding:var(--s-4) var(--s-6)}
  .network .thumb {width:64px;height:64px}
