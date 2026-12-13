@@ -1,0 +1,29 @@
+{
+  "description": "entityMention: resolved mentions, a repeated mention, and an unresolved [[Name]] typed before the entity exists",
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "paragraph",
+        "content": [
+          { "type": "entityMention", "attrs": { "entityId": "0193b8e2-7c1a-7c3e-9a51-2f4d0c6b8e11", "label": "Morwen" } },
+          { "type": "text", "text": " drowned the harbour of " },
+          { "type": "entityMention", "attrs": { "entityId": "0193b8e2-7c1a-7c3e-9a51-2f4d0c6b8e12", "label": "Port Ys" } },
+          { "type": "text", "text": "; the priests of " },
+          { "type": "entityMention", "attrs": { "entityId": "0193b8e2-7c1a-7c3e-9a51-2f4d0c6b8e11", "label": "the Pale Lady" } },
+          { "type": "text", "text": " blamed the " },
+          { "type": "entityMention", "attrs": { "entityId": null, "label": "Kraken" } },
+          { "type": "text", "text": "." }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "text": "Morwen drowned the harbour of Port Ys; the priests of the Pale Lady blamed the Kraken.",
+    "mentions": [
+      { "entityId": "0193b8e2-7c1a-7c3e-9a51-2f4d0c6b8e11", "label": "Morwen", "occurrences": 2 },
+      { "entityId": "0193b8e2-7c1a-7c3e-9a51-2f4d0c6b8e12", "label": "Port Ys", "occurrences": 1 },
+      { "entityId": null, "label": "Kraken", "occurrences": 1 }
+    ]
+  }
+}
