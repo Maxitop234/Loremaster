@@ -40,7 +40,7 @@ An inline atom node created by typing `[[` in the editor and picking (or naming)
 | Attribute | Type | Required | Meaning |
 |-----------|------|----------|---------|
 | `entityId` | UUID string or `null` | yes (may be `null`) | Target entity in the same world. `null` = unresolved mention of an entity that does not exist yet (`[[Name]]` typed before the entity was created). |
-| `label` | non-empty string | yes | Text shown for the mention, as written when it was inserted. Display text and fallback when the target is missing; also the name used to resolve an unresolved mention. |
+| `label` | non-empty string | yes | Text shown for the mention, as written when it was inserted. Display text and fallback when the target is missing; also the name used to resolve an unresolved mention, against entity titles first and then aliases (ADR 0004 A8). |
 
 Rules:
 

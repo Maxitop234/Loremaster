@@ -112,6 +112,7 @@ erDiagram
         jsonb fields
         uuid cover_media_id FK
         bool is_private
+        text_array mention_keys "generated title + aliases"
         tsvector search_vector "generated"
     }
     entity_mentions {
@@ -254,7 +255,7 @@ Chains are transitive (template → custom entity → its relationships; calenda
 | `world_invitations` | Pending invitations by e-mail; only the SHA-256 of the token is stored. |
 | `media` | Uploaded files (covers, map images, overlays, gallery). Metadata only; the file is on a filesystem disk. |
 | `entity_templates` | Typed field definitions for custom kinds (`base_kind = 'custom'`) or extra fields for a core kind. A template in use cannot be deleted (ADR 0004 A4). |
-| `entities` | All lore entities. `kind` is one of `character, location, faction, item, species, system, event, custom`; custom requires a template. TipTap JSON, extracted text, field values, tags, aliases, parent (nesting), privacy flag, generated search vector. |
+| `entities` | All lore entities. `kind` is one of `character, location, faction, item, species, system, event, custom`; custom requires a template. TipTap JSON, extracted text, field values, tags, aliases, parent (nesting), privacy flag (`is_private`: keep off the public wiki; everything else is published when the world is public), generated mention keys (title + aliases) and search vector. |
 | `entity_mentions` | Backlink index extracted from `entityMention` nodes; nullable target = unresolved mention. Reconciled as a diff on save (A7); resolution merges (A8). |
 | `relationship_types` | Per-world edge types (family, alliance, rivalry...), directed or not, with inverse wording. |
 | `entity_relationships` | Graph edges between two entities of the world, with label, description and optional calendar time span. |
@@ -291,7 +292,8 @@ Chains are transitive (template → custom entity → its relationships; calenda
 | `entity_templates_world_name_unique (world_id, lower(name))` live | Unique template names per world. |
 | `entities_world_slug_unique (world_id, slug)` live | Entity URL lookup; unique live slugs. |
 | `entities_world_kind_title_index (world_id, kind, lower(title))` live | Sidebar: entities of a kind, alphabetical. |
-| `entities_world_title_lower_index (world_id, lower(title))` live | Resolve `[[Name]]` to an entity; mention auto-resolution on create/rename; A–Z across kinds. |
+| `entities_world_title_lower_index (world_id, lower(title))` live | Title lookups; A–Z across kinds. |
+| `entities_mention_keys_index` GIN live | Resolve `[[Name]]` by title or alias (`mention_keys @> ARRAY[key]`); auto-resolution on create, rename, alias change (A8). |
 | `entities_search_vector_index` GIN live | Cmd+K and full-text search over title, aliases, tags, summary, fields, body. |
 | `entities_title_trgm_index` GIN `gin_trgm_ops` live | As-you-type `title ILIKE '%q%'`, `similarity()` typo tolerance. |
 | `entities_tags_index` GIN live | Tag filter `tags @> ARRAY['war']`, tag cloud. |

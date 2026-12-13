@@ -44,6 +44,20 @@ return new class extends Migration
         // text[] has no Blueprint type.
         DB::statement("ALTER TABLE entities ADD COLUMN aliases text[] NOT NULL DEFAULT '{}', ADD COLUMN tags text[] NOT NULL DEFAULT '{}'");
 
+        // Names a [[mention]] can resolve to: the title and every alias, normalised
+        // like entity_mentions.target_key (lower(btrim())). Owner decision
+        // 2026-12-13: aliases resolve mentions (ADR 0004 A8). CREATE OR REPLACE
+        // because migrate:fresh drops tables but not functions.
+        DB::statement(<<<'SQL'
+            CREATE OR REPLACE FUNCTION lm_mention_keys(title text, aliases text[]) RETURNS text[]
+            LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
+                SELECT coalesce(array_agg(DISTINCT k ORDER BY k), '{}')
+                FROM (SELECT lower(btrim(n)) AS k FROM unnest(array_prepend(title, aliases)) AS n) s
+                WHERE k <> ''
+            $$
+        SQL);
+        DB::statement('ALTER TABLE entities ADD COLUMN mention_keys text[] GENERATED ALWAYS AS (lm_mention_keys(title, aliases)) STORED');
+
         // 'simple' config: no stemming or stop words, which suits invented proper
         // nouns. content_text is capped so a huge document can never exceed the
         // 1 MB tsvector limit and make the row unsaveable.
@@ -88,6 +102,8 @@ return new class extends Migration
         DB::statement("CREATE INDEX entities_world_kind_title_index ON entities (world_id, kind, lower(title)) {$live}");
         // Mention resolution: [[Name]] -> entity with that title (case-insensitive).
         DB::statement("CREATE INDEX entities_world_title_lower_index ON entities (world_id, lower(title)) {$live}");
+        // Mention resolution by title or alias: mention_keys @> ARRAY[target_key].
+        DB::statement("CREATE INDEX entities_mention_keys_index ON entities USING gin (mention_keys) {$live}");
         // Full-text search (Cmd+K, body text).
         DB::statement("CREATE INDEX entities_search_vector_index ON entities USING gin (search_vector) {$live}");
         // Fuzzy / substring title match (Cmd+K as-you-type, typo tolerance).
@@ -115,5 +131,6 @@ return new class extends Migration
         DB::statement('DROP TRIGGER IF EXISTS entity_templates_cascade_to_entities_on_insert ON entity_templates');
         DB::statement('DROP TRIGGER IF EXISTS entity_templates_cascade_to_entities_on_update ON entity_templates');
         Schema::dropIfExists('entities');
+        DB::statement('DROP FUNCTION IF EXISTS lm_mention_keys(text, text[])');
     }
 };
