@@ -10,29 +10,33 @@
     ["Tag", entries.flatMap(entry => entry.tags), "M3 3h9l10 10-9 9L3 12ZM8 8h.1"],
     ["Allegiance", entries.map(entry => entry.fields.Allegiance).filter(Boolean), kinds.Faction[1]]
   ];
+  const shelfNames = {
+    Character: "Characters", Location: "Locations", Faction: "Factions", Event: "Events",
+    Item: "Items", Species: "Species", System: "Systems", Custom: "Custom entries"
+  };
   $("#browser").innerHTML = `
     <div class="filters">
-      <label class="find">${searchIcon}<input type="search" aria-label="Find entities" placeholder="Find entities"></label>
-      ${filters.map(([label, values, icon]) => `
+      <label class="find">${searchIcon}<input type="search" aria-label="Find entities" placeholder="${phone ? "Find entities" : "Search entries or filter by kind, tag or allegiance"}"></label>
+      ${phone ? filters.map(([label, values, icon]) => `
         <label class="facet">${symbol(icon)}${label}${chevron}
           <select aria-label="Filter by ${label.toLowerCase()}">
             <option value="">${label === "Allegiance" ? "Any allegiance" : "All " + label.toLowerCase() + "s"}</option>
             ${[...new Set(values)].sort().map(value => `<option>${value}</option>`).join("")}
           </select>
-        </label>`).join("")}
+        </label>`).join("") : '<div class="suggestions" role="group" aria-label="Suggested filters"></div>'}
     </div>
     <div class="result-bar">
       <span id="count" role="status"></span>
       <div class="applied"></div>
-      <label class="sort">${symbol("M6 4v16m-3-3 3 3 3-3M11 5h10m-10 6h7m-7 6h4")}
+      ${phone ? `<label class="sort">${symbol("M6 4v16m-3-3 3 3 3-3M11 5h10m-10 6h7m-7 6h4")}
         <select aria-label="Sort by">
           <option value="pins">Pinned first</option>
           <option value="recent">Recently edited</option>
           <option value="name">Name (A–Z)</option>
         </select>${chevron}
-      </label>
+      </label>` : ""}
     </div>
-    <div class="cards"></div>
+    <div class="${phone ? "cards" : "shelves"}"></div>
     <div class="no-cards" hidden>
       ${searchIcon}<h2>No matching entities</h2>
       <p></p><button class="primary">Clear all filters</button>
@@ -47,16 +51,17 @@
     </dialog>`;
 
   const query = $(".filters input");
-  const facets = all(".facet select");
+  const facets = phone ? all(".facet select") : filters.map(() => ({value: ""}));
   const [kind, tag, allegiance] = facets;
   const sort = $(".sort select");
-  const grid = $(".cards");
+  const grid = phone ? $(".cards") : $(".shelves");
+  const suggestions = $(".suggestions");
   const preview = $("#preview");
   const openPage = $("#preview .primary");
   const noCards = $(".no-cards");
-  if (params.has("kind")) kind.value = params.get("kind");
+  if (Object.hasOwn(kinds, params.get("kind"))) kind.value = params.get("kind");
   if (empty) {
-    $(".filters").hidden = $(".sort").hidden = true;
+    $(".filters").hidden = true;
     $(".no-cards h2").textContent = "No entities yet";
     $(".no-cards button").textContent = "Create entity";
     $(".no-cards button").dataset.create = "";
@@ -76,10 +81,42 @@
     const text = [name, entry.kind, summary, body, ...tags, ...Object.values(fields)].join(" ").toLowerCase();
     return query.value.trim().toLowerCase().split(/\s+/).every(word => text.includes(word));
   }
+  function cardMarkup(key) {
+    const entry = lore[key];
+    return `<button class="entity-card" data-key="${key}" aria-haspopup="dialog">
+      ${artwork(entry)}
+      <span class="card-name">${kindLabel(entry)}<strong>${entry.name}</strong></span>
+      <span class="card-summary">${entry.summary}</span>
+      ${tagList(entry)}
+    </button>`;
+  }
+
+  function suggestFilters() {
+    suggestions.replaceChildren();
+    const term = query.value.trim().toLowerCase();
+    if (!term) return;
+    filters.forEach(([label, values], index) => {
+      const facet = facets[index];
+      for (const value of new Set(values)) {
+        const name = facet === kind ? shelfNames[value] : value;
+        if (facet.value === value || !name.toLowerCase().includes(term)) continue;
+        const button = document.createElement("button");
+        button.textContent = facet === kind ? "Show only " + name : label + " · " + value;
+        button.onclick = () => {
+          facet.value = value;
+          query.value = "";
+          render();
+          query.focus();
+        };
+        suggestions.append(button);
+      }
+    });
+  }
+
   function render() {
     const results = empty ? [] : Object.keys(lore).filter(key => matches(lore[key]));
-    if (sort.value === "name") results.sort((a,b) => lore[a].name.localeCompare(lore[b].name));
-    if (sort.value === "recent") results.sort((a,b) => lore[b].edited.localeCompare(lore[a].edited));
+    if (sort?.value === "name") results.sort((a,b) => lore[a].name.localeCompare(lore[b].name));
+    if (sort?.value === "recent") results.sort((a,b) => lore[b].edited.localeCompare(lore[a].edited));
 
     $("#count").textContent = results.length + (results.length === 1 ? " entity" : " entities");
     $(".applied").replaceChildren();
@@ -91,28 +128,31 @@
       chip.onclick = () => {
         select.value = "";
         render();
-        select.focus();
+        (phone ? select : query).focus();
       };
       $(".applied").append(chip);
     }
 
-    grid.innerHTML = results.map(key => {
-      const entry = lore[key];
-      return `<button class="entity-card" data-key="${key}" aria-haspopup="dialog">
-        ${artwork(entry)}
-        <span class="card-name">${kindLabel(entry)}<strong>${entry.name}</strong></span>
-        <span class="card-summary">${entry.summary}</span>
-        ${tagList(entry)}
-      </button>`;
-    }).join("");
+    if (phone) {
+      grid.innerHTML = results.map(cardMarkup).join("");
+    } else {
+      // Filtering preserves lore order, including the pins at the front of each kind.
+      grid.innerHTML = Object.entries(shelfNames).map(([type, heading]) => {
+        const keys = results.filter(key => lore[key].kind === type);
+        return keys.length ? `<section><h2>${heading}</h2>
+          <div class="cards">${keys.map(cardMarkup).join("")}</div></section>` : "";
+      }).join("");
+      $(".result-bar").hidden = !query.value.trim() && !facets.some(filter => filter.value);
+      suggestFilters();
+    }
     noCards.hidden = !!results.length;
     if (!results.length) {
       // Suggest a single change only if it will bring back at least one card.
       const hints = [
         [query, "clearing the search"],
-        [kind, "switching to All kinds"],
+        [kind, phone ? "switching to All kinds" : "removing the kind filter"],
         [tag, "removing the " + tag.value + " tag"],
-        [allegiance, "choosing Any allegiance"]
+        [allegiance, phone ? "choosing Any allegiance" : "removing the allegiance filter"]
       ].filter(([control]) => control.value && entries.some(entry => matches(entry, control)))
         .map(([, hint]) => hint);
       let message = "Clear the filters and try a broader search.";
@@ -121,7 +161,7 @@
     }
   }
   query.oninput = render;
-  for (const select of [...facets, sort]) select.onchange = render;
+  if (phone) for (const select of [...facets, sort]) select.onchange = render;
   if (!empty) $(".no-cards button").onclick = () => {
     query.value = "";
     for (const select of facets) select.value = "";
@@ -131,15 +171,32 @@
   query.onkeydown = e => {
     if (e.key !== "ArrowDown" && e.key !== "Enter") return;
     e.preventDefault();
-    grid.firstElementChild?.focus();
+    const first = e.key === "ArrowDown" && suggestions?.firstElementChild;
+    (first || grid.querySelector(".entity-card"))?.focus();
   };
-  grid.onkeydown = e => {
-    const cards = Array.from(grid.children);
-    const columns = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
-    const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-columns, ArrowDown:columns}[e.key];
+  if (suggestions) suggestions.onkeydown = e => {
+    if (e.key === "Escape") return query.focus();
+    const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
     if (!step) return;
     e.preventDefault();
-    cards[cards.indexOf(e.target) + step]?.focus();
+    const next = step < 0 ? e.target.previousElementSibling : e.target.nextElementSibling;
+    (next || (step < 0 ? query : grid.querySelector(".entity-card")))?.focus();
+  };
+  grid.onkeydown = e => {
+    const cards = all(".entity-card");
+    const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const index = cards.indexOf(e.target);
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      cards[index + step]?.focus();
+      return;
+    }
+    // Use rendered rows so wrapping and short shelves both work.
+    const rows = [...new Set(cards.map(card => card.offsetTop))];
+    const top = rows[rows.indexOf(e.target.offsetTop) + step];
+    const distance = card => Math.abs(card.offsetLeft - e.target.offsetLeft);
+    cards.filter(card => card.offsetTop === top).sort((a,b) => distance(a) - distance(b))[0]?.focus();
   };
 
   preview.onkeydown = e => {

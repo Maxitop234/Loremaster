@@ -451,6 +451,21 @@ input::placeholder,textarea::placeholder {opacity:1;color:var(--secondary)}
 .sort svg {position:absolute;pointer-events:none}
 .sort svg:last-of-type {right:0}
 .sort:hover {color:var(--accent)}
+#entities .filters {max-width:560px;flex-direction:column;align-items:stretch}
+.suggestions {display:flex;flex-wrap:wrap;gap:var(--s-8)}
+.suggestions:empty {display:none}
+.suggestions button {padding:var(--s-6) var(--s-12);color:var(--accent);border:1px solid currentColor;font-size:var(--t-14)}
+.shelves section {margin-top:var(--s-28)}
+.shelves h2 {margin-bottom:var(--s-14);gap:var(--s-16)}
+.shelves h2::after {content:"";height:1px;background:var(--line);flex:1}
+#entities span.card-art {
+ background:
+   repeating-radial-gradient(ellipse at 12% 120%,transparent 0 9px,color-mix(in srgb,currentColor 14%,transparent) 10px,transparent 11px 14px),
+   linear-gradient(125deg,var(--fill),var(--tint))
+}
+#entities span.card-art svg {
+ width:72px;height:72px;padding:var(--s-16);border-radius:50%;background:var(--fill)
+}
 #browser option {background:var(--raised);color:var(--text)}
 .cards {display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:var(--s-20)}
 .entity-card {

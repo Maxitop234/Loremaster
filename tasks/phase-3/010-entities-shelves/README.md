@@ -1,7 +1,7 @@
 # 010. Entities as shelves, not a CRM list
 
 - Phase: 3 (prototype)
-- Status: todo
+- Status: done
 - Related ADRs: 0005; UI/UX review finding 3 (high), part 1 of 4
 
 ## Goal
@@ -18,11 +18,11 @@ The web Entities page (`entities.html`, `browser.js`) reads like a CRM list: ful
 - Out: other screens. Use task 009 kind tokens if already landed.
 
 ## Acceptance criteria
-- [ ] No filter dropdowns or permanent count on first load; entries grouped into kind shelves with serif headings.
-- [ ] Search and kind/tag/allegiance filtering still work, filters show as removable tokens, and the no-results state still offers recovery.
-- [ ] Keyboard: arrows move across cards and shelves predictably; Enter/Escape behaviour unchanged.
-- [ ] Art-less entries no longer render as flat single-colour tiles.
-- [ ] No overflow at 1024 px. Screenshots: entities default and filtered (light + dark).
+- [x] No filter dropdowns or permanent count on first load; entries grouped into kind shelves with serif headings.
+- [x] Search and kind/tag/allegiance filtering still work, filters show as removable tokens, and the no-results state still offers recovery.
+- [x] Keyboard: arrows move across cards and shelves predictably; Enter/Escape behaviour unchanged.
+- [x] Art-less entries no longer render as flat single-colour tiles.
+- [x] No overflow at 1024 px. Screenshots: entities default and filtered (light + dark).
 
 ## Shared rules (all prototype revision tasks)
 - Work only in `docs/design/prototype/`, `docs/design/screenshots/` and `docs/design/README.md` (short revision note), plus `contracts/design-tokens/tokens.json` when a token is added or changed (keep `tokens.css` in step by hand: it has no generator). Static HTML/CSS/vanilla JS, no build step, no network requests, colours from `tokens.css` only.
