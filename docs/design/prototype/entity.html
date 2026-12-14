@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iria Vale | Loremaster</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="lore.js"></script>
+<script defer src="shell.js"></script>
+<script defer src="interface.js"></script>
+<script defer src="entity.js"></script>
+</head>
+<body class="web" id="entity">
+<aside class="rail" aria-label="Workspace"></aside>
+<main class="">
+<header class="row"><a href="home.html">The Glass Sea</a><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg><a href="entities.html?kind=Character">Characters</a><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg><strong>Iria Vale</strong>
+<div class="actions row"><span class="saved"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-1-10 7 7 0 0 1 13 1 4.5 4.5 0 0 1 0 9M9 16l2 2 5-6"/></svg>Saved</span>
+<button id="write" class="outline"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16 17 3q1-1 2 0l2 2q1 1 0 2L8 20l-5 1Zm11-11 4 4"/></svg>Edit entity</button></div>
+</header>
+<div class="workspace">
+<article>
+<div class="profile">
+<div><span class="kind purple"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-1c0-8 16-8 16 0v1"/></svg>Character</span>
+<h1>Iria Vale</h1>
+<div class="tags"><span>Navigator</span><span>Saltborn</span></div></div><img class="portrait" src="art/iria.webp" alt="Iria in a red scarf"></div>
+<dl aria-label="Pilot template fields">
+<div><dt>Home port</dt><dd><a class="mention" href="#port" data-peek="port">Vesper Quay</a></dd></div>
+<div><dt>Allegiance</dt><dd><a class="mention" href="#fleet" data-peek="fleet">Red Fleet</a></dd></div>
+<div><dt>Born</dt><dd>8 Drift, 34 AS</dd></div>
+</dl>
+<div class="story">
+<h2>The ninth note</h2>
+<p>Iria can hear a coastline before she sees it. At sixteen, she guided the last ship out of <a class="mention" href="#port" data-peek="port">Vesper Quay</a> by listening to the bells beneath the harbour.</p>
+<p>Her teacher, <a class="mention" href="#oran" data-peek="oran">Oran Pike</a>, taught her eight notes. The night the water went still, Iria heard a ninth. She has spent six years looking for the <button class="mention broken" data-create="Ninth Bell" aria-label="Ninth Bell, missing page. Create entity">Ninth Bell?</button>.</p>
+<div class="callout"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v13l-5 5H4Zm11 18v-5h5M8 8h8m-8 4h5"/></svg>
+<div><strong>Keeper’s note</strong>The bell rings only when someone on board has decided never to return.</div></div>
+<section class="columns">
+<div>
+<h3>In port</h3>
+<p>She sleeps on the floor, one ear pressed to the boards.</p></div>
+<div>
+<h3>At sea</h3>
+<p>She ties a knot in her scarf for each person aboard.</p></div>
+</section>
+<details open><summary>What Oran left out</summary>
+<p>His old charts mark a reef where the bell should be. He inked it in the morning after she left.</p>
+</details>
+<h2>Pilot skills</h2>
+<dl class="stats">
+<div><dt>Sounding</dt><dd>18</dd></div>
+<div><dt>Navigation</dt><dd>16</dd></div>
+<div><dt>Resolve</dt><dd>12</dd></div>
+</dl>
+<h2>Passage log</h2>
+<table><thead><tr><th>Departure</th><th>Destination</th><th>Days at sea</th></tr></thead><tbody><tr><td>2 Rime, 61 AS</td><td><a class="mention" href="#gate" data-peek="gate">Salt Gate</a></td><td>6</td></tr><tr><td>4 Drift, 61 AS</td><td><a class="mention" href="#needle" data-peek="needle">Needle Isle</a></td><td>11</td></tr></tbody>
+</table>
+<h2>Along the coast</h2>
+<div class="gallery">
+<figure><img class="" src="art/sea.webp" alt=""><figcaption>The crossing</figcaption></figure>
+<figure><img class="" src="art/fleet.webp" alt=""><figcaption>Red Fleet</figcaption></figure>
+<figure><img class="" src="art/port.webp" alt=""><figcaption>Vesper Quay</figcaption></figure></div></div>
+</article>
+<section id="references" class="refs">
+<h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 5 4 11l6 6M4 11h10q6 0 6 6v2"/></svg>Referenced By <span>4</span></h2><a class="source" href="#fleet" data-peek="fleet"><strong><img class="thumb" src="art/fleet.webp" alt="">Red Fleet</strong><span>Only <b class="mention">Iria Vale</b> could take the fleet through the shallows.</span></a>
+<a class="source" href="#oran" data-peek="oran"><strong><img class="thumb" src="art/oran.webp" alt="">Oran Pike</strong><span>He still sets a place for <b class="mention">Iria Vale</b> at the winter table.</span></a>
+<a class="source" href="#still" data-peek="still"><strong><span class="thumb gold"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v15H3ZM3 10h18M8 3v5m8-5v5M8 15h2m4 0h2"/></svg></span>The Stilling</strong><span>At the first sign of calm, <b class="mention">Iria Vale</b> ordered the sails cut.</span></a>
+<a class="source" href="#glass" data-peek="glass"><strong><span class="thumb teal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 10 6-10 6L2 8Zm10 6v9l-10 5-10-5V8m10 6v8"/></svg></span>Glass compass</strong><span>The needle has pointed at <b class="mention">Iria Vale</b> since the crossing.</span></a>
+<a class="quiet" href="graph.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M10 8l-4 7m8-7 4 7M8 18h8"/></svg>View relationships</a>
+</section></div>
+<dialog id="finder" aria-label="Search The Glass Sea">
+<div class="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5"/></svg><input type="search" aria-label="Search" value="" placeholder="Search The Glass Sea" autofocus>
+<button data-close>Esc</button></div>
+<div id="matches" aria-live="polite"></div>
+<footer class="row"><kbd>↑ ↓</kbd>Choose<kbd>Enter</kbd>Open</footer>
+</dialog>
+</main>
+
+<dialog id="peek" aria-labelledby="peek-title">
+<button class="icon" aria-label="Close" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
+<div></div>
+</dialog>
+<dialog id="create" aria-label="Create entity">
+<button class="icon" aria-label="Close" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
+<h2>Create entity</h2>
+<form>
+<label>Name<input required maxlength="70" name="title" placeholder="Entity name"></label>
+<label>Kind<select name="kind"><option>Character</option><option>Location</option><option>Faction</option><option>Event</option><option>Item</option><option>Custom</option><option>Species</option><option>System</option></select></label>
+<button class="primary">Create entity</button>
+</form>
+</dialog>
+<div role="status" class="toast" hidden></div>
+</body></html>
