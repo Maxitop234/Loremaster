@@ -1,7 +1,7 @@
 # 011. Timeline as a chronicle, not a Gantt chart
 
 - Phase: 3 (prototype of the Phase 5 module)
-- Status: todo
+- Status: done
 - Related ADRs: 0004, 0005; UI/UX review finding 3 (high), part 2 of 4
 
 ## Goal
@@ -12,16 +12,17 @@
 - Each track (Inner islands, Pilots) becomes a horizontal river: a thin line with dated points placed at their actual date on a shared scale. A single-day event is a point (dot plus date and title), never a bar.
 - Only events with a real start and end are drawn as spans. Add one invented ranged event so the difference shows (e.g. "Salt Gate closed", 1 Swell to 14 Ebb), consistent with `lore.js` if events live there.
 - Month names become a quiet scale (ticks along the top or bottom), not a header row of cells. Drop the "Tracks" header cell; track names sit at the start of each river in the book face.
+- Tracks must not borrow semantic inks: today `.lane+.lane button` uses `--lilac`/`--sync`. Use neutral or accent-tinted track lines, or the kind colours of the events.
 - Labels must not collide: stagger above/below the line if needed at 1024 px.
 - Keep selection: points and spans are buttons with `aria-pressed`, the detail panel below still switches, Left/Right move between events in date order within a track and Up/Down switch tracks.
 - README: revision note; state that points vs spans follow whether the event has an end date (`timeline_events` in `docs/architecture/erd.md`; open question if the ERD lacks an end date, no schema change).
 - Out: custom calendar editing, zooming.
 
 ## Acceptance criteria
-- [ ] No grid header row or month cells; tracks render as lines with points, and only real ranges as spans.
-- [ ] Every point sits at its date on a shared scale across tracks (same date, same x).
-- [ ] Mouse and keyboard selection update the detail panel; focus is visible on points.
-- [ ] No label overlap or overflow at 1024 and 1440 px. Screenshots: timeline (light + dark).
+- [x] No grid header row or month cells; tracks render as lines with points, and only real ranges as spans.
+- [x] Every point sits at its date on a shared scale across tracks (same date, same x).
+- [x] Mouse and keyboard selection update the detail panel; focus is visible on points.
+- [x] No label overlap or overflow at 1024 and 1440 px. Screenshots: timeline (light + dark).
 
 ## Shared rules (all prototype revision tasks)
 - Work only in `docs/design/prototype/`, `docs/design/screenshots/` and `docs/design/README.md` (short revision note), plus `contracts/design-tokens/tokens.json` when a token is added or changed (keep `tokens.css` in step by hand: it has no generator). Static HTML/CSS/vanilla JS, no build step, no network requests, colours from `tokens.css` only.

@@ -227,18 +227,28 @@ figcaption {font-size:var(--t-14);color:var(--secondary)}
 .popover h2 {margin:var(--s-4) 0 var(--s-12)}
 .popover .icon,dialog>.icon {position:absolute;top:8px;right:8px;background:var(--raised)}
 .popover .primary {width:100%}
-.timeline {margin-top:var(--s-48)}
+.timeline {margin-top:var(--s-48);--track-label:16%}
 .timeline h3 {font-size:var(--t-20);margin:var(--s-32) 0 var(--s-20)}
 .timeline h3 span {font-size:var(--t-16);font-weight:var(--weight-medium);margin-left:var(--s-12)}
-.months,.lane {display:grid;grid-template-columns:15% repeat(6,1fr);border-bottom:1px solid var(--line)}
-.months {color:var(--secondary);background:var(--ground);font-size:var(--t-14)}
-.months>* {padding:var(--s-12)}
-.lane {padding:var(--s-24) 0;position:relative}
-.lane strong {align-self:center;padding-right:var(--s-12);background:var(--surface)}
-.lane button {display:block;text-align:left;padding:var(--s-12) var(--s-16);margin:0 var(--s-8);background:var(--tint);color:var(--accent);border-left:4px solid;border-radius:var(--r-small)}
-.lane+.lane button {background:var(--lilac);color:var(--sync)}
-.lane button[aria-pressed=true] {outline:2px solid;outline-offset:2px}
-.lane small {display:block;color:inherit;font-size:var(--t-13);font-weight:var(--weight-medium)}
+.months,.river {position:relative;margin-left:var(--track-label)}
+.months {display:flex;color:var(--secondary);font-size:var(--t-14);margin-bottom:var(--s-12)}
+.months span {flex:1}
+.months span::after {content:"";display:block;width:1px;height:8px;background:var(--control)}
+.lane {position:relative;padding:92px 0 var(--s-32)}
+.lane strong {position:absolute;top:80px;font:var(--weight-bold) var(--t-18)/var(--l-24) var(--family-book),serif}
+.river {height:2px;background:var(--control)}
+.river button {position:absolute;top:-15px;width:32px;height:32px;transform:translateX(-50%);border-radius:50%}
+.river button:hover {background:none}
+.river button span {position:absolute;bottom:100%;width:max-content;padding-bottom:var(--s-4)}
+.river button::before {content:"";position:absolute;width:10px;height:10px;background:var(--surface);border:2px solid var(--secondary);border-radius:50%}
+.river button:hover::before,.river button[aria-pressed=true]::before {border-color:var(--accent);background:var(--accent)}
+.river button[aria-pressed=true]::before {box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--accent)}
+.river button[aria-pressed=true],.river button[aria-pressed=true] small {color:var(--accent)}
+.river small {display:block;font-size:var(--t-14);font-weight:var(--weight-medium)}
+.river [data-end] {transform:none;border-radius:var(--r-control)}
+.river [data-end]::before {left:0;right:0;width:auto;height:10px;box-sizing:border-box;border-radius:var(--r-small);background:var(--tint);border-color:var(--accent)}
+.river [data-end] span {top:100%;bottom:auto;padding:0}
+.lane:has([data-end]) {padding-bottom:80px}
 .event-detail {display:flex;gap:var(--s-28);align-items:center;margin-top:var(--s-40)}
 .event-detail img {width:34%;height:216px;border-radius:var(--r-image)}
 .event-detail h2 {margin:var(--s-4) 0}
@@ -386,7 +396,6 @@ input::placeholder,textarea::placeholder {opacity:1;color:var(--secondary)}
 .phone .zoom {bottom:16px;right:16px}
 .phone .popover .icon {top:0;right:0}
 .phone #peek .entry>svg {display:block}
-.lane::before {content:"";position:absolute;inset:0 0 0 15%;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) left/16.666667% 100% repeat-x;z-index:-1}
 .phone .jump {font-size:var(--t-14);color:var(--secondary);margin-right:auto}
 .phone .logo {display:flex;margin:0 var(--s-12)}
 .phone .logo .brand {font-size:var(--t-20)}
