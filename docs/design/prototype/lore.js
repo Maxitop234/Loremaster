@@ -129,12 +129,12 @@ const lore = {
 };
 
 const kinds = {
-  Character: ["purple", "M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-1c0-8 16-8 16 0v1"],
-  Location: ["blue", "M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"],
-  Faction: ["pink", "M5 22V4q4-3 8 0t7 0v10q-3 3-7 0t-8 0"],
-  Event: ["gold", "M3 6h18v15H3ZM3 10h18M8 3v5m8-5v5M8 15h2m4 0h2"],
-  Item: ["teal", "m12 2 10 6-10 6L2 8Zm10 6v9l-10 5-10-5V8m10 6v8"],
-  Species: ["teal", "M20 3C10 3 2 6 5 18 17 21 21 13 20 3ZM3 21 15 9"],
-  System: ["blue", "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-6-3-2 5-5 2 2-5Z"],
-  Custom: ["purple", "M4 3h16v13l-5 5H4Zm11 18v-5h5M8 8h8m-8 4h5"]
+  Character: ["k-character", "M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-1c0-8 16-8 16 0v1"],
+  Location: ["k-location", "M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"],
+  Faction: ["k-faction", "M5 22V4q4-3 8 0t7 0v10q-3 3-7 0t-8 0"],
+  Event: ["k-event", "M3 6h18v15H3ZM3 10h18M8 3v5m8-5v5M8 15h2m4 0h2"],
+  Item: ["k-item", "m12 2 10 6-10 6L2 8Zm10 6v9l-10 5-10-5V8m10 6v8"],
+  Species: ["k-species", "M20 3C10 3 2 6 5 18 17 21 21 13 20 3ZM3 21 15 9"],
+  System: ["k-system", "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-6-3-2 5-5 2 2-5Z"],
+  Custom: ["k-custom", "M4 3h16v13l-5 5H4Zm11 18v-5h5M8 8h8m-8 4h5"]
 };

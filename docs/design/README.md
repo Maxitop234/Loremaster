@@ -8,7 +8,7 @@ The project rules put shared vocabulary in contracts. ADRs 0001–0003 put React
 
 Design around a writer asking “Where else did I say that?” Keep a line of prose and the sentences that cite it in view together. Give the world’s pictures room, then leave them behind when the writer scrolls. Keep names legible at a glance across a table and put capture within thumb reach.
 
-Six base inks are Salt `#ffffff`, Sound `#18272f`, Tide `#006960`, Shoal `#83e1cf`, Plum `#703e92` and Berry `#a32c49`. Begin with Salt on the page and Sound for text, reverse into blue slate at night. Use Tide/Shoal for actions, mentions and active navigation, Berry/rose for missing links and danger, green for saved, ochre for offline or pending, Plum/lilac for sync in progress. Give quiet surfaces a little of the world's colour.
+Six base inks are Salt `#ffffff`, Sound `#18272f`, Tide `#006960`, Shoal `#83e1cf`, Plum `#703e92` and Berry `#a32c49`. Begin with Salt on the page and Sound for text, reverse into blue slate at night. Use Tide/Shoal for actions, mentions and active navigation, Berry/rose for missing links and danger, green for saved, ochre for offline or pending, Plum/lilac for sync in progress. The kind palette has a separate rule. **Kind colours never reuse a semantic ink.** Red Fleet has an olive Faction label, while its live mentions stay Tide or Shoal and the missing Ninth Bell stays Berry or rose. Give quiet surfaces a little of the world's colour.
 
 Set the interface in DM Sans. Set the writer’s words and major titles in Literata. Start at 16 and multiply by 1.125, rounding once. Use 18/30 for reading with a 64ch ceiling. Bundle both under SIL OFL 1.1.
 
@@ -59,7 +59,7 @@ In [Relationships](prototype/graph.html), drag an entity or focus it and press *
 
 On the [Inner islands map](prototype/map.html), zoom around the pointer with the wheel or use **+ / −**. Drag the chart or use the arrow keys to pan. Press **0** to reset. Choose **Add marker** or press **M**, then click a spot or use the arrows and Enter. Link an existing entry or create one, choose a layer and save. Drag a pin or press **Shift + an arrow key** on it to move it, then confirm. **Escape** cancels. Removing a pin keeps the entry available in the map search until reload. Pins use the [ERD’s](../architecture/erd.md) normalised image coordinates, entity and layer links. The phone map stays view-only.
 
-The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the phone at 390 × 844. Playwright captures both in Chromium at twice the logical resolution. The screenshots use lossy WebP at quality 70, except for sync-dark and both sync-compare screenshots, which retain quality 75.
+The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the phone at 390 × 844. Playwright captures both in Chromium at twice the logical resolution. The screenshots use lossy WebP at quality 70, except for both sync-compare screenshots, which retain quality 75.
 
 <details>
 <summary>Browse the screenshots by screen and theme</summary>
@@ -133,6 +133,65 @@ On the phone, docking six writing controls above the keyboard keeps them within 
 | ocean on mist | 6.29 | 6.53 |
 | danger on blush | 5.98 | 6.42 |
 | control on surface (non-text) | 3.52 | 4.93 |
+
+Each kind uses its own ink and quiet thumbnail fill, from `kindCharacter` and `kindCharacterFill` through `kindCustom` and `kindCustomFill`. Keep the icon and name together. Keep each chromatic kind ink within 15° of its hue across themes and at least 30° from every semantic ink.
+
+Keep Character, Location, Faction, Event and Item at least 30° apart in OKLCH hue. The only exception is dark Faction and Item. For that pair, require an absolute difference of at least 0.08 in lightness or 0.05 in chroma. Apply the same fallback when Species or System shares a frequent kind’s hue family. Both can also use near-neutral inks. Custom stays neutral.
+
+<details>
+<summary>Kind ink measurements in both themes</summary>
+
+The first five numeric columns show the shortest OKLCH hue distance in degrees. Custom is achromatic. The remaining columns give WCAG contrast ratios against each background, including tint on hover or selection.
+
+| Theme | Kind | Danger / broken | Sync | Offline | Success | Accent / mention | Surface | Own fill | Raised | Ground | Tint |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Light | Character | 134.9 | 73.4 | 179.2 | 81.7 | 51.5 | 7.68 | 6.66 | 7.68 | 7.03 | 6.36 |
+| Light | Location | 97.6 | 36.1 | 143.6 | 119.0 | 88.7 | 8.16 | 6.94 | 8.16 | 7.48 | 6.76 |
+| Light | Faction | 111.6 | 173.1 | 65.6 | 31.8 | 62.1 | 7.74 | 6.75 | 7.74 | 7.09 | 6.41 |
+| Light | Item | 78.2 | 139.7 | 32.2 | 65.2 | 95.5 | 7.92 | 6.85 | 7.92 | 7.26 | 6.56 |
+| Light | Species | 102.0 | 163.5 | 56.0 | 41.4 | 71.7 | 11.65 | 10.12 | 11.65 | 10.67 | 9.65 |
+| Light | System | 30.7 | 30.8 | 76.7 | 174.1 | 155.6 | 7.07 | 6.10 | 7.07 | 6.47 | 5.85 |
+| Light | Event | 31.1 | 30.3 | 77.1 | 174.6 | 155.2 | 8.30 | 7.07 | 8.30 | 7.60 | 6.87 |
+| Light | Custom | — | — | — | — | — | 7.94 | 6.84 | 7.94 | 7.27 | 6.57 |
+| Dark | Character | 125.8 | 62.5 | 171.1 | 87.9 | 61.9 | 8.60 | 6.81 | 7.17 | 9.23 | 5.60 |
+| Dark | Location | 95.0 | 31.6 | 158.1 | 118.7 | 92.7 | 7.97 | 6.38 | 6.65 | 8.56 | 5.19 |
+| Dark | Faction | 115.3 | 178.7 | 52.3 | 31.0 | 56.9 | 9.00 | 6.93 | 7.50 | 9.66 | 5.86 |
+| Dark | Item | 93.9 | 157.3 | 30.8 | 52.4 | 78.4 | 12.02 | 9.16 | 10.02 | 12.91 | 7.82 |
+| Dark | Species | 106.8 | 170.2 | 43.7 | 39.5 | 65.5 | 11.78 | 9.38 | 9.82 | 12.65 | 7.67 |
+| Dark | System | 31.7 | 31.7 | 94.8 | 178.0 | 156.0 | 7.20 | 5.78 | 6.01 | 7.74 | 4.69 |
+| Dark | Event | 31.9 | 31.5 | 95.0 | 178.2 | 155.8 | 8.42 | 6.60 | 7.02 | 9.04 | 5.48 |
+| Dark | Custom | — | — | — | — | — | 8.79 | 6.83 | 7.33 | 9.44 | 5.72 |
+
+**OKLCH hue distances between frequent kinds (degrees)**
+
+| Pair | Light | Dark |
+| --- | ---: | ---: |
+| Character – Location | 37.3 | 30.8 |
+| Character – Faction | 113.5 | 118.8 |
+| Character – Event | 103.7 | 93.9 |
+| Character – Item | 146.9 | 140.3 |
+| Location – Faction | 150.8 | 149.6 |
+| Location – Event | 66.4 | 63.1 |
+| Location – Item | 175.8 | 171.1 |
+| Faction – Event | 142.8 | 147.3 |
+| Faction – Item | 33.4 | 21.4 |
+| Event – Item | 109.4 | 125.8 |
+
+Dark offline (71.0°) and success (154.2°) leave only 23.2° between their 30° exclusion zones. Dark Faction and Item are 21.4° apart. The lighter Item ink meets the fallback with |ΔL| = 0.095 and |ΔC| = 0.011.
+
+**OKLCH ink hue across themes (degrees)**
+
+| Kind | Light | Dark | Distance |
+| --- | ---: | ---: | ---: |
+| Character | 236.1 | 242.1 | 6.0 |
+| Location | 273.4 | 272.9 | 0.5 |
+| Faction | 122.6 | 123.3 | 0.7 |
+| Item | 89.2 | 101.9 | 12.7 |
+| Species | 113.0 | 114.7 | 1.8 |
+| System | 340.3 | 336.2 | 4.0 |
+| Event | 339.8 | 336.0 | 3.8 |
+
+</details>
 
 The Glass Sea uses Tide as `worlds.theme.accent`. Follow its hue into the current navigation row, callout, linked names and primary action. For arbitrary world colours, start with the supplied hue, maintain the reference role's lightness and reduce chroma into sRGB. Test the resulting foreground against **every** surface on which it appears, including hover and selection. Retain the complete default accent group in that mode if any pair fails. Keep danger, missing, offline and sync roles fixed. Use the world cover at the top of home and in the switcher with a centre crop. Separate all type from artwork. Use a globe and the world name if the cover is missing. Only map pins sit on imagery and have opposing light and dark edges.
 

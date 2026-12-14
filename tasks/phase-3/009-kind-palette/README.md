@@ -1,7 +1,7 @@
 # 009. Kind colours separate from semantic inks
 
 - Phase: 3 (prototype)
-- Status: todo
+- Status: done
 - Related ADRs: 0005; UI/UX review finding 4 (high)
 
 ## Goal
@@ -17,10 +17,10 @@
 - Out: layout changes.
 
 ## Acceptance criteria
-- [ ] New kind tokens exist in `tokens.json` and `tokens.css` (light + dark), and nothing in the prototype uses a semantic token (`danger`, `broken`, `sync`, `lilac`, `offline`, `warning`, `blush`) to mean a kind.
-- [ ] Hand-off includes a table of each kind ink vs each semantic ink: OKLCH hue difference, and contrast of the ink on surface, its fill and raised, in both themes (AA for text).
-- [ ] The Red Fleet chip vs the Ninth Bell missing link, and a Character chip vs the sync notice, are clearly different on entity, home, entities and phone sync screens.
-- [ ] Screenshots: home, entities and phone sync (light + dark), plus palette.html if it shows kinds.
+- [x] New kind tokens exist in `tokens.json` and `tokens.css` (light + dark), and nothing in the prototype uses a semantic token (`danger`, `broken`, `sync`, `lilac`, `offline`, `warning`, `blush`) to mean a kind.
+- [x] Hand-off includes a table of each kind ink vs each semantic ink: OKLCH hue difference, and contrast of the ink on surface, its fill and raised, in both themes (AA for text).
+- [x] The Red Fleet chip vs the Ninth Bell missing link, and a Character chip vs the sync notice, are clearly different on entity, home, entities and phone sync screens.
+- [x] Screenshots: home, entities and phone sync (light + dark), plus palette.html if it shows kinds.
 
 ## Shared rules (all prototype revision tasks)
 - Work only in `docs/design/prototype/`, `docs/design/screenshots/` and `docs/design/README.md` (short revision note), plus `contracts/design-tokens/tokens.json` when a token is added or changed (keep `tokens.css` in step by hand: it has no generator). Static HTML/CSS/vanilla JS, no build step, no network requests, colours from `tokens.css` only.

@@ -105,7 +105,7 @@ function search() {
     const href = key === "iria" ? 'href="entity.html?theme=' + html.dataset.theme + '"' : 'href="#' + key + '" data-peek="' + key + '"';
     const thumb = ["iria","port","fleet","oran"].includes(key)
       ? '<img class="thumb" alt="" src="art/' + key + '.webp">'
-      : '<b class="thumb teal" aria-hidden="true">' + name[0] + '</b>';
+      : '<b class="thumb ' + kinds[kind][0] + '" aria-hidden="true">' + name[0] + '</b>';
     results.push('<a class="row" ' + href + '>' + thumb + '<span><strong>' + name + '</strong><span>' + excerpt + '</span></span><small>' + source + '</small></a>');
   }
   $("#matches").innerHTML = results.join("") ||

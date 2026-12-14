@@ -132,11 +132,14 @@ header strong {color:var(--text)}
 .pins strong {font-size:var(--t-18)}
 .kind {font-size:var(--t-14);line-height:var(--l-22);gap:var(--s-6)}
 .kind svg,.quiet svg {width:16px;height:16px}
-.purple {color:var(--sync);--fill:var(--lilac)}
-.pink {color:var(--danger);--fill:var(--blush)}
-.blue {color:var(--ocean);--fill:var(--mist)}
-.gold {color:var(--offline);--fill:var(--warning)}
-.teal {color:var(--accent);--fill:var(--tint)}
+.k-character {color:var(--kindCharacter);--fill:var(--kindCharacterFill)}
+.k-location {color:var(--kindLocation);--fill:var(--kindLocationFill)}
+.k-faction {color:var(--kindFaction);--fill:var(--kindFactionFill)}
+.k-item {color:var(--kindItem);--fill:var(--kindItemFill)}
+.k-species {color:var(--kindSpecies);--fill:var(--kindSpeciesFill)}
+.k-system {color:var(--kindSystem);--fill:var(--kindSystemFill)}
+.k-event {color:var(--kindEvent);--fill:var(--kindEventFill)}
+.k-custom {color:var(--kindCustom);--fill:var(--kindCustomFill)}
 .entry {display:grid;grid-template-columns:auto 1fr 25% 18%;gap:var(--s-14);border-top:1px solid var(--line);border-radius:0;padding:var(--s-12) var(--s-4)}
 .entry .muted {font-size:var(--t-14);text-align:right}
 .thumb {width:36px;height:36px;background:var(--fill);border-radius:var(--r-control)}

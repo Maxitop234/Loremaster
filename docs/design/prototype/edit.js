@@ -48,7 +48,7 @@ function suggest() {
     const button = document.createElement("button");
     const thumb = ["iria","port","fleet","oran"].includes(key)
       ? '<img class="thumb" alt="" src="art/' + key + '.webp">'
-      : '<span class="thumb teal" aria-hidden="true">' + name[0] + '</span>';
+      : '<span class="thumb ' + kinds[kind][0] + '" aria-hidden="true">' + name[0] + '</span>';
     button.innerHTML = thumb + name + '<small>' + kind + '</small>';
     button.onclick = () => {
       const link = document.createElement("a");
