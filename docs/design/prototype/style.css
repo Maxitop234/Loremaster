@@ -28,7 +28,7 @@ svg {fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;st
 .between {justify-content:space-between}
 .muted,dt,small,.saved,.source>span,header,.worlds-list span {color:var(--secondary)}
 .quiet,.brand svg,h2 svg,.summary,.logo:hover {color:var(--accent)}
-a.quiet:hover,.source:hover strong,header a:hover,.pins a:hover strong,.conflict a {text-decoration:underline;text-underline-offset:4px}
+a.quiet:hover,.source:hover strong,header a:hover,.pins a:hover strong {text-decoration:underline;text-underline-offset:4px}
 .quiet,.primary,.outline,button,.kind,.saved {font-weight:var(--weight-semi)}
 .primary,.outline {min-height:40px;padding:var(--s-8) var(--s-16);font-size:var(--t-14)}
 .primary,.primary:hover {background:var(--accent);color:var(--onAccent)}
@@ -349,10 +349,14 @@ input::placeholder,textarea::placeholder {opacity:1;color:var(--secondary)}
 .capture textarea {font:var(--weight-regular) var(--t-18)/var(--l-30) var(--family-book);resize:none;min-height:224px}
 .capture .quiet {font-size:var(--t-14);margin:var(--s-24) 0;color:var(--secondary)}
 .notice {margin:var(--s-16) 0 var(--s-24)}
-.offline {background:var(--warning);color:var(--offline)}
+.offline,.conflict {background:var(--warning);color:var(--offline)}
 .online {color:var(--accent)}
-.conflict {background:var(--lilac);color:var(--sync)}
-.conflict a {display:flex;align-items:center;font-weight:var(--weight-bold)}
+.conflict .between {flex-wrap:wrap;margin-top:var(--s-4)}
+.conflict button {text-decoration:underline;text-underline-offset:4px}
+#versions h3 {margin-top:var(--s-20)}
+#versions p {font:var(--t-16)/var(--l-28) var(--family-book),serif;margin:var(--s-4) 0 var(--s-20)}
+#versions mark {background:var(--tint);color:var(--accent);text-decoration:underline 2px;text-underline-offset:4px}
+#sync #versions button:not(.icon) {width:100%;margin:var(--s-4) 0}
 #sync .primary {margin:var(--s-12) 0 var(--s-24)}
 #sync .primary:disabled {background:var(--ground);color:var(--secondary);box-shadow:none;outline:none;cursor:default}
 #sync .primary[aria-describedby] {margin-bottom:var(--s-4)}

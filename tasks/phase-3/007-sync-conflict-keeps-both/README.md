@@ -1,7 +1,7 @@
 # 007. Sync conflict keeps both versions
 
 - Phase: 3 (prototype)
-- Status: in progress
+- Status: done
 - Related ADRs: 0004, 0005; UI/UX review finding 1 (high)
 
 ## Goal
@@ -18,11 +18,11 @@ The phone sync screen (`sync.html`) reports a conflict on Vesper Quay as "The we
 - Out: real merging, server changes, other screens.
 
 ## Acceptance criteria
-- [ ] The words "No action needed" no longer appear anywhere in the prototype.
-- [ ] Conflict notice names what was kept, and offers Compare and Restore; both work by touch and keyboard.
-- [ ] Compare shows both versions with labelled source and time, differences marked without relying on colour alone; focus is trapped in the sheet and returns to the Compare button on close.
-- [ ] Restore updates the pending list and count and announces it via the existing `role="status"` toast.
-- [ ] Screenshots: sync with conflict notice, and compare sheet open (light + dark).
+- [x] The words "No action needed" no longer appear anywhere in the prototype.
+- [x] Conflict notice names what was kept, and offers Compare and Restore; both work by touch and keyboard.
+- [x] Compare shows both versions with labelled source and time, differences marked without relying on colour alone; focus is trapped in the sheet and returns to the Compare button on close.
+- [x] Restore updates the pending list and count and announces it via the existing `role="status"` toast.
+- [x] Screenshots: sync with conflict notice, and compare sheet open (light + dark).
 
 ## Shared rules (all prototype revision tasks)
 - Work only in `docs/design/prototype/`, `docs/design/screenshots/` and `docs/design/README.md` (short revision note), plus `contracts/design-tokens/tokens.json` when a token is added or changed (keep `tokens.css` in step by hand: it has no generator). Static HTML/CSS/vanilla JS, no build step, no network requests, colours from `tokens.css` only.

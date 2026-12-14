@@ -59,7 +59,7 @@ In [Relationships](prototype/graph.html), drag an entity or focus it and press *
 
 On the [Inner islands map](prototype/map.html), zoom around the pointer with the wheel or use **+ / −**. Drag the chart or use the arrow keys to pan. Press **0** to reset. Choose **Add marker** or press **M**, then click a spot or use the arrows and Enter. Link an existing entry or create one, choose a layer and save. Drag a pin or press **Shift + an arrow key** on it to move it, then confirm. **Escape** cancels. Removing a pin keeps the entry available in the map search until reload. Pins use the [ERD’s](../architecture/erd.md) normalised image coordinates, entity and layer links. The phone map stays view-only.
 
-The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the phone at 390 × 844. Playwright captures both in Chromium at twice the logical resolution. Lossy WebP at quality 82 keeps the full set small enough to browse offline.
+The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the phone at 390 × 844. Playwright captures both in Chromium at twice the logical resolution. Lossy WebP at quality 82 (75 for sync) keeps the full set small enough to browse offline.
 
 <details>
 <summary>Browse the screenshots by screen and theme</summary>
@@ -96,6 +96,7 @@ The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the ph
 | Preserved blocks | [Light](screenshots/edit-blocks-light.webp) | [Dark](screenshots/edit-blocks-dark.webp) |
 | Quick capture | [Light](screenshots/capture-light.webp) | [Dark](screenshots/capture-dark.webp) |
 | Offline | [Light](screenshots/sync-light.webp) | [Dark](screenshots/sync-dark.webp) |
+| Compare Vesper Quay edits | [Light](screenshots/sync-compare-light.webp) | [Dark](screenshots/sync-compare-dark.webp) |
 | Back online | [Light](screenshots/sync-online-light.webp) | [Dark](screenshots/sync-online-dark.webp) |
 | Phone map | [Light](screenshots/atlas-light.webp) | [Dark](screenshots/atlas-dark.webp) |
 | Selected location | [Light](screenshots/atlas-location-light.webp) | [Dark](screenshots/atlas-location-dark.webp) |
@@ -104,7 +105,7 @@ The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the ph
 
 In the first captures, a map layer covered a western pin at 1024, the handset's inline hit areas opened gaps in paragraphs and incoming sources were hard to discover below the fold. The final layout puts the layer key at bottom left, centres each 48 dp link on a reading line and offers a source count at the top of the phone. Direction marks clarify who taught whom in the graph. Removed the home page's saved indicator because nothing there is editable.
 
-On the phone, docking six writing controls above the keyboard keeps them within reach as the manuscript scrolls. Type `[[` or tap Mention to [search local names](prototype/edit.html?mention=1) with the insertion point still visible. Labelled fields make the Pilot details editable in place, while distinct icons help writers recognise each preserved web block. [Offline](prototype/sync.html), a note below the disabled Sync now button tells writers they need a connection. [Back online](prototype/sync.html?online=1), the button becomes available and the queue stays visible until sync finishes.
+On the phone, docking six writing controls above the keyboard keeps them within reach as the manuscript scrolls. Type `[[` or tap Mention to [search local names](prototype/edit.html?mention=1) with the insertion point still visible. Labelled fields make the Pilot details editable in place, while distinct icons help writers recognise each preserved web block. [Offline](prototype/sync.html), a note below the disabled Sync now button tells writers they need a connection. [Back online](prototype/sync.html?online=1), the button becomes available and the queue stays visible until sync finishes. Choose **Compare** on Vesper Quay to review the underlined changes and restore the phone copy or keep the web version.
 
 ## Implementation language
 
@@ -162,7 +163,7 @@ Use 120 ms for a pressed or hovered colour, 180 ms for opening a dialog and no a
 | Mention and source | Live targets display the current title. For a deleted or missing target retain the typed label, dashes and question mark. Offer creation for a new name and a picker for ambiguous matches. Resolve exact titles before aliases. Show one source per live entry. Derive sources locally on phone. On a public wiki render inaccessible targets as plain labels and omit their sources. |
 | Editor | Paragraphs, headings, images, lists, quotes, mentions and callouts are native. Web also edits columns, toggle (open or closed), stat block, table and gallery. Preserve each unsupported or unknown subtree in position on phone, including unknown attributes, marks and array order. Never serialise the placeholder itself. |
 | Graph, map and timeline | Directed relationship labels read from source to target. Open a node to inspect it. Map layers can be visible or hidden. Keep pins in normalised image coordinates through zoom and pan. A selected pin opens a Location preview. Phone supports viewing only. Show the calendar, era, tracks and selected event with its details. |
-| Capture and sync | Open a focused note in one tap and save in one more. Use a custom Field note template. Mark offline and pending with text and icon. Keep pending until server acknowledgement. If sync fails, tell the user to reconnect. Report the winning server write as information only. |
+| Capture and sync | Open a focused note in one tap and save in one more. Use a custom Field note template. Mark offline and pending with text and icon. Keep pending until server acknowledgement. If sync fails, tell the user to reconnect. A conflict never discards writing. The losing version is kept as a copy the writer can compare and restore. |
 
 The sample Tide calendar counts years Before Sounding and After Sounding (AS). Each year has six 30-day months from Rime through Drift, Swell, Flood, Ebb and Hush. Month placements use the original date parts for display and ticks for ordering. The Red Fleet, Brine Court and Sounding Choir all depend on the crossing at Vesper Quay. The timeline shows 55 AS, six years before Iria’s passage log.
 
@@ -185,7 +186,7 @@ For phone editing, let `Scaffold` resize its body for the keyboard. Stack an `Ex
 
 Should each writer’s visible graph nodes and positions follow them across devices? The [schema](../architecture/erd.md) has no per-user layout. The prototype maps the label and source and target IDs to one `entity_relationships` row. One-way and two-way select types with `relationship_types.is_directed` true and false respectively. Swapping the endpoints reverses a one-way connection.
 
-Should entity pins follow a user across devices? Map pins describe places and cannot stand in for favourites. Should a conflict notice be available after a reinstall? The sample assumes the client can compare its base version with the server response. The exact conflict payload needs agreement in the sync protocol. Neither decision requires a schema edit in this study.
+Should entity pins follow a user across devices? Map pins describe places and cannot stand in for favourites. The ERD has no dedicated place for conflict copies. Where should the client store them, and should they survive a reinstall? The sample assumes the client can compare its base version with the server response. The exact conflict payload needs agreement in the sync protocol. Neither decision requires a schema edit in this study.
 
 
 <details>

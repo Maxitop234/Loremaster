@@ -167,23 +167,65 @@ if (page === "capture") $(".capture").onsubmit = e => {
   $(".capture button").textContent = "Saved on this phone";
   $(".capture button").disabled = true;
 };
-if (page === "sync" && params.get("online") === "1") {
-  $(".offline").hidden = true;
-  $(".online").hidden = false;
-  $("#sync-reason").hidden = true;
+if (page === "sync") {
+  const versions = $("#versions");
+  const compare = $("#compare");
+  const keep = $("#keep-web");
+  const close = $("#versions [data-close]");
+  const port = $("#queue [data-peek=port]");
   const sync = $("[data-sync]");
-  sync.removeAttribute("aria-describedby");
-  sync.disabled = false;
+  const online = params.get("online") === "1";
+  const pending = () => all("#queue .entry:not([hidden])");
+  let syncing = false;
+
+  function updateQueue() {
+    const count = pending().length;
+    $("#pending").textContent = count === 1 ? "1 pending change" : (count || "No") + " pending changes";
+    sync.disabled = !online || syncing || !count;
+    sync.textContent = syncing ? "Syncing…" : count ? "Sync now" : "Synced";
+  }
+
+  compare.onclick = () => versions.showModal();
+  versions.onkeydown = e => {
+    if (e.key !== "Tab") return;
+    if (e.target === (e.shiftKey ? close : keep)) {
+      e.preventDefault();
+      (e.shiftKey ? keep : close).focus();
+    }
+  };
+  keep.onclick = () => {
+    versions.close();
+    $(".conflict").hidden = true;
+    $("#kept").hidden = false;
+    $("#kept").focus();
+  };
+  all("[data-restore]").forEach(button => button.onclick = () => {
+    versions.close();
+    $(".conflict").hidden = true;
+    port.hidden = false;
+    updateQueue();
+    port.focus();
+    notify("Phone version restored. It will sync next.");
+  });
+
+  if (online) {
+    $(".offline").hidden = true;
+    $(".online").hidden = false;
+    $("#sync-reason").hidden = true;
+    sync.removeAttribute("aria-describedby");
+    sync.disabled = false;
+  }
   sync.onclick = () => {
-    sync.disabled = true;
-    sync.textContent = "Syncing…";
+    const batch = pending();
+    syncing = true;
+    updateQueue();
     setTimeout(() => {
+      batch.forEach(entry => entry.remove());
+      syncing = false;
       $(".online").hidden = true;
-      $("#queue").hidden = true;
-      $("#pending").textContent = "No pending changes";
       $("#last-sync").textContent = "Just now";
-      sync.textContent = "Synced";
-      notify("Both changes synced.");
+      updateQueue();
+      if (!pending().length) notify(batch.length === 1 ? "1 change synced." : batch.length + " changes synced.");
     }, 900);
   };
 }
