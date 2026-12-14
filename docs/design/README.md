@@ -57,6 +57,8 @@ Choose **Entities** in the rail or dock to [browse cards](prototype/entities.htm
 
 In [Relationships](prototype/graph.html), drag an entity or focus it and press **Shift + an arrow key**. Select two entities and choose **Connect** to preview a label and direction. Select a label to edit or delete the connection. **Add entities** searches the remaining names by kind. Removing a node hides its connections until you add it back. Graph edits last for the tab session, including reloads. Drag empty space or use the arrows to pan, zoom with the wheel or **+ / −**, and press **F** to fit all.
 
+On the [Inner islands map](prototype/map.html), zoom around the pointer with the wheel or use **+ / −**. Drag the chart or use the arrow keys to pan. Press **0** to reset. Choose **Add marker** or press **M**, then click a spot or use the arrows and Enter. Link an existing entry or create one, choose a layer and save. Drag a pin or press **Shift + an arrow key** on it to move it, then confirm. **Escape** cancels. Removing a pin keeps the entry available in the map search until reload. Pins use the [ERD’s](../architecture/erd.md) normalised image coordinates, entity and layer links. The phone map stays view-only.
+
 The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the phone at 390 × 844. Playwright captures both in Chromium at twice the logical resolution. Lossy WebP at quality 82 keeps the full set small enough to browse offline.
 
 <details>
@@ -77,7 +79,9 @@ The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the ph
 | Relationships | [Light](screenshots/graph-light.webp) | [Dark](screenshots/graph-dark.webp) |
 | Connecting two entities | [Light](screenshots/graph-connect-light.webp) | [Dark](screenshots/graph-connect-dark.webp) |
 | Add entities to the graph | [Light](screenshots/graph-tray-light.webp) | [Dark](screenshots/graph-tray-dark.webp) |
-| Map | [Light](screenshots/map-light.webp) | [Dark](screenshots/map-dark.webp) |
+| Zoomed map | [Light](screenshots/map-zoomed-light.webp) | [Dark](screenshots/map-zoomed-dark.webp) |
+| Add marker | [Light](screenshots/map-marker-light.webp) | [Dark](screenshots/map-marker-dark.webp) |
+| Saved marker | [Light](screenshots/map-saved-light.webp) | [Dark](screenshots/map-saved-dark.webp) |
 | Timeline | [Light](screenshots/time-light.webp) | [Dark](screenshots/time-dark.webp) |
 | New world | [Light](screenshots/empty-light.webp) | [Dark](screenshots/empty-dark.webp) |
 | Empty search | [Light](screenshots/no-results-light.webp) | [Dark](screenshots/no-results-dark.webp) |

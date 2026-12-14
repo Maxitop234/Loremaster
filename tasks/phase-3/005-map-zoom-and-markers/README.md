@@ -1,7 +1,7 @@
 # 005. Map: wheel zoom and placing new markers
 
 - Phase: 3 (prototype of the Phase 5 module)
-- Status: todo
+- Status: done
 - Related ADRs: 0004, 0005
 
 ## Goal
@@ -15,9 +15,9 @@ Owner's words: "Make it zoomable with the mouse wheel ... make it so the user is
 - Out: graph (task 004).
 
 ## Acceptance criteria
-- [ ] Wheel zoom, pan, buttons, reset and keyboard work; pins stay crisp and correctly placed at every zoom.
-- [ ] Add-marker flow works for both "link existing" and "create new"; cancel leaves no pin; move and remove work.
-- [ ] Screenshots: zoomed in, add-marker form open, new pin saved (light + dark).
+- [x] Wheel zoom, pan, buttons, reset and keyboard work; pins stay crisp and correctly placed at every zoom.
+- [x] Add-marker flow works for both "link existing" and "create new"; cancel leaves no pin; move and remove work.
+- [x] Screenshots: zoomed in, add-marker form open, new pin saved (light + dark).
 
 ## Shared rules (all prototype revision tasks)
 - Work only in `docs/design/prototype/`, `docs/design/screenshots/` and `docs/design/README.md` (short revision note). Static HTML/CSS/vanilla JS, no build step, no network requests, colours from `tokens.css` only, new tokens added to `contracts/design-tokens/tokens.json` too.

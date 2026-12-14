@@ -5,35 +5,103 @@
 <title>Map | Loremaster</title>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="map.css">
 <script defer src="lore.js"></script>
 <script defer src="shell.js"></script>
 <script defer src="interface.js"></script>
+<script defer src="entity.js"></script>
+<script defer src="map.js"></script>
 </head>
 <body class="web" id="map">
 <aside class="rail" aria-label="Workspace"></aside>
 <main class="visual">
 <header class="row"><a href="home.html">The Glass Sea</a><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg><strong>Map</strong>
-<div class="actions row"><strong>Inner islands</strong></div>
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg><strong>Inner islands</strong>
+<div class="actions row">
+  <button class="quiet" id="shortcuts"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2ZM6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8"/></svg>Shortcuts</button>
+  <button class="primary" id="add-marker" aria-keyshortcuts="M" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Add marker</button>
+</div>
 </header>
-<div class="atlas">
+<div class="atlas" tabindex="0" role="region" aria-label="Inner islands map">
 <div class="sea"><img class="chart" src="art/chart.webp" alt="Islands of the Glass Sea"><svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M18 24Q15 35 27 42T36 55C45 75 44 46 59 54" vector-effect="non-scaling-stroke"/></svg>
-<button class="marker " data-pin="gate" aria-label="Salt Gate" style="left:18%;top:24%"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></button>
-<button class="marker " data-pin="needle" aria-label="Needle Isle" style="left:36%;top:55%"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></button>
-<button class="marker port" data-pin="port" aria-label="Vesper Quay" style="left:59%;top:54%"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></button>
-<button class="marker " data-pin="deep" aria-label="Deepwell" style="left:71%;top:73%"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></button>
-<button class="marker " data-pin="hollow" aria-label="The Hollow" style="left:82%;top:32%"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></button></div>
- <details open class="layer"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>Map layers</summary>
-<label><input type="checkbox" data-layer="town" checked>Ports</label>
-<label><input type="checkbox" data-layer="wild" checked>Landmarks</label>
-<label><input type="checkbox" data-layer="route" checked>Fleet route</label>
-</details>
-<div class="zoom">
-<button aria-label="Zoom in" data-zoom="1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
-<button aria-label="Zoom out" data-zoom="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
- <div class="popover" hidden>
-<button class="icon" aria-label="Close" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
-<div></div></div></div>
+</div>
+<div id="cursor" hidden></div>
+<section class="popover" aria-labelledby="pin-title" hidden>
+  <button class="icon" aria-label="Close marker"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
+  <img alt="" hidden>
+  <div class="row" id="pin-info"></div>
+  <h2 id="pin-title"></h2>
+  <button class="primary" id="open-entry"></button>
+  <div class="between">
+    <button class="quiet" id="move"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4m12-8 4 4-4 4"/></svg>Move</button>
+    <button class="danger" id="remove"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>Remove from map</button>
+  </div>
+</section>
+</div>
+<footer class="between map-controls">
+  <div class="row" id="layers" role="group" aria-label="Map layers">
+    <strong class="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>Map layers</strong>
+    <label><input type="checkbox" data-layer="town" checked>Ports</label>
+    <label><input type="checkbox" data-layer="wild" checked>Landmarks</label>
+    <label><input type="checkbox" data-layer="route" checked>Fleet route</label>
+  </div>
+  <div class="row" id="placement" hidden>
+    <span role="status">Click the map or use the arrow keys and press Enter.</span>
+    <button class="outline">Cancel</button>
+  </div>
+  <div class="row">
+    <button class="icon" aria-label="Zoom out" data-zoom="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <output id="percent" aria-label="Zoom">100%</output>
+    <button class="icon" aria-label="Zoom in" data-zoom="1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button class="quiet" id="reset"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>Reset</button>
+  </div>
+</footer>
 </main>
+
+<dialog id="marker-form" class="pin-dialog" aria-labelledby="form-title">
+  <h2 id="form-title">Add marker</h2>
+  <form autocomplete="off">
+    <div class="row" id="mode">
+      <button type="button" aria-pressed="true">Create new</button>
+      <button type="button" aria-pressed="false">Link existing</button>
+    </div>
+    <div id="new-entry">
+      <label>Name<input name="title" required pattern=".*\S.*" maxlength="70" placeholder="Entity name" autofocus></label>
+      <label>Kind<select name="kind"></select></label>
+    </div>
+    <div id="link-entry" hidden>
+      <label>Find an entity<input type="search" placeholder="Search by name or kind" aria-controls="results"></label>
+      <div id="results"></div>
+    </div>
+    <label>Layer<select name="layer"></select></label>
+    <div class="row">
+      <button class="primary">Save marker</button>
+      <button type="button" class="outline">Cancel</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="confirm" class="pin-dialog" aria-labelledby="confirm-title">
+  <h2 id="confirm-title"></h2>
+  <p></p>
+  <div class="row">
+    <button class="primary"></button>
+    <button class="outline" autofocus>Cancel</button>
+  </div>
+</dialog>
+<dialog id="keys" aria-labelledby="keys-title">
+  <button class="icon" aria-label="Close" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
+  <h2 id="keys-title">Map shortcuts</h2>
+  <dl>
+    <dt>Add marker</dt><dd><kbd>M</kbd></dd>
+    <dt>Focus a marker</dt><dd><kbd>Tab</kbd></dd>
+    <dt>Move focused marker</dt><dd><kbd>Shift</kbd> + arrows</dd>
+    <dt>Pan or position marker</dt><dd>Arrow keys</dd>
+    <dt>Place or open marker</dt><dd><kbd>Enter</kbd></dd>
+    <dt>Zoom</dt><dd><kbd>+</kbd> <kbd>−</kbd></dd>
+    <dt>Reset view</dt><dd><kbd>0</kbd></dd>
+    <dt>Cancel or close</dt><dd><kbd>Esc</kbd></dd>
+  </dl>
+</dialog>
 
 <dialog id="peek" aria-labelledby="peek-title">
 <button class="icon" aria-label="Close" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>

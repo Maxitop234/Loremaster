@@ -202,10 +202,7 @@ figcaption {font-size:var(--t-14);color:var(--secondary)}
 .marker svg {width:44px;height:44px;stroke:var(--paper);fill:var(--pin);stroke-width:1.4}
 .marker.port svg {fill:var(--accent);stroke:var(--onAccent)}
 .marker:is(:focus-visible,:hover,[aria-pressed=true]) svg {fill:var(--paper);stroke:var(--pin)}
-.layer,.zoom,.popover {position:absolute;background:var(--raised);box-shadow:var(--elevation);border-radius:var(--r-control)}
-.layer {left:24px;bottom:24px;padding:var(--s-16) var(--s-20);margin:0}
-.layer label {display:flex;align-items:center;gap:var(--s-10);margin-top:var(--s-12);font-size:var(--t-14);cursor:pointer}
-.layer input {width:16px;height:16px;accent-color:var(--accent);margin:0}
+.zoom,.popover {position:absolute;background:var(--raised);box-shadow:var(--elevation);border-radius:var(--r-control)}
 .zoom {bottom:24px;right:24px}
 .zoom button {width:44px;height:44px}
 .popover {width:268px;padding:var(--s-16)}
@@ -349,7 +346,7 @@ input::placeholder,textarea::placeholder {opacity:1;color:var(--secondary)}
 #sync h2 {margin-bottom:var(--s-8)}
 #sync .entry {padding:var(--s-10) 0}
 #atlas .scroll {padding:0;display:flex}
-.phone .sea {width:calc((100dvh - 130px)*1.5);min-width:100%;left:50%;translate:-50%}
+.phone .sea {touch-action:pinch-zoom;width:calc((100dvh - 130px)*1.5);min-width:100%;left:50%;translate:-50%}
 .phone .popover {bottom:16px;left:16px;right:16px;width:auto}
 .phone .popover img {width:64px;height:64px;float:left;margin-right:var(--s-14)}
 .phone .popover h2 {margin-bottom:var(--s-20)}

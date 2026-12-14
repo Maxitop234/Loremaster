@@ -61,15 +61,7 @@ if (create) {
 document.addEventListener("click", e => {
   const el = e.target.closest("button,a");
   if (!el) return;
-  if (el.hasAttribute("data-close")) {
-    const surface = el.closest("dialog,.popover");
-    if (surface.close) surface.close();
-    else {
-      surface.hidden = true;
-      $(".marker[aria-pressed=true]")?.focus();
-      all(".marker").forEach(pin => pin.ariaPressed = "false");
-    }
-  }
+  if (el.hasAttribute("data-close")) el.closest("dialog").close();
   if (el.hasAttribute("data-switch")) {
     e.preventDefault();
     $("#peek>div").innerHTML = '<h2 id="peek-title">Your worlds</h2>' +
@@ -201,10 +193,9 @@ all("[data-event]").forEach(el => el.onclick = () => {
 });
 
 // Keep the pins and the route in map coordinates, even during a drag.
-if ($(".atlas")) {
+if (page === "atlas") {
   const atlas = $(".atlas");
   const sea = $(".sea");
-  const panel = $(".popover");
   let scale = 1, x = 0, y = 0, drag;
   function place() {
     const clamp = (v,max) => Math.max(-max, Math.min(max,v));
@@ -214,38 +205,20 @@ if ($(".atlas")) {
     sea.style.transform = "translate(" + x + "px," + y + "px) scale(" + scale + ")";
     sea.style.setProperty("--inverse",1/scale);
   }
-  function pin(el) {
-    const key = el.dataset.pin;
-    if (phone) return preview(key);
-    all(".marker").forEach(item => item.ariaPressed = String(item === el));
-    $(".popover>div").innerHTML = (key === "port" ? '<img src="art/port.webp" alt="">' : "") +
-      '<span class="muted">Location</span><h2>' + lore[key].name + '</h2><a class="primary" href="#' +
-      key + '" data-peek="' + key + '">Open location</a>';
-    panel.hidden = false;
-    const bounds = el.getBoundingClientRect();
-    const base = atlas.getBoundingClientRect();
-    panel.style.left = Math.min(atlas.clientWidth-panel.offsetWidth-12, Math.max(12,bounds.left-base.left+24-panel.offsetWidth/2))+"px";
-    panel.style.top = (bounds.top-base.top > panel.offsetHeight+12 ? bounds.top-base.top-panel.offsetHeight-8 : bounds.bottom-base.top+4)+"px";
-  }
-  all(".marker").forEach(el => el.onclick = () => pin(el));
-  all("[data-layer]").forEach(el => el.onchange = () => {
-    const key = el.dataset.layer;
-    if (key === "route") $(".route").style.display = el.checked ? "" : "none";
-    else all(key === "town" ? ".port" : ".marker:not(.port)").forEach(item => {
-      item.hidden = !el.checked;
-      if (item.hidden && item.ariaPressed === "true") panel.hidden = true;
-    });
-  });
+  all(".marker").forEach(el => el.onclick = () => preview(el.dataset.pin));
   all("[data-zoom]").forEach(el => el.onclick = () => {
     scale = Math.min(3,Math.max(1,scale+Number(el.dataset.zoom)*0.5));
-    panel.hidden = true;
     place();
   });
   sea.onpointerdown = e => {
+    // Let the browser handle a pinch without also dragging the chart.
+    if (!e.isPrimary) {
+      drag = null;
+      return;
+    }
     if (e.target.closest("button")) return;
     drag = [e.clientX-x,e.clientY-y];
     sea.setPointerCapture(e.pointerId);
-    panel.hidden = true;
   };
   sea.onpointermove = e => {
     if (!drag) return;
@@ -253,9 +226,5 @@ if ($(".atlas")) {
     place();
   };
   sea.onlostpointercapture = () => drag = null;
-  if (!phone) pin($(".port"));
-  window.addEventListener("resize", () => {
-    place();
-    if (!panel.hidden) pin($(".marker[aria-pressed=true]"));
-  });
+  window.addEventListener("resize", place);
 }
