@@ -15,14 +15,14 @@ Set the interface in DM Sans. Set the writer’s words and major titles in Liter
 ```
 Web 1440
 +--------------------+--------------------------------+---------------------+
-| Loremaster         | World / Kind / Name             | saved   edit        |
+| Icon rail          | World / Kind / Name            | saved   edit        |
 | world switcher     +--------------------------------+---------------------+
 | search    Ctrl K   | kind                  portrait | Referenced By       |
 | world views        | Name                           | source              |
-|                    | fields                         | sentence in context |
-| kinds              | prose [[Name]]                 | source              |
-|                    |                                | sentence in context |
-| pinned             | blocks                         |                     |
+| kinds flyout       | fields                         | sentence in context |
+| pinned portraits   | prose [[Name]]                 | source              |
+| dock      Alt J    |                                | sentence in context |
+| theme and account  | blocks                         |                     |
 +--------------------+--------------------------------+---------------------+
 
 Phone 390
@@ -37,7 +37,7 @@ Phone 390
 +---------------------------+
 ```
 
-Align page text and block edges to one rail. Align sources to the start of the entry. At 1024 narrow the rails before shortening the line further. At 360 keep 20 dp insets, wrap names, and let the page scroll above fixed navigation. In edit and capture, replace navigation with focused writing controls.
+Align page text and block edges to one rail. Align sources to the start of the entry. At 1024 narrow the gutters before shortening the line further. At 360 keep 20 dp insets, wrap names, and let the page scroll above fixed navigation. In edit and capture, replace navigation with focused writing controls.
 
 ## Self-review against defaults
 
@@ -51,6 +51,8 @@ Keep the paired brackets a writer types. A live name carries two close strokes a
 
 Open [the screen index](prototype/index.html) from disk. The sun or moon switches the theme and carries it into linked views. Use Ctrl+K or Cmd+K in the workspace. Search for “glass”, follow a source from Iria's entry or open the missing Ninth Bell. Select an event to read it, drag a zoomed map or tap a pin. On phone, tap Capture, enter text, then tap Save idea. The direct capture link shows a note in progress. This is a static study. Creation, saving and sync are illustrated interactions with no backing store. Reloading restores the sample data.
 
+The web sidebar is now an icon rail with pinned portraits and a Browse by kind flyout. The cover spans the full workspace on [world home](prototype/home.html). Press **Alt+J**, select the dock button above the theme switch or rest the pointer at the bottom edge to open the navigation dock. Scroll or use Left and Right to choose, then press Enter or click an item to open it. Escape returns focus.
+
 The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the phone at 390 × 844. Playwright captures both in Chromium at twice the logical resolution. Lossy WebP at quality 82 keeps the full set small enough to browse offline.
 
 <details>
@@ -60,6 +62,7 @@ The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the ph
 | --- | --- | --- |
 | Screen index | [Light](screenshots/index-light.webp) | [Dark](screenshots/index-dark.webp) |
 | World home | [Light](screenshots/home-light.webp) | [Dark](screenshots/home-dark.webp) |
+| World home with dock | [Light](screenshots/home-dock-light.webp) | [Dark](screenshots/home-dock-dark.webp) |
 | Entity page | [Light](screenshots/entity-light.webp) | [Dark](screenshots/entity-dark.webp) |
 | Lower manuscript | [Light](screenshots/entity-blocks-light.webp) | [Dark](screenshots/entity-blocks-dark.webp) |
 | Command palette | [Light](screenshots/palette-light.webp) | [Dark](screenshots/palette-dark.webp) |
@@ -127,7 +130,7 @@ The 1.125 scale, rounded to whole pixels, runs through 12, 13, 14, 16, 18, 20, 2
 | Manuscript headings | Literata 700 | 23/32 web, 20/28 phone |
 | World and entity titles | Literata 700 | 41/56 and 46/64 web, 32/44 phone |
 
-Use a 4 px grid with 2 px half-steps for optical spacing. Separate icon and label by 8, rows by 12–16, groups by 24–32. The sidebar is 248 px wide and becomes 216 at 1180. Give sources 23% of the viewport clamped to 260–360. Limit the central article including gutters to 830 px and its paragraphs to 64ch. At 1024, keep 24 px article insets. Phone uses 20 dp page insets, a 56 dp top bar and 72 dp navigation plus the safe area. Text may grow and wrap. Expand rows for long names and let long atomic labels wrap internally if the line is narrower than the name.
+Use a 4 px grid with 2 px half-steps for optical spacing. Separate icon and label by 8, rows by 12–16, groups by 24–32. The web icon rail is 72 px wide. Give sources 23% of the viewport clamped to 260–360. Limit the central article including gutters to 830 px and its paragraphs to 64ch. At 1024, keep 24 px article insets. Phone uses 20 dp page insets, a 56 dp top bar and 72 dp navigation plus the safe area. Text may grow and wrap. Expand rows for long names and let long atomic labels wrap internally if the line is narrower than the name.
 
 Reserve 4 px corners for small labels, 8 for controls, 14 for images or dialogs and fully round shapes for identity nodes. Keep lists flat. Float only transient surfaces or controls over imagery with the theme shadow at (0, 8), blur 24 and spread 0. Draw icons on a 24-unit square, 1.8-unit strokes with rounded joins, normally 20 px. Pair kind colours with a person, pin, flag, calendar or cube and the kind name. No icon font.
 
@@ -137,7 +140,7 @@ Use 120 ms for a pressed or hovered colour, 180 ms for opening a dialog and no a
 
 | Component | States and behaviour |
 | --- | --- |
-| World switcher, home and sidebar | Current world, archived draft, empty and populated. Pinned names remain reachable while writing. The empty state starts with Create entity. Use local preferences for pins in this study. |
+| World switcher, home and icon rail | Current world, archived draft, empty and populated. Pinned names remain reachable while writing. The empty state starts with Create entity. Use local preferences for pins in this study. |
 | Browse and command palette | Idle, focused, typed, selected, empty. Use arrows and Enter, Esc to dismiss. Show the matching title, tag, field or body excerpt. Search within the authorised world. Phone combines name search with a kind filter and a clear recovery instruction. |
 | Entity | Read, edit, saved. Bind the Pilot template to `character`. Its `home_port` and `allegiance` are text values with a unique name lookup for navigation. `born` is a calendar date. Navigator and Saltborn are tags. Only inline content mentions contribute backlinks. |
 | Mention and source | Live targets display the current title. For a deleted or missing target retain the typed label, dashes and question mark. Offer creation for a new name and a picker for ambiguous matches. Resolve exact titles before aliases. Show one source per live entry. Derive sources locally on phone. On a public wiki render inaccessible targets as plain labels and omit their sources. |

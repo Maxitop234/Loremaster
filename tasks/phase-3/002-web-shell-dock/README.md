@@ -1,7 +1,7 @@
 # 002. Web shell: icon rail and bottom navigation dock
 
 - Phase: 3
-- Status: todo
+- Status: done
 - Related ADRs: 0005
 
 ## Goal
@@ -18,10 +18,10 @@ Owner's words: "I am thinking we could have a pop up menu appear on the bottom. 
 - Out: phone screens (keep their bottom nav as is), entity browser contents (task 003).
 
 ## Acceptance criteria
-- [ ] All web screens use the icon rail; no text sidebar remains.
-- [ ] Bottom dock opens three ways, cycles with wheel and arrows, opens with Enter/click, closes with Escape, traps and returns focus correctly.
-- [ ] Screenshots: home with dock closed and open (light + dark), plus one other screen with the new rail.
-- [ ] README revision note says what changed and the dock shortcut.
+- [x] All web screens use the icon rail; no text sidebar remains.
+- [x] Bottom dock opens three ways, cycles with wheel and arrows, opens with Enter/click, closes with Escape, traps and returns focus correctly.
+- [x] Screenshots: home with dock closed and open (light + dark), plus one other screen with the new rail.
+- [x] README revision note says what changed and the dock shortcut.
 
 ## Shared rules (all prototype revision tasks)
 - Work only in `docs/design/prototype/`, `docs/design/screenshots/` and `docs/design/README.md` (short revision note). Static HTML/CSS/vanilla JS, no build step, no network requests, colours from `tokens.css` only, new tokens added to `contracts/design-tokens/tokens.json` too.

@@ -82,6 +82,7 @@ document.addEventListener("click", e => {
     e.preventDefault();
     preview(el.dataset.peek);
   }
+  if (el.hasAttribute("data-search")) openSearch();
   if (el.hasAttribute("data-create")) start(el.dataset.create);
   if (el.hasAttribute("data-world") || el.hasAttribute("data-archive")) {
     e.preventDefault();
@@ -128,7 +129,6 @@ function openSearch() {
   $("#finder input").focus();
 }
 if ($("[data-search]")) {
-  $("[data-search]").onclick = openSearch;
   document.addEventListener("keydown", e => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
