@@ -1,0 +1,15 @@
+name: loremaster
+services:
+  postgres:
+    image: postgres:16-alpine
+    ports:
+      - "127.0.0.1:54316:5432"
+    environment:
+      POSTGRES_DB: loremaster
+      POSTGRES_USER: loremaster
+      POSTGRES_PASSWORD: secret
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./database/create-test-db.sql:/docker-entrypoint-initdb.d/test.sql:ro
+volumes:
+  postgres-data:
