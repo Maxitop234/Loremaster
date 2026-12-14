@@ -1,7 +1,7 @@
 # 012. Home leads with writing, not an activity log
 
 - Phase: 3 (prototype)
-- Status: todo
+- Status: done
 - Related ADRs: 0005; UI/UX review finding 3 (high), part 3 of 4
 
 ## Goal
@@ -20,10 +20,10 @@ Web home (`home.html`) leads with "Recent edits", an activity log (icon, name, k
 - Out: other screens.
 
 ## Acceptance criteria
-- [ ] Home opens with Continue writing (title, excerpt in Literata, action), then Threads to pull with working Create actions, then a map thumbnail link.
-- [ ] No activity-log list of icon/kind/time rows on home.
-- [ ] Missing links in Threads to pull use the broken-link style and are announced as missing.
-- [ ] No overflow at 1024 px. Screenshots: home (light + dark), replacing the existing home shots.
+- [x] Home opens with Continue writing (title, excerpt in Literata, action), then Threads to pull with working Create actions, then a map thumbnail link.
+- [x] No activity-log list of icon/kind/time rows on home.
+- [x] Missing links in Threads to pull use the broken-link style and are announced as missing.
+- [x] No overflow at 1024 px. Screenshots: home (light + dark), replacing the existing home shots.
 
 ## Shared rules (all prototype revision tasks)
 - Work only in `docs/design/prototype/`, `docs/design/screenshots/` and `docs/design/README.md` (short revision note), plus `contracts/design-tokens/tokens.json` when a token is added or changed (keep `tokens.css` in step by hand: it has no generator). Static HTML/CSS/vanilla JS, no build step, no network requests, colours from `tokens.css` only.
