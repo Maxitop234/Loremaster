@@ -1,7 +1,7 @@
 # 008. Phone reading shows web blocks
 
 - Phase: 3 (prototype)
-- Status: todo
+- Status: done
 - Related ADRs: 0005; UI/UX review finding 2 (high)
 
 ## Goal
@@ -21,11 +21,11 @@ In phone **read** mode (`read.html`), the two-column section, toggle, stat block
 - Out: converter code, other screens.
 
 ## Acceptance criteria
-- [ ] `read.html` shows the content of all five blocks inline, in reading order, with no collapsed group.
-- [ ] No horizontal page overflow at 360 px; any internal scroller is keyboard reachable and labelled.
-- [ ] The strings "preserved web blocks" and "Preserved here" no longer appear in the prototype.
-- [ ] `edit.html` still shows placeholders for those blocks, with plain-language wording.
-- [ ] Screenshots: phone read, scrolled to show the two-column section and stat block (light + dark), and phone edit placeholder if its wording changed.
+- [x] `read.html` shows the content of all five blocks inline, in reading order, with no collapsed group.
+- [x] No horizontal page overflow at 360 px; any internal scroller is keyboard reachable and labelled.
+- [x] The strings "preserved web blocks" and "Preserved here" no longer appear in the prototype.
+- [x] `edit.html` still shows placeholders for those blocks, with plain-language wording.
+- [x] Screenshots: phone read, scrolled to show the two-column section and stat block (light + dark), and phone edit placeholder if its wording changed.
 
 ## Shared rules (all prototype revision tasks)
 - Work only in `docs/design/prototype/`, `docs/design/screenshots/` and `docs/design/README.md` (short revision note), plus `contracts/design-tokens/tokens.json` when a token is added or changed (keep `tokens.css` in step by hand: it has no generator). Static HTML/CSS/vanilla JS, no build step, no network requests, colours from `tokens.css` only.

@@ -316,6 +316,17 @@ input::placeholder,textarea::placeholder {opacity:1;color:var(--secondary)}
 .phone .story h2 {margin-bottom:var(--s-12)}
 .phone .mention:is(a,button) {display:inline-flex;align-items:baseline;vertical-align:baseline;gap:0;margin-block:calc(0px - var(--s-10));padding-block:var(--s-10)}
 .phone .callout,.notice,.fallback {font-size:var(--t-14);line-height:var(--l-22);padding:var(--s-16);gap:var(--s-10)}
+#read .columns {grid-template-columns:1fr;gap:var(--s-16)}
+#read .columns p {margin-bottom:0}
+#read .story details {margin-top:var(--s-24);padding-block:var(--s-8)}
+#read details p {margin:0 0 var(--s-12)}
+#read .stats {display:flex;gap:0;font-size:inherit;margin:0;padding:var(--s-12) 0}
+#read .stats div:last-child {display:block;padding-top:0}
+#read th,#read td {padding:var(--s-12) var(--s-4)}
+#read :is(th,td):last-child {text-align:right}
+#read .gallery {grid-template-columns:1fr 1fr}
+#read .gallery figure:first-child {grid-column:1/-1}
+#read .gallery figure:first-child img {aspect-ratio:3/1}
 .phone .refs {margin-top:var(--s-24)}
 .fallback {background:var(--ground);margin:var(--s-16) 0}
 .fallback span {color:var(--secondary)}

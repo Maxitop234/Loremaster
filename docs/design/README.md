@@ -89,11 +89,11 @@ The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the ph
 | Empty search | [Light](screenshots/no-results-light.webp) | [Dark](screenshots/no-results-dark.webp) |
 | Phone worlds | [Light](screenshots/worlds-light.webp) | [Dark](screenshots/worlds-dark.webp) |
 | Entity list | [Light](screenshots/list-light.webp) | [Dark](screenshots/list-dark.webp) |
-| Read entity | [Light](screenshots/read-light.webp) | [Dark](screenshots/read-dark.webp) |
+| Read entity, from In port to Pilot skills | [Light](screenshots/read-light.webp) | [Dark](screenshots/read-dark.webp) |
 | Incoming references | [Light](screenshots/read-sources-light.webp) | [Dark](screenshots/read-sources-dark.webp) |
 | Edit entity | [Light](screenshots/edit-light.webp) | [Dark](screenshots/edit-dark.webp) |
 | Mention suggestions | [Light](screenshots/edit-mention-light.webp) | [Dark](screenshots/edit-mention-dark.webp) |
-| Preserved blocks | [Light](screenshots/edit-blocks-light.webp) | [Dark](screenshots/edit-blocks-dark.webp) |
+| Web editing placeholders | [Light](screenshots/edit-blocks-light.webp) | [Dark](screenshots/edit-blocks-dark.webp) |
 | Quick capture | [Light](screenshots/capture-light.webp) | [Dark](screenshots/capture-dark.webp) |
 | Offline | [Light](screenshots/sync-light.webp) | [Dark](screenshots/sync-dark.webp) |
 | Compare Vesper Quay edits | [Light](screenshots/sync-compare-light.webp) | [Dark](screenshots/sync-compare-dark.webp) |
@@ -105,7 +105,9 @@ The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the ph
 
 In the first captures, a map layer covered a western pin at 1024, the handset's inline hit areas opened gaps in paragraphs and incoming sources were hard to discover below the fold. The final layout puts the layer key at bottom left, centres each 48 dp link on a reading line and offers a source count at the top of the phone. Direction marks clarify who taught whom in the graph. Removed the home page's saved indicator because nothing there is editable.
 
-On the phone, docking six writing controls above the keyboard keeps them within reach as the manuscript scrolls. Type `[[` or tap Mention to [search local names](prototype/edit.html?mention=1) with the insertion point still visible. Labelled fields make the Pilot details editable in place, while distinct icons help writers recognise each preserved web block. [Offline](prototype/sync.html), a note below the disabled Sync now button tells writers they need a connection. [Back online](prototype/sync.html?online=1), the button becomes available and the queue stays visible until sync finishes. Choose **Compare** on Vesper Quay to review the underlined changes and restore the phone copy or keep the web version.
+On the phone, [read mode](prototype/read.html) renders every block it understands visually, stacking columns and fitting tables and galleries to the page. Only [edit mode](prototype/edit.html) uses placeholders for sections edited on the web.
+
+On the phone, docking six writing controls above the keyboard keeps them within reach as the manuscript scrolls. Type `[[` or tap Mention to [search local names](prototype/edit.html?mention=1) with the insertion point still visible. Labelled fields make the Pilot details editable in place, while distinct icons help writers recognise each section edited on the web. [Offline](prototype/sync.html), a note below the disabled Sync now button tells writers they need a connection. [Back online](prototype/sync.html?online=1), the button becomes available and the queue stays visible until sync finishes. Choose **Compare** on Vesper Quay to review the underlined changes and restore the phone copy or keep the web version.
 
 ## Implementation language
 
