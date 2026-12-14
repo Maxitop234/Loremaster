@@ -1,7 +1,7 @@
 # 003. Entity browser as a card lookup
 
 - Phase: 3
-- Status: todo
+- Status: done
 - Related ADRs: 0004, 0005
 
 ## Goal
@@ -18,9 +18,9 @@ Owner's words: "Clicking entities automatically opens a search menu. I want it t
 - Out: the shell (task 002).
 
 ## Acceptance criteria
-- [ ] `entities.html` exists, linked from the rail, the dock and `index.html`.
-- [ ] Kind, tag and text filters combine and update live; sort works; preview opens and closes with mouse and keyboard.
-- [ ] Screenshots: browser default, filtered, preview open, no results (light + dark); phone list if changed.
+- [x] `entities.html` exists, linked from the rail, the dock and `index.html`.
+- [x] Kind, tag and text filters combine and update live; sort works; preview opens and closes with mouse and keyboard.
+- [x] Screenshots: browser default, filtered, preview open, no results (light + dark); phone list if changed.
 
 ## Shared rules (all prototype revision tasks)
 - Work only in `docs/design/prototype/`, `docs/design/screenshots/` and `docs/design/README.md` (short revision note). Static HTML/CSS/vanilla JS, no build step, no network requests, colours from `tokens.css` only, new tokens added to `contracts/design-tokens/tokens.json` too.

@@ -31,7 +31,7 @@ function notify(text) {
   setTimeout(() => toast.hidden = true, 2400);
 }
 function preview(key) {
-  const [name, kind, description] = lore[key];
+  const {name, kind, summary: description} = lore[key];
   const picture = ["fleet","port","oran","iria"].includes(key)
     ? '<img alt="" src="art/' + key + '.webp">' : "";
   $("#peek>div").innerHTML = picture + '<span class="muted">' + kind +
@@ -103,10 +103,10 @@ function search() {
   const query = value.toLowerCase();
   const results = [];
   for (const key of [...new Set([...Object.keys(examples), ...Object.keys(lore)])]) {
-    const [name,kind,desc] = lore[key];
+    const {name,kind,summary:desc} = lore[key];
     const match = [...(examples[key] ? [examples[key]] : []),
       ["Title",name],["Kind",kind],["Body",desc]].find(([,text]) => text.toLowerCase().includes(query));
-    if (!match || page === "empty") continue;
+    if (!match || page === "empty" || (page === "entities" && params.has("empty"))) continue;
     const [source,text] = match;
     const index = text.toLowerCase().indexOf(query);
     const excerpt = text.slice(0,index) + "<mark>" + text.slice(index,index+query.length) + "</mark>" + text.slice(index+query.length);
@@ -143,7 +143,10 @@ if (finder) {
   field.onkeydown = e => {
     const hits = all("#matches a");
     const selected = $("#matches .selected");
-    if (e.key === "Enter") (selected || $("#matches button"))?.click();
+    if (e.key === "Enter") {
+      e.preventDefault();
+      (selected || $("#matches button"))?.click();
+    }
     if (!hits.length || !["ArrowDown","ArrowUp"].includes(e.key)) return;
     e.preventDefault();
     const next = hits[(hits.indexOf(selected) + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length];
@@ -151,8 +154,7 @@ if (finder) {
     next.classList.add("selected");
     next.scrollIntoView({block:"nearest"});
   };
-  if (params.has("kind") && params.get("kind") !== "All") field.value = params.get("kind");
-  if (field.value || params.has("kind")) openSearch();
+  if (field.value) openSearch();
 }
 
 function write(on) {
@@ -167,20 +169,6 @@ if ($("#write")) $("#write").onclick = () => {
   if (!editing) $(".story p").focus();
 };
 if (page === "edit") write(true);
-if (page === "list") {
-  function filter() {
-    let count = 0;
-    for (const el of all(".results a")) {
-      el.hidden = !el.textContent.toLowerCase().includes($(".find input").value.toLowerCase()) ||
-        !el.querySelector(".kind").textContent.includes($(".filters select").value);
-      if (!el.hidden) count++;
-    }
-    $("#count").textContent = count + (count === 1 ? " entity" : " entities");
-    $(".none").hidden = !!count;
-  }
-  $(".find input").oninput = $(".filters select").onchange = filter;
-  filter();
-}
 if (page === "capture" && params.has("new")) $("textarea").value = "";
 if (page === "capture") $(".capture").onsubmit = e => {
   e.preventDefault();
@@ -231,7 +219,7 @@ if ($(".atlas")) {
     if (phone) return preview(key);
     all(".marker").forEach(item => item.ariaPressed = String(item === el));
     $(".popover>div").innerHTML = (key === "port" ? '<img src="art/port.webp" alt="">' : "") +
-      '<span class="muted">Location</span><h2>' + lore[key][0] + '</h2><a class="primary" href="#' +
+      '<span class="muted">Location</span><h2>' + lore[key].name + '</h2><a class="primary" href="#' +
       key + '" data-peek="' + key + '">Open location</a>';
     panel.hidden = false;
     const bounds = el.getBoundingClientRect();

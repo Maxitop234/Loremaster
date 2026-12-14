@@ -40,13 +40,13 @@ function closeSuggestions(link) {
 
 function suggest() {
   const term = query.value.trim().toLowerCase();
-  const matches = Object.entries(lore).filter(([key, [name]]) =>
-    key !== "iria" && name.toLowerCase().includes(term));
+  const matches = Object.entries(lore).filter(([key, {name}]) =>
+    key !== (params.get("id") || "iria") && name.toLowerCase().includes(term));
   const results = $("#suggestions");
   results.replaceChildren();
-  for (const [key, [name, kind]] of matches) {
+  for (const [key, {name, kind}] of matches) {
     const button = document.createElement("button");
-    const thumb = ["port","fleet","oran"].includes(key)
+    const thumb = ["iria","port","fleet","oran"].includes(key)
       ? '<img class="thumb" alt="" src="art/' + key + '.webp">'
       : '<span class="thumb teal" aria-hidden="true">' + name[0] + '</span>';
     button.innerHTML = thumb + name + '<small>' + kind + '</small>';
