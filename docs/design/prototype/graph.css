@@ -1,0 +1,78 @@
+#graph .visual {min-height:0}
+#graph header,.graph-controls {flex:none}
+#graph .quiet {min-height:36px;padding:0 var(--s-8)}
+#graph .quiet svg {width:20px;height:20px}
+.graph-workspace {display:flex;flex:1;min-height:0}
+.network {touch-action:none;user-select:none;cursor:grab;overflow:clip}
+.network:focus-visible {outline-offset:-3px}
+.network>svg {color:var(--control);pointer-events:none}
+.network path.active {color:var(--accent);stroke-width:2.5}
+.network path.draft {stroke-dasharray:6 6}
+.node,.edge {position:absolute;width:max-content}
+.node {--diameter:var(--size);z-index:1;transform:translate(-50%,calc(var(--diameter) / -2));flex-direction:column;gap:var(--s-6);cursor:grab}
+.node[data-key=iria] {--diameter:calc(var(--size) * 1.5)}
+.node:hover {background:none}
+.node .thumb {width:var(--diameter);height:var(--diameter);border:4px solid var(--surface);border-radius:50%;outline:1px solid var(--line)}
+.node .thumb svg {width:45%;height:45%}
+.node strong,.edge {background:var(--surface);padding:var(--s-4) var(--s-10);border-radius:var(--r-small)}
+.node[data-key=iria] .thumb {outline:3px solid var(--accent)}
+.node[data-key=iria] strong {font:var(--weight-bold) var(--t-23)/var(--l-32) var(--family-book)}
+.node:is(:hover,[aria-pressed=true]) .thumb {outline:3px solid var(--accent);outline-offset:2px}
+.node[aria-pressed=true] strong {background:var(--accent);color:var(--onAccent)}
+.network.compact .node strong {font-size:var(--t-14);line-height:var(--l-20);padding:var(--s-2) var(--s-6)}
+.network.compact .node .thumb {border-width:2px}
+.network.overview .node {gap:var(--s-2)}
+.network.overview .node strong {font-size:var(--t-12);line-height:var(--l-16);max-width:82px;padding-inline:var(--s-4)}
+.edge {transform:translate(-50%,-50%);color:var(--secondary);gap:var(--s-6);font:var(--weight-medium) var(--t-13)/var(--l-22) var(--family-ui);border:1px solid var(--line)}
+.edge span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+.edge svg {width:10px;height:10px;fill:currentColor;stroke:none}
+.edge svg[viewBox="0 0 20 12"] {width:16px}
+.edge:is(:hover,:focus-visible,.active) {border-color:var(--accent);color:var(--accent);background:var(--tint)}
+.edge.draft {border-style:dashed}
+.compact .edge {padding:var(--s-2) var(--s-6)}
+.compact .edge span {max-width:88px}
+.overview .edge {font-size:var(--t-12);line-height:var(--l-16);gap:var(--s-4);padding-inline:var(--s-4)}
+.network.grabbing,.network.grabbing .node {cursor:grabbing}
+.network :is(.dragging,:focus-visible,:hover).node,.edge:is(:hover,:focus-visible) {z-index:2}
+
+.graph-controls {height:60px;padding:0 var(--s-24);border-top:1px solid var(--line);font-size:var(--t-14)}
+#hint {color:var(--secondary)}
+#percent {width:48px;text-align:center;font-variant-numeric:tabular-nums}
+#view-controls {flex:none}
+#fit {margin-left:var(--s-8)}
+#selection {gap:var(--s-12)}
+.danger {color:var(--danger);min-height:36px;padding:0 var(--s-8)}
+.danger:hover {background:var(--blush);color:var(--danger)}
+#keys dl {display:grid;grid-template-columns:1fr auto;gap:var(--s-12);margin-top:var(--s-24)}
+#keys dd {text-align:right}
+
+.graph-workspace aside {width:clamp(324px,26vw,368px);border-left:1px solid var(--line);padding:var(--s-20) var(--s-24);overflow:auto;font-size:var(--t-14)}
+.graph-workspace aside .between {margin-bottom:var(--s-20)}
+#tray {display:flex;flex-direction:column;padding-bottom:0}
+#tray .filters {gap:var(--s-8)}
+#tray .find {padding-inline:var(--s-10)}
+#tray select {height:46px;border:1px solid var(--control);border-radius:var(--r-control);padding-inline:var(--s-8);background:var(--surface)}
+#available {margin:var(--s-16) 0 var(--s-8)}
+#results {overflow:auto;margin:0 calc(-1 * var(--s-12));padding:0 var(--s-12)}
+#results button {width:100%;justify-content:start;text-align:left;gap:var(--s-12);padding:var(--s-12) var(--s-6);border-radius:0;border-top:1px solid var(--line)}
+#results button:focus-visible {outline-offset:-3px}
+#results button>svg {margin-left:auto;color:var(--accent)}
+.graph-workspace aside .thumb {width:40px;height:40px;flex:none;border-radius:50%}
+.graph-workspace aside strong {font-size:var(--t-16)}
+.graph-workspace aside small {display:block;font-size:var(--t-14);font-weight:var(--weight-regular);line-height:var(--l-20);color:var(--secondary)}
+.endpoints {display:grid;grid-template-columns:1fr auto;gap:var(--s-16) var(--s-8);align-items:center;background:var(--ground);border-radius:var(--r-control);padding:var(--s-16)}
+.endpoints .row {grid-column:1}
+.endpoints button {grid-row:1/3;grid-column:2;color:var(--accent);background:var(--surface);border:1px solid var(--line)}
+.endpoints button:hover {background:var(--tint)}
+#wording {font-size:var(--t-16)}
+#suggestions-graph {display:flex;gap:var(--s-8);flex-wrap:wrap;margin-top:calc(-1 * var(--s-12))}
+#suggestions-graph button {padding:var(--s-4) var(--s-10);background:var(--ground);color:var(--accent)}
+#suggestions-graph button:hover {background:var(--tint)}
+#editor fieldset {padding:0;margin:var(--s-24) 0;border:0}
+#editor legend {font-weight:var(--weight-semi);margin-bottom:var(--s-6);padding:0}
+#editor fieldset label {position:relative;display:flex;gap:var(--s-6);align-items:center;justify-content:center;margin:0;flex:1;border:1px solid var(--control);border-radius:var(--r-control);height:42px;cursor:pointer}
+#editor fieldset label:has(:checked) {background:var(--tint);color:var(--accent);border-color:var(--accent)}
+#editor fieldset label:has(:focus-visible) {outline:3px solid var(--accent);outline-offset:2px}
+#editor input[type=radio] {position:absolute;inset:0;opacity:0;height:100%;margin:0;cursor:pointer}
+#editor .primary {flex:1}
+#delete-edge {margin:var(--s-24) auto 0}

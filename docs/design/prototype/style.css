@@ -194,21 +194,10 @@ figcaption {font-size:var(--t-14);color:var(--secondary)}
 .network,.atlas {position:relative;flex:1;isolation:isolate;overflow:hidden}
 .network {background-color:var(--ground);background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:20px 20px}
 .network>svg,.route,.chart,.sea {position:absolute;inset:0;width:100%;height:100%}
-.network>svg {color:var(--control)}
-.network>a,.network>span,.marker {position:absolute;transform:translate(-50%,-50%)}
-.network>a {display:grid;place-items:center;gap:var(--s-6);font-size:var(--t-16)}
-.network .thumb {width:76px;height:76px;border:4px solid var(--surface);border-radius:50%;outline:1px solid var(--line)}
-.network .thumb svg {width:32px;height:32px}
-.network a:first-of-type .thumb {width:114px;height:114px;outline:3px solid var(--accent)}
-.network a:first-of-type strong {font:var(--weight-bold) var(--t-23)/var(--l-32) var(--family-book)}
-.network strong,.network>span {background:var(--surface);padding:var(--s-4) var(--s-10);border-radius:var(--r-small)}
-.network>span {color:var(--secondary);font-size:var(--t-13);border:1px solid var(--line)}
-.network a:hover .thumb {outline:3px solid var(--accent)}
-.network a:hover strong {color:var(--accent)}
 .sea {touch-action:none;cursor:grab;transform-origin:0 0}
 .chart {object-fit:fill;pointer-events:none}
 .route {color:var(--paper);stroke-width:3;stroke-dasharray:6 8;pointer-events:none}
-.marker {width:48px;height:48px;transform:translate(-50%,-75%) scale(var(--inverse,1));transform-origin:50% 75%}
+.marker {position:absolute;width:48px;height:48px;transform:translate(-50%,-75%) scale(var(--inverse,1));transform-origin:50% 75%}
 .marker:hover,.marker:focus-visible {background:none}
 .marker svg {width:44px;height:44px;stroke:var(--paper);fill:var(--pin);stroke-width:1.4}
 .marker.port svg {fill:var(--accent);stroke:var(--onAccent)}
@@ -368,8 +357,6 @@ input::placeholder,textarea::placeholder {opacity:1;color:var(--secondary)}
 .phone .popover .icon {top:0;right:0}
 .phone #peek .entry>svg {display:block}
 .lane::before {content:"";position:absolute;inset:0 0 0 15%;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) left/16.666667% 100% repeat-x;z-index:-1}
-.network>span svg {margin-left:var(--s-4);vertical-align:middle;width:10px;height:10px;fill:var(--secondary);stroke:none}
-.network>span {white-space:nowrap}
 .phone .jump {font-size:var(--t-14);color:var(--secondary);margin-right:auto}
 .phone .logo {display:flex;margin:0 var(--s-12)}
 .phone .logo .brand {font-size:var(--t-20)}
@@ -397,11 +384,6 @@ input::placeholder,textarea::placeholder {opacity:1;color:var(--secondary)}
 #matches a small {flex:none}
 .map-focus:focus-visible,.marker:focus-visible {outline-color:var(--pin);box-shadow:0 0 0 6px var(--paper)}
 [contenteditable=true]:focus-visible {background:var(--ground);outline-offset:4px}
-@media(max-width:1180px) {
- .network>span {font-size:var(--t-12);padding:var(--s-4) var(--s-6)}
- .network .thumb {width:64px;height:64px}
- .network a:first-of-type .thumb {width:96px;height:96px}
-}
 #peek .worldLink img {width:36px;height:36px;margin:0}
 #finder button[data-close]:focus-visible {outline:3px solid var(--accent)}
 #worlds header .theme {margin-left:auto}

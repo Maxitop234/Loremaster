@@ -5,24 +5,100 @@
 <title>Relationships | Loremaster</title>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="graph.css">
 <script defer src="lore.js"></script>
 <script defer src="shell.js"></script>
 <script defer src="interface.js"></script>
+<script defer src="entity.js"></script>
+<script defer src="graph.js"></script>
 </head>
 <body class="web" id="graph">
 <aside class="rail" aria-label="Workspace"></aside>
 <main class="visual">
 <header class="row"><a href="home.html">The Glass Sea</a><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg><strong>Relationships</strong>
-<div class="actions row"><a class="quiet" href="entity.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6V20"/></svg>Open Iria Vale</a></div>
+<div class="actions row">
+  <button class="quiet" id="shortcuts"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2ZM6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8"/></svg>Shortcuts</button>
+  <button class="primary" id="add" aria-controls="tray" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add entities</button>
+</div>
 </header>
-<div class="network"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M19 27L50 48" vector-effect="non-scaling-stroke"/><path d="M50 48L80 24" vector-effect="non-scaling-stroke"/><path d="M50 48L76 74" vector-effect="non-scaling-stroke"/><path d="M50 48L22 74" vector-effect="non-scaling-stroke"/><path d="M19 27L48 14" vector-effect="non-scaling-stroke"/><path d="M48 14L80 24" vector-effect="non-scaling-stroke"/><path d="M48 86L76 74" vector-effect="non-scaling-stroke"/><path d="M48 86L22 74" vector-effect="non-scaling-stroke"/><path d="M19 27L22 74" vector-effect="non-scaling-stroke"/><path d="M80 24L76 74" vector-effect="non-scaling-stroke"/></svg><span style="left:34.5%;top:37.5%" data-dx="31" data-dy="21" aria-label="Oran Pike taught Iria Vale">taught<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1 10 6 2 11Z"/></svg></span><span style="left:65.0%;top:36.0%" data-dx="30" data-dy="-24" aria-label="Iria Vale born in Vesper Quay">born in<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1 10 6 2 11Z"/></svg></span><span style="left:63.0%;top:61.0%" data-dx="26" data-dy="26" aria-label="Iria Vale pilots for Red Fleet">pilots for<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1 10 6 2 11Z"/></svg></span><span style="left:36.0%;top:61.0%" data-dx="-28" data-dy="26" aria-label="Iria Vale carries Glass compass">carries<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1 10 6 2 11Z"/></svg></span><span style="left:33.5%;top:20.5%" data-dx="29" data-dy="-13" aria-label="Oran Pike leads Sounding Choir">leads<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1 10 6 2 11Z"/></svg></span><span style="left:64.0%;top:19.0%" data-dx="32" data-dy="10" aria-label="Sounding Choir guards Vesper Quay">guards<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1 10 6 2 11Z"/></svg></span><span style="left:62.0%;top:80.0%" data-dx="28" data-dy="-12" aria-label="Brine Court taxes Red Fleet">taxes<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1 10 6 2 11Z"/></svg></span><span style="left:35.0%;top:80.0%" data-dx="-26" data-dy="-12" aria-label="Brine Court seeks Glass compass">seeks<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1 10 6 2 11Z"/></svg></span><span style="left:20.5%;top:50.5%" data-dx="3" data-dy="47" aria-label="Oran Pike made Glass compass">made<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1 10 6 2 11Z"/></svg></span><span style="left:78.0%;top:49.0%" data-dx="-4" data-dy="50" aria-label="Vesper Quay hosts Red Fleet">hosts<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1 10 6 2 11Z"/></svg></span><a style="left:50%;top:48%" href="entity.html"><img class="thumb" src="art/iria.webp" alt=""><strong>Iria Vale</strong></a>
-<a style="left:19%;top:27%" href="#oran" data-peek="oran"><img class="thumb" src="art/oran.webp" alt=""><strong>Oran Pike</strong></a>
-<a style="left:80%;top:24%" href="#port" data-peek="port"><img class="thumb" src="art/port.webp" alt=""><strong>Vesper Quay</strong></a>
-<a style="left:76%;top:74%" href="#fleet" data-peek="fleet"><img class="thumb" src="art/fleet.webp" alt=""><strong>Red Fleet</strong></a>
-<a style="left:22%;top:74%" href="#glass" data-peek="glass"><span class="thumb teal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 10 6-10 6L2 8Zm10 6v9l-10 5-10-5V8m10 6v8"/></svg></span><strong>Glass compass</strong></a>
-<a style="left:48%;top:14%" href="#choir" data-peek="choir"><span class="thumb pink"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 22V4q4-3 8 0t7 0v10q-3 3-7 0t-8 0"/></svg></span><strong>Sounding Choir</strong></a>
-<a style="left:48%;top:86%" href="#court" data-peek="court"><span class="thumb pink"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 22V4q4-3 8 0t7 0v10q-3 3-7 0t-8 0"/></svg></span><strong>Brine Court</strong></a></div>
+<div class="graph-workspace">
+  <div class="network" tabindex="0" role="region" aria-label="Relationship graph" aria-describedby="hint">
+    <svg aria-hidden="true"></svg>
+    <div id="nodes"></div>
+    <div id="edges"></div>
+  </div>
+  <aside id="tray" aria-labelledby="tray-title" hidden>
+    <div class="between">
+      <h2 id="tray-title">Add entities</h2>
+      <button class="icon" aria-label="Close tray"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
+    </div>
+    <div class="filters">
+      <label class="find"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5"/></svg><input type="search" aria-label="Find entities" placeholder="Find entities"></label>
+      <select aria-label="Filter by kind"><option value="">All kinds</option></select>
+    </div>
+    <p id="available" class="muted" role="status"></p>
+    <div id="results"></div>
+  </aside>
+  <aside id="editor" aria-labelledby="editor-title" hidden>
+    <div class="between">
+      <h2 id="editor-title">New relationship</h2>
+      <button class="icon" aria-label="Close editor"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
+    </div>
+    <form>
+      <div class="endpoints">
+        <div class="row" id="source"></div>
+        <button type="button" class="icon" aria-label="Swap endpoints" title="Swap endpoints"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 20V4l-4 4m12-4v16l4-4"/></svg></button>
+        <div class="row" id="target"></div>
+      </div>
+      <label>Relationship label<input id="wording" required maxlength="255" pattern=".*\S.*" placeholder="Choose or type a label" autocomplete="off"></label>
+      <div id="suggestions-graph"></div>
+      <fieldset>
+        <legend>Direction</legend>
+        <div class="row">
+          <label><input type="radio" name="direction" value="one" checked><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-6-6 6 6-6 6"/></svg>One-way</label>
+          <label><input type="radio" name="direction" value="both"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-6-6 6 6-6 6M9 6l-6 6 6 6"/></svg>Two-way</label>
+        </div>
+      </fieldset>
+      <div class="row">
+        <button class="primary">Connect</button>
+        <button type="button" class="outline" id="cancel-edit">Cancel</button>
+      </div>
+      <button type="button" id="delete-edge" class="danger"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>Delete relationship</button>
+    </form>
+  </aside>
+</div>
+<footer class="graph-controls between">
+  <div class="row" id="selection" aria-live="polite">
+    <span id="hint">Select two entities to connect them, or a label to edit it.</span>
+    <a class="quiet" id="open-node" hidden></a>
+    <button class="danger" id="remove-node" hidden>Remove from graph</button>
+    <button class="primary" id="connect" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 15 6-6m-4-2 3-3a4.24 4.24 0 0 1 6 6l-3 3m-4 4-3 3a4.24 4.24 0 0 1-6-6l3-3"/></svg>Connect</button>
+    <button class="icon" id="clear-selection" aria-label="Clear selection" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
+  </div>
+  <div class="row" id="view-controls">
+    <button class="icon" id="zoom-out" aria-label="Zoom out"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <output id="percent" aria-label="Zoom"></output>
+    <button class="icon" id="zoom-in" aria-label="Zoom in"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button class="quiet" id="fit"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>Fit all</button>
+  </div>
+</footer>
 </main>
+
+<dialog id="keys" aria-labelledby="keys-title">
+<button class="icon" aria-label="Close" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
+<h2 id="keys-title">Graph shortcuts</h2>
+<dl>
+  <dt>Find an entity or label</dt><dd><kbd>Tab</kbd></dd>
+  <dt>Select or edit</dt><dd><kbd>Enter</kbd></dd>
+  <dt>Connect two selections</dt><dd><kbd>C</kbd></dd>
+  <dt>Move a focused entity</dt><dd><kbd>Shift</kbd> + arrows</dd>
+  <dt>Remove a focused entity</dt><dd><kbd>Delete</kbd></dd>
+  <dt>Pan</dt><dd>Arrow keys</dd>
+  <dt>Zoom</dt><dd><kbd>+</kbd> <kbd>−</kbd></dd>
+  <dt>Fit all</dt><dd><kbd>F</kbd></dd>
+  <dt>Cancel or clear</dt><dd><kbd>Esc</kbd></dd>
+</dl>
+</dialog>
 
 <dialog id="peek" aria-labelledby="peek-title">
 <button class="icon" aria-label="Close" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>

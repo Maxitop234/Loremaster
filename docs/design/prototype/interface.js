@@ -259,17 +259,3 @@ if ($(".atlas")) {
     if (!panel.hidden) pin($(".marker[aria-pressed=true]"));
   });
 }
-
-
-if (page === "graph") {
-  function arrows() {
-    const box = $(".network");
-    all("[data-dx]").forEach(label => {
-      const angle = Math.atan2(label.dataset.dy * box.clientHeight, label.dataset.dx * box.clientWidth);
-      label.querySelector("svg").style.transform = "rotate(" + angle + "rad)";
-    });
-  }
-  arrows();
-  window.addEventListener("resize", arrows);
-}
-

@@ -1,7 +1,7 @@
 # 004. Editable relationship graph
 
 - Phase: 3 (prototype of the Phase 5 module)
-- Status: todo
+- Status: done
 - Related ADRs: 0004, 0005
 
 ## Goal
@@ -18,9 +18,9 @@ Owner's words: "Make it so that the user can drag the icons around, and create c
 - Out: map (task 005).
 
 ## Acceptance criteria
-- [ ] Drag, connect, relabel/delete edge, add from tray, remove node, wheel zoom, pan and fit all work with mouse; keyboard alternatives exist for each.
-- [ ] Screenshots: default, dragging/connecting in progress with the label chooser, tray open (light + dark).
-- [ ] Open questions about schema fit recorded in README.
+- [x] Drag, connect, relabel/delete edge, add from tray, remove node, wheel zoom, pan and fit all work with mouse; keyboard alternatives exist for each.
+- [x] Screenshots: default, dragging/connecting in progress with the label chooser, tray open (light + dark).
+- [x] Open questions about schema fit recorded in README.
 
 ## Shared rules (all prototype revision tasks)
 - Work only in `docs/design/prototype/`, `docs/design/screenshots/` and `docs/design/README.md` (short revision note). Static HTML/CSS/vanilla JS, no build step, no network requests, colours from `tokens.css` only, new tokens added to `contracts/design-tokens/tokens.json` too.

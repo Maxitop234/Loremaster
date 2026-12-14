@@ -55,6 +55,8 @@ The web sidebar is now an icon rail with pinned portraits. The cover spans the f
 
 Choose **Entities** in the rail or dock to [browse cards](prototype/entities.html). On [phone](prototype/list.html), tap **Lore**. Both show pinned entries first. Combine a search with kind, tag and allegiance, then remove a filter with its ×. Use the arrow keys to move between cards. Click or press Enter once to preview and again to open the page. Escape returns to the card. Ctrl+K or Cmd+K still opens the web command palette.
 
+In [Relationships](prototype/graph.html), drag an entity or focus it and press **Shift + an arrow key**. Select two entities and choose **Connect** to preview a label and direction. Select a label to edit or delete the connection. **Add entities** searches the remaining names by kind. Removing a node hides its connections until you add it back. Graph edits last for the tab session, including reloads. Drag empty space or use the arrows to pan, zoom with the wheel or **+ / −**, and press **F** to fit all.
+
 The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the phone at 390 × 844. Playwright captures both in Chromium at twice the logical resolution. Lossy WebP at quality 82 keeps the full set small enough to browse offline.
 
 <details>
@@ -73,6 +75,8 @@ The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the ph
 | Lower manuscript | [Light](screenshots/entity-blocks-light.webp) | [Dark](screenshots/entity-blocks-dark.webp) |
 | Command palette | [Light](screenshots/palette-light.webp) | [Dark](screenshots/palette-dark.webp) |
 | Relationships | [Light](screenshots/graph-light.webp) | [Dark](screenshots/graph-dark.webp) |
+| Connecting two entities | [Light](screenshots/graph-connect-light.webp) | [Dark](screenshots/graph-connect-dark.webp) |
+| Add entities to the graph | [Light](screenshots/graph-tray-light.webp) | [Dark](screenshots/graph-tray-dark.webp) |
 | Map | [Light](screenshots/map-light.webp) | [Dark](screenshots/map-dark.webp) |
 | Timeline | [Light](screenshots/time-light.webp) | [Dark](screenshots/time-dark.webp) |
 | New world | [Light](screenshots/empty-light.webp) | [Dark](screenshots/empty-dark.webp) |
@@ -172,6 +176,8 @@ Attach a typed `ThemeExtension<LoreTheme>` to both themes for mention, broken, o
 For phone editing, let `Scaffold` resize its body for the keyboard. Stack an `Expanded` manuscript list, a height-limited suggestions list and a bottom `SafeArea` in a `Column`. Give each of the six actions an equal share of the row and at least 48 × 48 dp. Keep the document selection while searching, then insert the chosen mention and return focus to the text.
 
 ### Open questions
+
+Should each writer’s visible graph nodes and positions follow them across devices? The [schema](../architecture/erd.md) has no per-user layout. The prototype maps the label and source and target IDs to one `entity_relationships` row. One-way and two-way select types with `relationship_types.is_directed` true and false respectively. Swapping the endpoints reverses a one-way connection.
 
 Should entity pins follow a user across devices? Map pins describe places and cannot stand in for favourites. Should a conflict notice be available after a reinstall? The sample assumes the client can compare its base version with the server response. The exact conflict payload needs agreement in the sync protocol. Neither decision requires a schema edit in this study.
 
