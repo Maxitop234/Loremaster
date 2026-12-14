@@ -6,7 +6,7 @@ Laravel 13 + Inertia v3 + React 19 + TypeScript + Tailwind CSS. One application 
 - the versioned REST API for mobile (`app/Http/Controllers/Api/V1`, Sanctum tokens)
 - the shared domain layer both of them call (`app/Actions`, Form Requests, Policies)
 
-Not scaffolded yet: the Laravel app is created in Phase 3 (schema and extraction work in Phase 1 may scaffold it earlier). See `docs/ADR/0002-laravel-monolith.md`.
+Laravel 13 and Sanctum are scaffolded in Phase 1. See `docs/ADR/0002-laravel-monolith.md`. From this directory run `composer install`, copy `.env.example` to `.env`, run `php artisan key:generate`, then `docker compose up -d`. Once PostgreSQL is ready on port 54316, run `php artisan migrate` and `php artisan test`. Tests reset the separate `loremaster_test` database.
 
 Planned layout:
 
