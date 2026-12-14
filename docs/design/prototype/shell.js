@@ -53,6 +53,9 @@
     <div popover id="account" class="flyout">
       <h3>Mara Lin</h3><button class="row" data-switch>${globe} Your worlds</button>
     </div>
+    <button id="dock-handle" aria-label="Open navigation dock" aria-haspopup="dialog" aria-controls="dock">
+      ${icon("m5 15 7-7 7 7")}
+    </button>
     <dialog id="dock" aria-label="Navigation dock" aria-describedby="dock-help">
       <nav aria-label="Workspace actions">${destinations.map(item => destination(item, true)).join("")}</nav>
       <div id="dock-help"><span><kbd>←</kbd> <kbd>→</kbd> or scroll to choose</span>
@@ -62,6 +65,7 @@
 
   const dock = document.querySelector("#dock");
   const launcher = document.querySelector("#launcher");
+  const handle = document.querySelector("#dock-handle");
   const items = Array.from(dock.querySelector("nav").children);
   let selected;
   function select(index) {
@@ -81,6 +85,7 @@
     select(destinations.findIndex(([key]) => key === current));
   }
   launcher.onclick = openDock;
+  handle.onclick = openDock;
   document.addEventListener("keydown", e => {
     if (e.altKey && e.code === "KeyJ" && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
       e.preventDefault();
@@ -101,21 +106,24 @@
   }, {passive:false});
   // Close before the shared click handlers open Search or Create entity.
   dock.onclick = e => {
-    if (e.target === dock || e.target.closest("a,button")) dock.close();
+    // The modal covers the handle. A second click can land on the help row.
+    const {left, right, top, bottom} = handle.getBoundingClientRect();
+    if (e.clientX >= left && e.clientX <= right && e.clientY >= top && e.clientY <= bottom) {
+      e.preventDefault();
+      e.stopPropagation();
+      dock.close();
+    } else if (e.target === dock || e.target.closest("a,button")) dock.close();
     else items[selected].focus({preventScroll:true});
   };
 
-  let dwell;
-  function cancelDwell() {
-    clearTimeout(dwell);
-  }
   document.addEventListener("pointermove", e => {
-    cancelDwell();
-    if (!dock.open && e.pointerType === "mouse" && !e.buttons && e.clientY >= innerHeight - 6) {
-      dwell = setTimeout(openDock, 400);
-    }
+    const near = e.pointerType === "mouse" && !e.buttons && e.clientY >= innerHeight - 64
+      && e.clientX >= innerWidth / 3 && e.clientX <= 2 * innerWidth / 3;
+    handle.classList.toggle("near", near);
   });
-  document.addEventListener("pointerdown", cancelDwell);
-  document.documentElement.addEventListener("pointerleave", cancelDwell);
-  window.addEventListener("blur", cancelDwell);
+  function leaveZone() {
+    handle.classList.remove("near");
+  }
+  document.documentElement.addEventListener("pointerleave", leaveZone);
+  window.addEventListener("blur", leaveZone);
 })();

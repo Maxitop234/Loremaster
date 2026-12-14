@@ -66,8 +66,8 @@ kbd,.tags span {font:var(--weight-medium) var(--t-13)/var(--l-20) var(--family-u
 .rail [aria-current] svg {stroke-width:2.4}
 .rail footer {margin-top:auto;padding-top:var(--s-12)}
 .avatar {display:grid;place-items:center;background:var(--lilac);color:var(--sync);border-radius:50%;font-size:var(--t-13);font-weight:var(--weight-bold)}
-#launcher {background:var(--accent);color:var(--onAccent)}
-#launcher:hover:not(:focus-visible) {box-shadow:inset 0 0 0 2px var(--onAccent);outline:1px solid var(--accent)}
+#launcher,#dock-handle {background:var(--accent);color:var(--onAccent)}
+:is(#launcher,#dock-handle):hover:not(:focus-visible) {box-shadow:inset 0 0 0 2px var(--onAccent);outline:1px solid var(--accent)}
 .rail [aria-label]:is(a,button):is(:hover,:focus-visible)::after {
  content:attr(aria-label);position:fixed;left:var(--s-80);z-index:1;pointer-events:none;
  white-space:nowrap;font:var(--weight-medium) var(--t-14)/var(--l-22) var(--family-ui);letter-spacing:normal;
@@ -80,6 +80,20 @@ kbd,.tags span {font:var(--weight-medium) var(--t-13)/var(--l-20) var(--family-u
 #account {position-area:top right;align-self:end;margin-bottom:calc(-1 * var(--s-44))}
 .flyout h3 {padding:var(--s-8) var(--s-12)}
 .flyout .row {width:100%;justify-content:start;gap:var(--s-12);font-size:var(--t-14);padding:var(--s-8) var(--s-12)}
+#dock-handle {
+ position:fixed;inset:auto 0 var(--s-8);margin:auto;z-index:3;width:var(--s-44);height:var(--s-44);
+ box-shadow:var(--elevation);opacity:0;pointer-events:none;transition:opacity var(--motion-press) var(--motion-open)
+}
+#dock-handle:is(.near,:hover,:focus) {opacity:1;pointer-events:auto;transition-delay:0s}
+.web:has(dialog[open]) #dock-handle {opacity:0;pointer-events:none;transition:none}
+/* Leave room between the rail-side controls and the centred handle. */
+.graph-controls #selection,.map-controls #placement {max-width:calc(50vw - var(--s-96) - var(--s-36))}
+@media(max-width:1100px) {
+ .map-controls #layers {gap:var(--s-10)}
+}
+@media(max-height:848px) {
+ .event-detail .quiet {width:fit-content;margin-left:auto}
+}
 html:has(#dock[open]) {overflow:hidden}
 #dock {inset:auto 0 var(--s-24);margin:0 auto;width:min(900px,96vw);padding:var(--s-16);border:1px solid var(--line)}
 #dock[open] {animation:rise var(--motion-open) ease-out}
@@ -256,6 +270,7 @@ mark {background:transparent;color:var(--accent);font-weight:var(--weight-bold);
 .toast {position:fixed;bottom:96px;left:50%;transform:translateX(-50%);z-index:4;background:var(--text);color:var(--surface);border-radius:var(--r-control);padding:var(--s-12) var(--s-18);width:max-content;max-width:90vw}
 @media(prefers-reduced-motion:reduce) {
  * {animation-duration:var(--motion-reduced)!important;transition-duration:var(--motion-reduced)!important}
+ #dock-handle {transition-delay:0s}
 }
 /* Phone */
 .phone {background:var(--ground)}

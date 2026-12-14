@@ -1,7 +1,7 @@
 # 006. Dock: arrow handle instead of edge hover
 
 - Phase: 3
-- Status: todo
+- Status: done
 - Related ADRs: 0005; follows task 002
 
 ## Goal
@@ -17,11 +17,11 @@ Owner's words: "Instead of relying on the user to hold the mouse at the edge, we
 - Out: dock contents and behaviour once open (unchanged).
 
 ## Acceptance criteria
-- [ ] Resting the pointer at the bottom edge no longer opens the dock by itself.
-- [ ] Moving into the bottom-middle zone shows the arrow; leaving hides it; clicking it opens the dock.
-- [ ] Keyboard: Tab reaches the arrow and Enter/Space opens the dock; Alt+J and the rail button still work.
-- [ ] No overlap with the graph and map bottom bars at 1024 and 1440 widths.
-- [ ] Screenshots: arrow visible (home, light + dark), and graph or map with the arrow showing next to its bottom bar. Replace the old dock screenshots only if they changed; keep `docs/design/screenshots/` under 10 MB (recompress older shots if needed, in a separate commit).
+- [x] Resting the pointer at the bottom edge no longer opens the dock by itself.
+- [x] Moving into the bottom-middle zone shows the arrow; leaving hides it; clicking it opens the dock.
+- [x] Keyboard: Tab reaches the arrow and Enter/Space opens the dock; Alt+J and the rail button still work.
+- [x] No overlap with the graph and map bottom bars at 1024 and 1440 widths.
+- [x] Screenshots: arrow visible (home, light + dark), and graph or map with the arrow showing next to its bottom bar. Replace the old dock screenshots only if they changed; keep `docs/design/screenshots/` under 10 MB (recompress older shots if needed, in a separate commit).
 
 ## Validation
 - Every prototype page loads with network blocked: 0 failed requests, 0 console errors, both themes.
