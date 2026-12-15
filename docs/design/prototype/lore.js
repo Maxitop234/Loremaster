@@ -114,9 +114,9 @@ const lore = {
   },
   warmth: {
     name: "Warm water at dusk", kind: "Custom", edited: "2026-11-29",
-    summary: "A field note from the lowest steps of Vesper Quay.",
+    summary: "An idea from the lowest steps of Vesper Quay.",
     tags: ["Bells", "Tides"],
-    fields: {Template: "Field note", Place: "Vesper Quay"},
+    fields: {Template: "Idea", Place: "Vesper Quay"},
     body: "The water under Vesper Quay is warm. What if the bells are breathing? Tomorrow I’ll bring a lamp and watch for bubbles between the notes."
   },
   silas: {

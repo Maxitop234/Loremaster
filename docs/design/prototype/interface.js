@@ -187,12 +187,88 @@ if ($("#write")) $("#write").onclick = () => {
   if (!editing) $(".story p").focus();
 };
 if (page === "edit") write(true);
-if (page === "capture" && params.has("new")) $("textarea").value = "";
-if (page === "capture") $(".capture").onsubmit = e => {
-  e.preventDefault();
-  $(".capture button").textContent = "Saved on this phone";
-  $(".capture button").disabled = true;
-};
+if (page === "capture" || page === "list") {
+  const key = "glass-sea-ideas";
+  let ideas = [];
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(key));
+    if (Array.isArray(saved)) ideas = saved.filter(text => typeof text === "string");
+  } catch { /* Keep captures in memory when storage is unavailable. */ }
+
+  function ideaList() {
+    const list = document.createElement("ol");
+    list.className = "ideas";
+    for (const text of [...ideas,
+      "Who lights the beacon on nights when the keeper is at sea?",
+      "Oran recognises a ship by the sound of its rigging."
+    ]) {
+      const item = document.createElement("li");
+      const title = document.createElement("h3");
+      const [first, ...rest] = text.split("\n");
+      title.textContent = first;
+      item.append(title);
+      if (rest.length) item.append(rest.join("\n"));
+      list.append(item);
+    }
+    return list;
+  }
+
+  if (page === "list" && params.has("ideas")) {
+    const link = $(".lore-heading a");
+    $("h1").textContent = "Ideas";
+    link.textContent = "Entities";
+    link.href = "list.html?theme=" + html.dataset.theme;
+    $("#browser").hidden = true;
+    $(".scroll").append(ideaList());
+  }
+
+  if (page === "capture") {
+    const field = $(".capture textarea");
+    const status = $(".capture [role=status]");
+    const actions = $("#idea-actions");
+    const save = $(".capture>button");
+    const next = actions.querySelector("button");
+    if (params.has("new")) field.value = "";
+    field.oninput = () => field.setCustomValidity("");
+    $(".capture").onsubmit = e => {
+      e.preventDefault();
+      const text = field.value.trim();
+      if (!text) {
+        field.setCustomValidity("Write an idea before saving.");
+        field.reportValidity();
+        return;
+      }
+      ideas.unshift(text);
+      try {
+        sessionStorage.setItem(key, JSON.stringify(ideas));
+        status.textContent = "Saved to Ideas in Lore";
+        $("#idea-actions a").onclick = null;
+      } catch {
+        status.textContent = "Saved in Ideas on this page only";
+        $("#idea-actions a").onclick = event => {
+          event.preventDefault();
+          $("#peek>div").innerHTML = '<h2 id="peek-title">Ideas</h2>';
+          $("#peek>div").append(ideaList());
+          peek.showModal();
+        };
+      }
+      $("h1").textContent = "Saved idea";
+      field.readOnly = true;
+      save.hidden = true;
+      actions.hidden = false;
+      next.focus();
+    };
+    next.onclick = () => {
+      field.value = "";
+      field.readOnly = false;
+      $("h1").textContent = "New idea";
+      status.textContent = "Saves to Ideas in Lore";
+      actions.hidden = true;
+      save.hidden = false;
+      field.focus();
+    };
+  }
+}
 if (page === "sync") {
   const versions = $("#versions");
   const compare = $("#compare");

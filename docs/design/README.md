@@ -49,7 +49,9 @@ Keep the paired brackets a writer types. A live name carries two close strokes a
 
 ## Prototype and revision
 
-Open [the screen index](prototype/index.html) from disk. The sun or moon switches the theme and carries it into linked views. Use Ctrl+K or Cmd+K in the workspace. Search for “glass”, follow a source from Iria's entry or open the missing Ninth Bell. Select an event to read it, drag a zoomed map or tap a pin. On phone, tap Capture, enter text, then tap Save idea. The direct capture link shows a note in progress. This is a static study. Creation, saving and sync are illustrated interactions with no backing store. Reloading restores the sample data.
+Open [the screen index](prototype/index.html) from disk. The sun or moon switches the theme and carries it into linked views. Use Ctrl+K or Cmd+K in the workspace. Search for “glass”, follow a source from Iria's entry or open the missing Ninth Bell. Select an event to read it, drag a zoomed map or tap a pin. This static study has no server.
+
+On phone, tap **Capture**, write an idea and choose **Save idea**. **New idea** clears and focuses the writing area. **View ideas** opens [Ideas](prototype/list.html?ideas=1), also available from **Lore**. The newest idea comes first, with its first line as the title. Ideas last for the tab session, including reloads. If storage is unavailable, View ideas shows the list on the capture page until you leave it.
 
 The web sidebar is now an icon rail with pinned portraits. The cover spans the full workspace on [world home](prototype/home.html). Move the pointer to the bottom centre to reveal the arrow. The raised arrow takes clicks across its full square, including the corners. Scroll to the end to bring the last row clear of it. Click it to open the navigation dock and click the same spot again to close it. You can also tab to the arrow and press Enter or Space, use **Alt+J** or select the rail button above the theme switch. Scroll or use Left and Right to choose, then press Enter or click an item to open it. Escape closes the dock and returns focus.
 
@@ -106,6 +108,8 @@ The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the ph
 | Leave with unsaved changes | [Light](screenshots/edit-leave-light.webp) | [Dark](screenshots/edit-leave-dark.webp) |
 | Web editing placeholders | [Light](screenshots/edit-blocks-light.webp) | [Dark](screenshots/edit-blocks-dark.webp) |
 | Quick capture | [Light](screenshots/capture-light.webp) | [Dark](screenshots/capture-dark.webp) |
+| Quick capture after saving | [Light](screenshots/capture-saved-light.webp) | [Dark](screenshots/capture-saved-dark.webp) |
+| Ideas in Lore | [Light](screenshots/ideas-light.webp) | [Dark](screenshots/ideas-dark.webp) |
 | Offline | [Light](screenshots/sync-light.webp) | [Dark](screenshots/sync-dark.webp) |
 | Compare Vesper Quay edits | [Light](screenshots/sync-compare-light.webp) | [Dark](screenshots/sync-compare-dark.webp) |
 | Back online | [Light](screenshots/sync-online-light.webp) | [Dark](screenshots/sync-online-dark.webp) |
@@ -239,7 +243,7 @@ Use 120 ms for a pressed or hovered colour, 180 ms for opening a dialog and no a
 | Mention and source | Live targets display the current title. For a deleted or missing target retain the typed label, dashes and question mark. Offer creation for a new name and a picker for ambiguous matches. Resolve exact titles before aliases. Show one source per live entry. Derive sources locally on phone. On a public wiki render inaccessible targets as plain labels and omit their sources. |
 | Editor | Paragraphs, headings, images, lists, quotes, mentions and callouts are native. Web also edits columns, toggle (open or closed), stat block, table and gallery. Preserve each unsupported or unknown subtree in position on phone, including unknown attributes, marks and array order. Never serialise the placeholder itself. |
 | Graph, map and timeline | Directed relationship labels read from source to target. Open a node to inspect it. Map layers can be visible or hidden. Keep pins in normalised image coordinates through zoom and pan. A selected pin opens a Location preview. Phone supports viewing only. Show the calendar, era, tracks and selected event with its details. |
-| Capture and sync | Open a focused note in one tap and save in one more. Use a custom Field note template. Mark offline and pending with text and icon. Keep pending until server acknowledgement. If sync fails, tell the user to reconnect. A conflict never discards writing. The losing version is kept as a copy the writer can compare and restore. |
+| Capture and sync | Open a focused note in one tap and save in one more. The interface calls captures “ideas”. Each uses the custom Field note template. Mark offline and pending with text and icon. Keep pending until server acknowledgement. If sync fails, tell the user to reconnect. A conflict never discards writing. The losing version is kept as a copy the writer can compare and restore. |
 
 The sample Tide calendar counts years Before Sounding and After Sounding (AS). Each year has six 30-day months from Rime through Drift, Swell, Flood, Ebb and Hush. Month placements use the original date parts for display and ticks for ordering. The Red Fleet, Brine Court and Sounding Choir all depend on the crossing at Vesper Quay. The timeline shows 55 AS, six years before Iria’s passage log.
 
@@ -259,6 +263,8 @@ Attach a typed `ThemeExtension<LoreTheme>` to both themes for mention, broken, o
 For phone editing, let `Scaffold` resize its body for the keyboard. Stack an `Expanded` manuscript list, a height-limited suggestions list and a bottom `SafeArea` in a `Column`. Give each of the six actions an equal share of the row and at least 48 × 48 dp. Keep the document selection while searching, then insert the chosen mention and return focus to the text.
 
 ### Open questions
+
+How should a writer turn a saved idea into an entity?
 
 Bold and italic are standard TipTap marks. Should the [document schema](../../contracts/tiptap/schema.md) list `bold` and `italic` as core marks for phone editing? Neither appears in the catalogue yet.
 

@@ -1,7 +1,7 @@
 # 019. Quick capture leads somewhere
 
 - Phase: 3 (prototype)
-- Status: todo
+- Status: done
 - Related ADRs: 0005
 
 ## Goal
@@ -15,10 +15,10 @@ After saving a quick capture the text stays, the button turns into a disabled-lo
 - Out: turning an idea into an entity (open question only).
 
 ## Acceptance criteria
-- [ ] After saving, New idea and View ideas both work by touch and keyboard, and the result is announced.
-- [ ] The idea just saved is the first one listed under Ideas during the same session.
-- [ ] The interface no longer says "field note".
-- [ ] Screenshots: capture after saving and the Ideas list (light + dark).
+- [x] After saving, New idea and View ideas both work by touch and keyboard, and the result is announced.
+- [x] The idea just saved is the first one listed under Ideas during the same session.
+- [x] The interface no longer says "field note".
+- [x] Screenshots: capture after saving and the Ideas list (light + dark).
 
 ## Shared rules (all prototype revision tasks)
 - Work only in `docs/design/prototype/`, `docs/design/screenshots/` and `docs/design/README.md` (short revision note), plus `contracts/design-tokens/tokens.json` when a token is added or changed (keep `tokens.css` in step by hand: it has no generator). Static HTML/CSS/vanilla JS, no build step, no network requests, colours from `tokens.css` only.
