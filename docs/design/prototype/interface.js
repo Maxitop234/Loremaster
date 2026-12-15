@@ -23,13 +23,34 @@ function updateChip() {
   chip.classList.toggle("synced", queue.online && !count);
   chip.ariaLabel = "Sync, " + label;
 }
-if (phone && page !== "edit" && page !== "capture") {
+const hasTabs = phone && page !== "edit" && page !== "capture";
+if (hasTabs) {
   $("main").insertAdjacentHTML("beforeend", `<nav><a href="list.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6V20"/></svg>Lore</a>
 <a href="atlas.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5 9 2l6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg>Map</a>
 <a href="capture.html?new=1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Capture</a>
 <a href="search.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5"/></svg>Search</a>
 <a href="worlds.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3q-9 9 0 18 9-9 0-18"/></svg>Worlds</a>
 </nav>`);
+}
+if (page === "new-world") {
+  const messages = {
+    "list.html": "No pages yet. Choose a starter to begin.",
+    "atlas.html": "This world has no maps yet.",
+    "search.html": "There are no pages to search yet."
+  };
+  for (const tab of all("nav a")) {
+    const target = tab.getAttribute("href");
+    if (target === "worlds.html") continue;
+    // Keep the sample world's destinations out of the empty world.
+    const action = document.createElement("button");
+    action.append(...tab.childNodes);
+    action.onclick = () => {
+      if (target === "capture.html?new=1") $("#blank-page").click();
+      else notify(messages[target]);
+    };
+    tab.replaceWith(action);
+  }
+} else if (hasTabs) {
   const current = page === "read" ? "list" : page;
   $("header").insertAdjacentHTML("beforeend", '<a href="sync.html" class="sync-chip row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 4v6h-6M3 20v-6h6M21 10C18 1 7 1 4 8m-1 6c3 9 14 9 17 2"/></svg><span></span></a>');
   const active = current === "sync" ? $(".sync-chip") : $(`nav a[href="${current}.html"]`);
@@ -82,6 +103,7 @@ function start(opener) {
   source.textContent = origin ? "Linked from " + origin : "";
   $("#create form").reset();
   $("#kind-error").hidden = true;
+  $("#create select").value = opener.dataset.kind || "";
   $("#create select").removeAttribute("aria-invalid");
   $("#create input").value = title;
   // The dock closes before its click reaches this handler. Restore it on dismissal.
@@ -142,11 +164,55 @@ document.addEventListener("click", e => {
   if (el.hasAttribute("data-world") || el.hasAttribute("data-archive")) {
     e.preventDefault();
     $("#peek>div").innerHTML = el.hasAttribute("data-world")
-      ? '<h2 id="peek-title">Create world</h2><form method="dialog"><label>World name<input required></label><button class="primary">Create world</button></form>'
+      ? '<h2 id="peek-title">Create world</h2><form action="new-world.html"><input type="hidden" name="theme" value="' + html.dataset.theme + '"><label>World name<input name="world" required></label><button class="primary">Create world</button></form>'
       : '<h2 id="peek-title">Before the Stilling</h2><p>This draft is archived. Open The Glass Sea to read the current version.</p><a href="list.html?theme=' + html.dataset.theme + '" class="primary">Open The Glass Sea</a>';
     peek.showModal();
   }
 });
+
+if ($("[data-welcome]")) {
+  const name = params.get("world")?.trim() || $("h1").textContent;
+  $("h1").textContent = name;
+  if (!phone) {
+    $("header a").textContent = name;
+    $("[data-switch]").ariaLabel = "Switch world · " + name;
+    finder.ariaLabel = $("#finder input").placeholder = "Search " + name;
+    if (params.has("world")) {
+      all('a[href*="empty.html"]').forEach(link => link.href = location.href);
+    }
+  }
+
+  const picker = $(".welcome input[type=file]");
+  $("#choose-cover").onclick = () => picker.click();
+  picker.onchange = () => {
+    const file = picker.files[0];
+    if (!file) return;
+    const cover = new Image();
+    cover.alt = "";
+    const url = URL.createObjectURL(file);
+    cover.onload = () => {
+      URL.revokeObjectURL(url);
+      $(".winter-cover").replaceChildren(cover);
+      $("#choose-cover span").textContent = "Change cover";
+    };
+    cover.onerror = () => {
+      URL.revokeObjectURL(url);
+      notify("Choose an image your browser can display.");
+    };
+    cover.src = url;
+    picker.value = "";
+  };
+
+  all(".starters button").forEach(button => {
+    const kind = button.dataset.kind;
+    button.insertAdjacentHTML("afterbegin", entryThumbnail({kind}));
+    button.insertAdjacentHTML("beforeend", `<span class="kind ${kinds[kind][0]}">${kind}</span>`);
+  });
+  $("#blank-page").onclick = () => {
+    $("#peek>div").innerHTML = '<h2 id="peek-title">Blank page</h2><textarea aria-label="Page text" rows="6" autofocus></textarea>';
+    peek.showModal();
+  };
+}
 
 // Four examples of where a weighted search can match.
 const examples = {

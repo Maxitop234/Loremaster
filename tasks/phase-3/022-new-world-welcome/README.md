@@ -1,7 +1,7 @@
 # 022. A new world feels like a world
 
 - Phase: 3 (prototype)
-- Status: todo
+- Status: done
 - Related ADRs: 0005
 
 ## Goal
@@ -16,9 +16,9 @@ The new-world empty state has no cover, no setup and no starter kinds, at the mo
 - Out: uploading files for real.
 
 ## Acceptance criteria
-- [ ] The page has a cover area, editable premise and at least four starters that open the create dialog with the right kind.
-- [ ] Everything is optional: the writer can start a blank page in one action.
-- [ ] No overflow at 1024 px. Screenshots: empty (light + dark).
+- [x] The page has a cover area, editable premise and at least four starters that open the create dialog with the right kind.
+- [x] Everything is optional: the writer can start a blank page in one action.
+- [x] No overflow at 1024 px. Screenshots: empty (light + dark).
 
 ## Shared rules (all prototype revision tasks)
 - Work only in `docs/design/prototype/`, `docs/design/screenshots/` and `docs/design/README.md` (short revision note), plus `contracts/design-tokens/tokens.json` when a token is added or changed (keep `tokens.css` in step by hand: it has no generator). Static HTML/CSS/vanilla JS, no build step, no network requests, colours from `tokens.css` only.

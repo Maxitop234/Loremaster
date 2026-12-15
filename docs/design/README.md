@@ -59,6 +59,8 @@ The web sidebar is now an icon rail with pinned portraits. The cover spans the f
 
 On [world home](prototype/home.html), **Continue writing** opens [Iria Vale in edit mode](prototype/entity.html?edit=1). **Threads to pull** shows missing names in context. Choose **Create** to start a page with the name filled in, or follow the chart below to the Inner islands.
 
+On [new world home](prototype/empty.html), preview a local cover and write a one-line premise. Choose a starter to set the kind in **Create entity**, or choose **Start with a blank page** to write straight away. The cover and premise last until you leave or reload. On [phone](prototype/new-world.html), **Capture** opens a blank page. Lore, Map and Search show empty states until you return to Worlds.
+
 On web, use **Entities** in the breadcrumb to browse every entry or choose the kind to see just that shelf. **Saved** appears only while editing. Below 1200 px, choose **4 sources** on Iria’s page to open Referenced By over the manuscript. Press Escape or choose the count again to close it. The command palette and phone mention sheet use kind icons for entries without artwork.
 
 Open [Iria Vale](prototype/entity.html) and choose **Ninth Bell**. Create entity shows the source and fills in the name. Choose a kind before creating, or use **Cancel**, × or Escape to return to the missing link. The map starts new markers as Locations.
@@ -104,6 +106,7 @@ The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the ph
 | Timeline | [Light](screenshots/time-light.webp) | [Dark](screenshots/time-dark.webp) |
 | New world | [Light](screenshots/empty-light.webp) | [Dark](screenshots/empty-dark.webp) |
 | Empty search | [Light](screenshots/no-results-light.webp) | [Dark](screenshots/no-results-dark.webp) |
+| New world on phone | [Light](screenshots/new-world-light.webp) | [Dark](screenshots/new-world-dark.webp) |
 | Phone worlds | [Light](screenshots/worlds-light.webp) | [Dark](screenshots/worlds-dark.webp) |
 | Phone search for “glass” | [Light](screenshots/search-light.webp) | [Dark](screenshots/search-dark.webp) |
 | Entity list | [Light](screenshots/list-light.webp) | [Dark](screenshots/list-dark.webp) |
