@@ -2,7 +2,7 @@
 
 - Phase: 3 (prototype of the Phase 5 module)
 - Status: done
-- Related ADRs: 0004, 0005; UI/UX review finding 3 (high), part 2 of 4
+- Related ADRs: 0004, 0005
 
 ## Goal
 `time.html` is a spreadsheet/Gantt grid with a "Tracks" header row and month columns. Single-day events ("1 Rime") span a whole month (`grid-column: x / span 2`), implying a duration they do not have.

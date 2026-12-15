@@ -2,7 +2,7 @@
 
 - Phase: 3 (prototype)
 - Status: done
-- Related ADRs: 0005; UI/UX review finding 3 (high), part 4 of 4
+- Related ADRs: 0005
 
 ## Goal
 Across the prototype: outlined buttons, bordered tag chips and DM Sans chrome everywhere; Literata only for titles and body text. Shift the tone from tool to book through type and fewer boxes. Runs after 010-012.

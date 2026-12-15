@@ -2,7 +2,7 @@
 
 - Phase: 3 (prototype)
 - Status: done
-- Related ADRs: 0005; UI/UX review finding 3 (high), part 3 of 4
+- Related ADRs: 0005
 
 ## Goal
 Web home (`home.html`) leads with "Recent edits", an activity log (icon, name, kind chip, "12 min ago"). A writer's home should invite them back into the world.

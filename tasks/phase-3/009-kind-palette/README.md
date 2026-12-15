@@ -2,7 +2,7 @@
 
 - Phase: 3 (prototype)
 - Status: done
-- Related ADRs: 0005; UI/UX review finding 4 (high)
+- Related ADRs: 0005
 
 ## Goal
 `docs/design/README.md` reserves Berry for missing links and danger, Plum/lilac for sync, ochre for offline/pending. But the kind classes reuse them: `.pink` (Faction) is `--danger`/`--blush`, `.purple` (Character) is `--sync`/`--lilac`, `.gold` (Event) is `--offline`/`--warning`, `.teal` (Item) is `--accent`/`--tint`. So `[[Red Fleet]]` (a faction) looks like a missing link and character chips look like sync state.

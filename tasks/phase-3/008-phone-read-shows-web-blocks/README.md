@@ -2,7 +2,7 @@
 
 - Phase: 3 (prototype)
 - Status: done
-- Related ADRs: 0005; UI/UX review finding 2 (high)
+- Related ADRs: 0005
 
 ## Goal
 In phone **read** mode (`read.html`), the two-column section, toggle, stat block, table and gallery collapse behind a `<details>` called "5 preserved web blocks". The lossless placeholder is right for **editing** (`edit.html`), but a reader should see the content rendered, stacked for the narrow screen, in document order. "Preserved web blocks" is developer vocabulary.

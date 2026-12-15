@@ -2,7 +2,7 @@
 
 - Phase: 3 (prototype)
 - Status: done
-- Related ADRs: 0005; UI/UX review finding 3 (high), part 1 of 4
+- Related ADRs: 0005
 
 ## Goal
 The web Entities page (`entities.html`, `browser.js`) reads like a CRM list: full-width search bar, three outlined filter dropdowns, an "18 entities" count, a sort menu and a uniform 4-up card grid; entries without art get flat pastel tiles with one icon. Make it feel like browsing a world.

@@ -2,7 +2,7 @@
 
 - Phase: 3 (prototype)
 - Status: done
-- Related ADRs: 0004, 0005; UI/UX review finding 1 (high)
+- Related ADRs: 0004, 0005
 
 ## Goal
 The phone sync screen (`sync.html`) reports a conflict on Vesper Quay as "The web edit reached the server last and replaced the phone edit. No action needed." For prose this is silent data loss. The MVP sync stays last-write-wins on the server, but the UI must keep the losing version and let the writer recover it.
