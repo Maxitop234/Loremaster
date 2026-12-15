@@ -38,20 +38,46 @@ function preview(key) {
     '</span><h2 id="peek-title">' + name + '</h2><p>' + description + '</p>';
   if (!peek.open) peek.showModal();
 }
-function start(title) {
+function start(opener) {
+  const {create: title, origin} = opener.dataset;
+  const source = $("#create-origin");
+  source.hidden = !origin;
+  source.textContent = origin ? "Linked from " + origin : "";
+  $("#create form").reset();
+  $("#kind-error").hidden = true;
+  $("#create select").removeAttribute("aria-invalid");
+  $("#create input").value = title;
+  // The dock closes before its click reaches this handler. Restore it on dismissal.
+  const dock = opener.closest("#dock");
+  create.onclose = dock ? () => {
+    dock.showModal();
+    opener.focus();
+  } : null;
+  opener.focus({preventScroll:true});
   create.showModal();
-  const input = $("#create input");
-  input.value = title;
-  input.focus();
 }
 if (create) {
+  const kind = $("#create select");
+  const error = $("#kind-error");
+  kind.oninvalid = e => {
+    e.preventDefault();
+    error.hidden = false;
+    kind.setAttribute("aria-invalid", "true");
+    if ($("#create input").validity.valid) kind.focus();
+  };
+  kind.onchange = () => {
+    if (!kind.value) return;
+    error.hidden = true;
+    kind.removeAttribute("aria-invalid");
+  };
   $("#create form").onsubmit = e => {
     e.preventDefault();
     const title = $("#create input").value.trim();
     if (!title) return;
+    create.onclose = null;
     create.close();
     finder?.close();
-    $("#peek>div").innerHTML = '<span class="muted">' + $("#create select").value +
+    $("#peek>div").innerHTML = '<span class="muted">' + kind.value +
       '</span><h2 id="peek-title">' + escapeText(title) +
       '</h2><p contenteditable="true">Start writing here.</p>';
     peek.showModal();
@@ -75,7 +101,7 @@ document.addEventListener("click", e => {
     preview(el.dataset.peek);
   }
   if (el.hasAttribute("data-search")) openSearch();
-  if (el.hasAttribute("data-create")) start(el.dataset.create);
+  if (el.hasAttribute("data-create")) start(el);
   if (el.hasAttribute("data-world") || el.hasAttribute("data-archive")) {
     e.preventDefault();
     $("#peek>div").innerHTML = el.hasAttribute("data-world")
@@ -125,7 +151,7 @@ if ($("[data-search]")) {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
       if (!document.querySelector("dialog[open]")) openSearch();
-      else if (finder?.open) finder.close();
+      else if (finder?.open && !create.open) finder.close();
     }
   });
 }

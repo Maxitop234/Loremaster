@@ -23,19 +23,19 @@
 <p class="muted">Continue writing · edited 12 min ago</p>
 <h2 id="resume-title">Iria Vale</h2>
 <div class="story">
-<p>Her teacher, <a class="mention" href="#oran" data-peek="oran">Oran Pike</a>, taught her eight notes. The night the water went still, Iria heard a ninth. She has spent six years looking for the <button class="mention broken" data-create="Ninth Bell" aria-label="Ninth Bell, missing page. Create entity">Ninth Bell?</button>.</p>
+<p>Her teacher, <a class="mention" href="#oran" data-peek="oran">Oran Pike</a>, taught her eight notes. The night the water went still, Iria heard a ninth. She has spent six years looking for the <button class="mention broken" data-create="Ninth Bell" data-origin="Iria Vale" aria-label="Ninth Bell, missing page. Create entity">Ninth Bell?</button>.</p>
 </div>
 <a class="primary" href="entity.html?edit=1">Continue writing</a>
 </section>
 <section class="threads" aria-labelledby="threads-title">
 <h2 id="threads-title">Threads to pull</h2>
 <div class="between">
-<p>She has spent six years looking for the <button class="mention broken" data-create="Ninth Bell" aria-label="Ninth Bell, missing page. Create entity">Ninth Bell?</button>.</p>
-<button class="quiet" data-create="Ninth Bell" aria-label="Create Ninth Bell">Create</button>
+<p>She has spent six years looking for the <button class="mention broken" data-create="Ninth Bell" data-origin="Iria Vale" aria-label="Ninth Bell, missing page. Create entity">Ninth Bell?</button>.</p>
+<button class="quiet" data-create="Ninth Bell" data-origin="Iria Vale" aria-label="Create Ninth Bell">Create</button>
 </div>
 <div class="between">
-<p>At low tide, the pilots walk the <button class="mention broken" data-create="Drowned Road" aria-label="Drowned Road, missing page. Create entity">Drowned Road?</button> to Needle Isle.</p>
-<button class="quiet" data-create="Drowned Road" aria-label="Create Drowned Road">Create</button>
+<p>At low tide, the pilots walk the <button class="mention broken" data-create="Drowned Road" data-origin="Nessa Reed" aria-label="Drowned Road, missing page. Create entity">Drowned Road?</button> to Needle Isle.</p>
+<button class="quiet" data-create="Drowned Road" data-origin="Nessa Reed" aria-label="Create Drowned Road">Create</button>
 </div>
 </section>
 <a class="quiet home-map" href="map.html" aria-label="World map: Inner islands">
@@ -61,10 +61,15 @@ Explore the Inner islands
 <dialog id="create" aria-label="Create entity">
 <button class="icon" aria-label="Close" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
 <h2>Create entity</h2>
+<p class="muted" id="create-origin" hidden></p>
 <form>
-<label>Name<input required maxlength="70" name="title" placeholder="Entity name"></label>
-<label>Kind<select name="kind"><option>Character</option><option>Location</option><option>Faction</option><option>Event</option><option>Item</option><option>Custom</option><option>Species</option><option>System</option></select></label>
+<label>Name<input required maxlength="70" name="title" autofocus placeholder="Entity name"></label>
+<label>Kind<select name="kind" required aria-describedby="kind-error"><option value="">Choose a kind</option><option>Character</option><option>Location</option><option>Faction</option><option>Event</option><option>Item</option><option>Custom</option><option>Species</option><option>System</option></select></label>
+<p id="kind-error" role="alert" hidden>Choose a kind to create this entity.</p>
+<div class="row">
 <button class="primary">Create entity</button>
+<button type="button" class="outline" data-close>Cancel</button>
+</div>
 </form>
 </dialog>
 <div role="status" class="toast" hidden></div>

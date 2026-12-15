@@ -55,6 +55,8 @@ The web sidebar is now an icon rail with pinned portraits. The cover spans the f
 
 On [world home](prototype/home.html), **Continue writing** opens [Iria Vale in edit mode](prototype/entity.html?edit=1). **Threads to pull** shows missing names in context. Choose **Create** to start a page with the name filled in, or follow the chart below to the Inner islands.
 
+Open [Iria Vale](prototype/entity.html) and choose **Ninth Bell**. Create entity shows the source and fills in the name. Choose a kind before creating, or use **Cancel**, × or Escape to return to the missing link. The map starts new markers as Locations.
+
 Choose **Entities** in the rail or dock to [browse cards](prototype/entities.html). On [phone](prototype/list.html), tap **Lore**. Web shelves keep pinned entries first within each kind. This fixed order replaces the sort menu. Type a kind, tag or allegiance and click a suggestion or press Down then Enter to add it. Press Enter in the field to jump straight to matching cards. Combine filters with a text search and remove a filter with its ×. Phone keeps its filter and sort menus. Use the arrow keys to move between cards. Click or press Enter once to preview and again to open the page. Escape returns to the card. Ctrl+K or Cmd+K still opens the web command palette.
 
 In [Relationships](prototype/graph.html), drag an entity or focus it and press **Shift + an arrow key**. Select two entities and choose **Connect** to preview a label and direction. One arrowhead points to the target. Two-way links have an arrowhead at each end. Swap the endpoints to reverse a one-way link. Choose a relationship family to match the legend. New links default to **Other**. The family maps to `relationship_types.category`. Select a label to edit or delete the connection. **Add entities** searches the remaining names by kind. Removing a node hides its connections until you add it back. Graph edits last for the tab session, including reloads. Drag empty space or use the arrows to pan, zoom with the wheel or **+ / −**, and press **F** to fit all.
@@ -81,6 +83,7 @@ The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the ph
 | Card preview | [Light](screenshots/entities-preview-light.webp) | [Dark](screenshots/entities-preview-dark.webp) |
 | No matching cards | [Light](screenshots/entities-no-results-light.webp) | [Dark](screenshots/entities-no-results-dark.webp) |
 | Entity page | [Light](screenshots/entity-light.webp) | [Dark](screenshots/entity-dark.webp) |
+| Create Ninth Bell from Iria Vale | [Light](screenshots/create-light.webp) | [Dark](screenshots/create-dark.webp) |
 | Lower manuscript | [Light](screenshots/entity-blocks-light.webp) | [Dark](screenshots/entity-blocks-dark.webp) |
 | Command palette | [Light](screenshots/palette-light.webp) | [Dark](screenshots/palette-dark.webp) |
 | Relationships | [Light](screenshots/graph-light.webp) | [Dark](screenshots/graph-dark.webp) |

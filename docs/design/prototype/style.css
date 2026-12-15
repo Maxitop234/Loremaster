@@ -283,6 +283,12 @@ dialog[open] {animation:appear var(--motion-open)}
 dialog::backdrop {background:var(--veil)}
 dialog p {margin:var(--s-16) 0}
 dialog h2 {padding-right:var(--s-20)}
+#create-origin {margin:var(--s-4) 0 0}
+#create label {display:block}
+#create select:hover {border-color:var(--accent)}
+#create select[aria-invalid] {border-color:var(--danger)}
+#kind-error {color:var(--danger);font-size:var(--t-14);margin:calc(0px - var(--s-16)) 0 var(--s-24)}
+:is(#create,#marker-form)>.icon:hover {background:var(--tint)}
 #peek img {width:100%;height:200px;border-radius:var(--r-control);margin-bottom:var(--s-16)}
 #peek .entry {grid-template-columns:auto 1fr auto}
 #peek .entry>svg {display:none}

@@ -1,7 +1,7 @@
 # 017. One create dialog pattern
 
 - Phase: 3 (prototype)
-- Status: todo
+- Status: done
 - Related ADRs: 0005
 
 ## Goal
@@ -16,10 +16,10 @@ Creating from the missing link Ninth Bell opens Create entity with Kind preset t
 - Out: template-specific fields.
 
 ## Acceptance criteria
-- [ ] Opening from a missing link fills the name, leaves Kind unset and shows where the link came from.
-- [ ] Submitting without a kind shows a clear inline message and creates nothing.
-- [ ] Cancel exists on every create form on web and phone, and focus returns to the opener.
-- [ ] Screenshots: the create dialog from a missing link (light + dark).
+- [x] Opening from a missing link fills the name, leaves Kind unset and shows where the link came from.
+- [x] Submitting without a kind shows a clear inline message and creates nothing.
+- [x] Cancel exists on every create form on web and phone, and focus returns to the opener.
+- [x] Screenshots: the create dialog from a missing link (light + dark).
 
 ## Shared rules (all prototype revision tasks)
 - Work only in `docs/design/prototype/`, `docs/design/screenshots/` and `docs/design/README.md` (short revision note), plus `contracts/design-tokens/tokens.json` when a token is added or changed (keep `tokens.css` in step by hand: it has no generator). Static HTML/CSS/vanilla JS, no build step, no network requests, colours from `tokens.css` only.
