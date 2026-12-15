@@ -232,11 +232,15 @@ figcaption {font-size:var(--t-14);color:var(--secondary)}
 .sea {touch-action:none;cursor:grab;transform-origin:0 0}
 .chart {object-fit:fill;pointer-events:none}
 .route {color:var(--paper);stroke-width:3;stroke-dasharray:6 8;pointer-events:none}
-.marker {position:absolute;width:48px;height:48px;transform:translate(-50%,-75%) scale(var(--inverse,1));transform-origin:50% 75%}
+/* Keep the kind upright even when the tip points towards the top edge. */
+.marker {position:absolute;width:48px;height:48px;transform:translate(-50%,-42px) scale(var(--inverse,1));transform-origin:50% 42px}
 .marker:hover,.marker:focus-visible {background:none}
-.marker svg {width:44px;height:44px;stroke:var(--paper);fill:var(--pin);stroke-width:1.4}
-.marker.port svg {fill:var(--accent);stroke:var(--onAccent)}
-.marker:is(:focus-visible,:hover,[aria-pressed=true]) svg {fill:var(--paper);stroke:var(--pin)}
+.marker::before {content:"";position:absolute;width:16px;height:16px;background:var(--pin);border:2px solid var(--paper);transform:translateY(8px) rotate(45deg)}
+.marker svg {position:relative;bottom:4px;width:36px;height:36px;padding:5px;background:var(--fill);border:2px solid var(--pin);border-radius:50%;box-shadow:0 0 0 2px var(--paper)}
+.marker:is(:focus-visible,:hover,[aria-pressed=true]) svg {background:var(--surface);box-shadow:0 0 0 2px var(--paper),0 0 0 5px var(--pin)}
+.marker span {position:absolute;top:48px;width:max-content;max-width:172px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:var(--s-2) var(--s-8);background:var(--raised);color:var(--text);border-radius:var(--r-small);font-size:var(--t-14);line-height:var(--l-22);box-shadow:var(--elevation)}
+.marker:is(:hover,:focus-visible,[aria-pressed=true]) {z-index:1}
+.marker:is(:hover,:focus-visible) span {color:var(--accent);background:var(--tint)}
 .zoom,.popover {position:absolute;background:var(--raised);box-shadow:var(--elevation);border-radius:var(--r-control)}
 .zoom {bottom:24px;right:24px}
 .zoom button {width:44px;height:44px}
@@ -405,6 +409,12 @@ input::placeholder,textarea::placeholder {opacity:1;color:var(--secondary)}
 #sync .notice {margin-bottom:var(--s-16)}
 #sync h2 {margin-bottom:var(--s-8)}
 #sync .entry {padding:var(--s-10) 0}
+#atlas .atlas {overflow:clip}
+#atlas:has(#peek[open]) .zoom {display:none}
+#atlas #peek::backdrop {background:transparent}
+#atlas #peek {margin:auto auto 0;width:100%;max-width:none;max-height:40dvh;border-radius:var(--r-image) var(--r-image) 0 0}
+#atlas #peek img {float:left;width:64px;height:64px;margin:0 var(--s-12) 0 0}
+#atlas #peek p {clear:both;margin-bottom:0}
 #atlas .scroll {padding:0;display:flex}
 .phone .sea {touch-action:pinch-zoom;width:calc((100dvh - 130px)*1.5);min-width:100%;left:50%;translate:-50%}
 .phone .popover {bottom:16px;left:16px;right:16px;width:auto}

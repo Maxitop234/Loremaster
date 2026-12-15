@@ -61,9 +61,11 @@ In [Relationships](prototype/graph.html), drag an entity or focus it and press *
 
 On the [Inner islands map](prototype/map.html), zoom around the pointer with the wheel or use **+ / −**. Drag the chart or use the arrow keys to pan. Press **0** to reset. Choose **Add marker** or press **M**, then click a spot or use the arrows and Enter. Link an existing entry or create one, choose a layer and save. Drag a pin or press **Shift + an arrow key** on it to move it, then confirm. **Escape** cancels. Removing a pin keeps the entry available in the map search until reload. Pins use the [ERD’s](../architecture/erd.md) normalised image coordinates, entity and layer links. The phone map stays view-only.
 
+Both maps use a pin icon for Locations and a calendar for Events. The Add marker form leaves the draft and its live name visible. On the [phone map](prototype/atlas.html), zoom in to separate crowded labels or tap a pin to give its name priority above the sheet.
+
 On the [timeline](prototype/time.html), both tracks share a daily scale. A point marks a single date. A span runs to the event’s end date when present, using the [ERD’s](../architecture/erd.md) `timeline_events.end_parts` and `end_tick`. Select an event to read its details. Left and Right follow dates within a track. Up and Down select the nearest start date on the other track.
 
-The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the phone at 390 × 844. Playwright captures both in Chromium at twice the logical resolution. The screenshots use lossy WebP at quality 70.
+The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the phone at 390 × 844. Playwright captures both in Chromium at twice the logical resolution. The screenshots use lossy WebP at quality 70, or 42 for the artwork-filled web map.
 
 <details>
 <summary>Browse the screenshots by screen and theme</summary>
@@ -85,6 +87,7 @@ The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the ph
 | Relationships with dock arrow | [Light](screenshots/graph-handle-light.webp) | [Dark](screenshots/graph-handle-dark.webp) |
 | Connecting two entities with a two-way rivalry | [Light](screenshots/graph-connect-light.webp) | [Dark](screenshots/graph-connect-dark.webp) |
 | Add entities to the graph | [Light](screenshots/graph-tray-light.webp) | [Dark](screenshots/graph-tray-dark.webp) |
+| Inner islands map | [Light](screenshots/map-light.webp) | [Dark](screenshots/map-dark.webp) |
 | Zoomed map | [Light](screenshots/map-zoomed-light.webp) | [Dark](screenshots/map-zoomed-dark.webp) |
 | Add marker | [Light](screenshots/map-marker-light.webp) | [Dark](screenshots/map-marker-dark.webp) |
 | Saved marker | [Light](screenshots/map-saved-light.webp) | [Dark](screenshots/map-saved-dark.webp) |

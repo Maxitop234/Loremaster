@@ -1,7 +1,7 @@
 # 016. Map pins say what they are
 
 - Phase: 3 (prototype)
-- Status: todo
+- Status: done
 - Related ADRs: 0004, 0005
 
 ## Goal
@@ -16,11 +16,11 @@ Every map pin is the same dark marker whatever it links to. The Add marker dialo
 - Out: layers as a feature, phone editing.
 
 ## Acceptance criteria
-- [ ] Location and Event pins are distinguishable without colour on web and phone.
-- [ ] The draft pin is labelled while the form is open, and the form does not cover it.
-- [ ] Phone labels are visible at the default zoom without overlapping each other, the controls or the sheet at 360 and 390 px.
-- [ ] Existing add, move, remove, zoom and keyboard behaviour still works.
-- [ ] Screenshots: map, `map-marker`, atlas (light + dark).
+- [x] Location and Event pins are distinguishable without colour on web and phone.
+- [x] The draft pin is labelled while the form is open, and the form does not cover it.
+- [x] Phone labels are visible at the default zoom without overlapping each other, the controls or the sheet at 360 and 390 px.
+- [x] Existing add, move, remove, zoom and keyboard behaviour still works.
+- [x] Screenshots: map, `map-marker`, atlas (light + dark).
 
 ## Shared rules (all prototype revision tasks)
 - Work only in `docs/design/prototype/`, `docs/design/screenshots/` and `docs/design/README.md` (short revision note), plus `contracts/design-tokens/tokens.json` when a token is added or changed (keep `tokens.css` in step by hand: it has no generator). Static HTML/CSS/vanilla JS, no build step, no network requests, colours from `tokens.css` only.

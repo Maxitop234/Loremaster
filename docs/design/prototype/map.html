@@ -67,13 +67,13 @@
     </div>
     <div id="new-entry">
       <label>Name<input name="title" required pattern=".*\S.*" maxlength="70" placeholder="Entity name" autofocus></label>
-      <label>Kind<select name="kind"></select></label>
+      <label>Kind<span class="select"><select name="kind"></select><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></label>
     </div>
     <div id="link-entry" hidden>
       <label>Find an entity<input type="search" placeholder="Search by name or kind" aria-controls="results"></label>
       <div id="results"></div>
     </div>
-    <label>Layer<select name="layer"></select></label>
+    <label>Layer<span class="select"><select name="layer"></select><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></label>
     <div class="row">
       <button class="primary">Save marker</button>
       <button type="button" class="outline">Cancel</button>

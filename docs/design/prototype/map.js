@@ -42,6 +42,10 @@
     const {clientWidth:w, clientHeight:h} = atlas;
     left = clamp(left,w*(1-scale),0);
     top = clamp(top,h*(1-scale),0);
+    if (draft && !moving) {
+      left += clamp(screenX(draft.x),0,w)-screenX(draft.x);
+      top += clamp(screenY(draft.y),0,h)-screenY(draft.y);
+    }
     sea.style.width = sea.style.height = scale*100 + "%";
     sea.style.transform = "translate(" + left + "px," + top + "px)";
     $("#percent").value = Math.round(scale*100) + "%";
@@ -80,6 +84,38 @@
     const fixed = card !== panel;
     const x = rect.left + rect.width/2 - box.left;
     const y = rect.top + rect.height/2 - box.top;
+    if (card === editor) {
+      // A free rectangle can slide until it meets a chart or marker edge.
+      const w = card.offsetWidth, h = card.offsetHeight;
+      const bounds = el => el.getBoundingClientRect();
+      const draftBoxes = [rect,bounds(pin.querySelector("span"))];
+      const visible = [...pins.keys()].filter(p => !p.hidden);
+      const heads = visible.map(bounds);
+      const names = visible.map(p => bounds(p.querySelector("span")));
+      const xs = [box.left+12,box.right-w-12], ys = [box.top+12,box.bottom-h-12,
+        clamp(y+box.top-h/2,box.top+12,box.bottom-h-12)];
+      for (const r of [...draftBoxes,...heads,...names]) {
+        xs.push(r.right+12,r.left-w-12);
+        ys.push(r.bottom+12,r.top-h-12);
+      }
+      let best;
+      for (const left of xs) for (const top of ys) {
+        if (left < box.left+10 || left+w > box.right-10 || top < box.top+10 || top+h > box.bottom-10) continue;
+        const overlaps = r => left < r.right+6 && left+w > r.left-6 && top < r.bottom+6 && top+h > r.top-6;
+        if (draftBoxes.some(overlaps)) continue;
+        // Keep pin icons clear first, then labels, then minimise distance.
+        const cost = heads.filter(overlaps).length*(names.length+1) + names.filter(overlaps).length;
+        const distance = Math.hypot(left+w/2-x-box.left,top+h/2-y-box.top);
+        if (!best || cost < best.cost || (cost === best.cost && distance < best.distance)) {
+          best = {left,top,cost,distance};
+        }
+      }
+      if (best) {
+        card.style.left = best.left + "px";
+        card.style.top = best.top + "px";
+        return;
+      }
+    }
     const side = x + card.offsetWidth + 48 < box.width ? x+36 : x-card.offsetWidth-36;
     card.style.left = (fixed ? box.left : 0) + clamp(side,12,box.width-card.offsetWidth-12) + "px";
     card.style.top = (fixed ? box.top : 0) + clamp(y-card.offsetHeight/2,12,box.height-card.offsetHeight-12) + "px";
@@ -131,22 +167,16 @@
   function marker(point) {
     const pin = document.createElement("button");
     pin.className = "marker";
-    pin.innerHTML = symbol(kinds.Location[1]);
     sea.append(pin);
     position(pin,point);
     return pin;
   }
   function savePin(point, pin = marker(point)) {
-    const {entity,layer} = point;
-    const {name} = entries.get(entity);
+    const {entity} = point;
+    labelMarker(pin,entries.get(entity));
     pins.set(pin,point);
     pin.dataset.pin = entity;
-    pin.ariaLabel = name;
     pin.ariaPressed = "false";
-    pin.classList.toggle("port",layer === "town");
-    const label = document.createElement("span");
-    label.textContent = name;
-    pin.append(label);
     position(pin,point);
     pin.onfocus = () => {
       if (!pin.matches(":focus-visible") || drag) return;
@@ -243,8 +273,18 @@
   const title = form.elements.title;
   const query = $("#link-entry input");
   let linked;
+  function updateDraft() {
+    const entry = title.disabled ? entries.get(linked) : {
+      name:title.value.trim() || "New marker", kind:form.elements.kind.value
+    };
+    labelMarker(draft.pin,entry || {name:"New marker",kind:"Location"});
+    position(draft.pin,draft);
+    anchor(editor,draft.pin);
+  }
+  title.oninput = form.elements.kind.onchange = updateDraft;
   function results() {
     linked = null;
+    updateDraft();
     const list = $("#results");
     list.replaceChildren();
     const text = query.value.trim().toLowerCase();
@@ -264,6 +304,7 @@
       };
       button.onclick = () => {
         linked = key;
+        updateDraft();
         for (const row of list.children) {
           row.ariaPressed = String(row === button);
           row.tabIndex = row === button ? 0 : -1;
@@ -293,7 +334,7 @@
     $("#new-entry").hidden = title.disabled = existing;
     $("#link-entry").hidden = !existing;
     if (existing) results();
-    anchor(editor,draft.pin);
+    else updateDraft();
     (existing ? query : title).focus();
   }
   createNew.onclick = () => mode(false);
@@ -330,7 +371,6 @@
       return;
     }
     draft.pin = marker(draft);
-    draft.pin.ariaLabel = "Draft marker";
     draft.pin.ariaPressed = "true";
     form.reset();
     form.elements.kind.value = "Location";
@@ -433,6 +473,7 @@
   savePin({entity:"gate",layer:"wild",x:0.18,y:0.24});
   savePin({entity:"needle",layer:"wild",x:0.36,y:0.55});
   savePin({entity:"port",layer:"town",x:0.59,y:0.54});
+  savePin({entity:"still",layer:"wild",x:0.49,y:0.39});
   savePin({entity:"deep",layer:"wild",x:0.71,y:0.73});
   savePin({entity:"hollow",layer:"wild",x:0.82,y:0.32});
   draw();
