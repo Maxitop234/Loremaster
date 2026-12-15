@@ -1,7 +1,7 @@
 # 015. Graph edges show direction
 
 - Phase: 3 (prototype)
-- Status: todo
+- Status: done
 - Related ADRs: 0004, 0005
 
 ## Goal
@@ -16,11 +16,11 @@ The glyphs inside relationship labels point along the screen axes, not along the
 - Out: the schema. If relationship families have no home in `docs/architecture/erd.md`, add a README open question.
 
 ## Acceptance criteria
-- [ ] No ▲▼◀▶ glyphs remain. Every edge shows direction by arrowhead, also after dragging, zooming and reversing.
-- [ ] Two-way links are distinguishable from one-way links.
-- [ ] Edge tints have at least 3:1 contrast against the canvas in both themes, and a legend explains them.
-- [ ] Existing connect, edit, delete, tray and keyboard behaviour still works.
-- [ ] Screenshots: graph and `graph-connect` (light + dark).
+- [x] No ▲▼◀▶ glyphs remain. Every edge shows direction by arrowhead, also after dragging, zooming and reversing.
+- [x] Two-way links are distinguishable from one-way links.
+- [x] Edge tints have at least 3:1 contrast against the canvas in both themes, and a legend explains them.
+- [x] Existing connect, edit, delete, tray and keyboard behaviour still works.
+- [x] Screenshots: graph and `graph-connect` (light + dark).
 
 ## Shared rules (all prototype revision tasks)
 - Work only in `docs/design/prototype/`, `docs/design/screenshots/` and `docs/design/README.md` (short revision note), plus `contracts/design-tokens/tokens.json` when a token is added or changed (keep `tokens.css` in step by hand: it has no generator). Static HTML/CSS/vanilla JS, no build step, no network requests, colours from `tokens.css` only.

@@ -5,9 +5,20 @@
 .graph-workspace {display:flex;flex:1;min-height:0}
 .network {touch-action:none;user-select:none;cursor:grab;overflow:clip}
 .network:focus-visible {outline-offset:-3px}
-.network>svg {color:var(--control);pointer-events:none}
-.network path.active {color:var(--accent);stroke-width:2.5}
-.network path.draft {stroke-dasharray:6 6}
+#edge-key {display:flex;justify-content:center;gap:var(--s-24);padding:var(--s-8);color:var(--secondary);font-size:var(--t-13)}
+#edge-key span {display:flex;align-items:center;gap:var(--s-8)}
+#edge-key span::before {content:"";width:28px;border-top:3px solid var(--edge)}
+#edge-key .rivalry::before {border-top-style:dashed}
+.mentor {--edge:var(--edgeMentor)}
+.alliance {--edge:var(--edgeAlliance)}
+.rivalry {--edge:var(--edgeRivalry)}
+.other {--edge:var(--edgeOther)}
+.network>svg {pointer-events:none}
+.network marker {fill:var(--edge);stroke:none}
+.network g>path {stroke:var(--edge);stroke-width:2;stroke-linecap:butt}
+.network g>path.rivalry {stroke-dasharray:8 5}
+.network g>path.active {stroke-width:3}
+.network g>path.draft {stroke-dasharray:3 4}
 .node,.edge {position:absolute;width:max-content}
 .node {--diameter:var(--size);z-index:1;transform:translate(-50%,calc(var(--diameter) / -2));flex-direction:column;gap:var(--s-6);cursor:grab}
 .node[data-key=iria] {--diameter:calc(var(--size) * 1.5)}
@@ -25,8 +36,6 @@
 .network.overview .node strong {font-size:var(--t-12);line-height:var(--l-16);max-width:82px;padding-inline:var(--s-4)}
 .edge {transform:translate(-50%,-50%);color:var(--secondary);gap:var(--s-6);font:var(--weight-medium) var(--t-13)/var(--l-22) var(--family-ui);border:1px solid var(--line)}
 .edge span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
-.edge svg {width:10px;height:10px;fill:currentColor;stroke:none}
-.edge svg[viewBox="0 0 20 12"] {width:16px}
 .edge:is(:hover,:focus-visible,.active) {border-color:var(--accent);color:var(--accent);background:var(--tint)}
 .edge.draft {border-style:dashed}
 .compact .edge {padding:var(--s-2) var(--s-6)}
@@ -64,6 +73,8 @@
 .endpoints .row {grid-column:1}
 .endpoints button {grid-row:1/3;grid-column:2;color:var(--accent)}
 .endpoints button:hover {background:var(--tint)}
+#editor label:has(select) {display:block}
+#editor select:hover {border-color:var(--accent)}
 #wording {font-size:var(--t-16)}
 #suggestions-graph {display:flex;gap:var(--s-8);flex-wrap:wrap;margin-top:calc(-1 * var(--s-12))}
 #suggestions-graph button {padding:var(--s-4) var(--s-10);background:var(--ground);color:var(--accent)}
@@ -76,3 +87,14 @@
 #editor input[type=radio] {position:absolute;inset:0;opacity:0;height:100%;margin:0;cursor:pointer}
 #editor .primary {flex:1}
 #delete-edge {margin:var(--s-24) auto 0}
+
+@media (max-height:840px) {
+  #editor {padding-block:var(--s-12)}
+  #editor .between {margin-bottom:var(--s-12)}
+  #editor form>label,#editor fieldset {margin-block:var(--s-12)}
+  #suggestions-graph {margin-top:0;gap:var(--s-4)}
+  #suggestions-graph button {padding-inline:var(--s-4)}
+  #editor :is(#wording,select) {padding-block:var(--s-8)}
+  #editor .endpoints {padding:var(--s-12);row-gap:var(--s-8)}
+  #delete-edge {margin-top:var(--s-12)}
+}
