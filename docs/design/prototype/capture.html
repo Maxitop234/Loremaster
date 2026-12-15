@@ -11,14 +11,17 @@
 <body class="phone" id="capture">
 <main>
 <header class="row"><a class="icon" href="list.html" aria-label="Go back"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a><strong>Quick capture</strong>
-<button class="theme icon" aria-label="Switch theme"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button>
 </header>
 <div class="scroll">
 <form class="capture"><span class="row"><img class="" src="art/sea.webp" alt="">The Glass Sea</span>
 <h1>New idea</h1>
 <label>Note<textarea required autofocus placeholder="What just happened?">The water under Vesper Quay is warm. What if the bells are breathing?</textarea></label>
-<div class="quiet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v13l-5 5H4Zm11 18v-5h5M8 8h8m-8 4h5"/></svg>Saves as a field note</div>
+<div class="quiet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v13l-5 5H4Zm11 18v-5h5M8 8h8m-8 4h5"/></svg><span role="status">Saves to Ideas in Lore</span></div>
 <button class="primary"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Save idea</button>
+<div class="row" id="idea-actions" hidden>
+<button type="button" class="primary">New idea</button>
+<a class="quiet" href="list.html?ideas=1">View ideas</a>
+</div>
 </form></div>
 </main>
 
@@ -29,10 +32,15 @@
 <dialog id="create" aria-label="Create entity">
 <button class="icon" aria-label="Close" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
 <h2>Create entity</h2>
+<p class="muted" id="create-origin" hidden></p>
 <form>
-<label>Name<input required maxlength="70" name="title" placeholder="Entity name"></label>
-<label>Kind<select name="kind"><option>Character</option><option>Location</option><option>Faction</option><option>Event</option><option>Item</option><option>Custom</option><option>Species</option><option>System</option></select></label>
+<label>Name<input required maxlength="70" name="title" autofocus placeholder="Entity name"></label>
+<label>Kind<select name="kind" required aria-describedby="kind-error"><option value="">Choose a kind</option><option>Character</option><option>Location</option><option>Faction</option><option>Event</option><option>Item</option><option>Custom</option><option>Species</option><option>System</option></select></label>
+<p id="kind-error" role="alert" hidden>Choose a kind to create this entity.</p>
+<div class="row">
 <button class="primary">Create entity</button>
+<button type="button" class="outline" data-close>Cancel</button>
+</div>
 </form>
 </dialog>
 <div role="status" class="toast" hidden></div>

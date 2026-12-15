@@ -17,14 +17,12 @@ header,.map-controls {flex:none}
 .atlas:focus-visible {outline:none}
 .atlas:focus-visible::after {content:"";position:absolute;inset:0;border:2px solid var(--paper);box-shadow:inset 0 0 0 3px var(--pin);pointer-events:none;z-index:2}
 .sea {inset:auto;left:0;top:0}
-.marker {transform:translate(-50%,-42px);cursor:grab}
-.marker span {position:absolute;top:46px;width:max-content;max-width:172px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:var(--s-2) var(--s-8);background:var(--raised);color:var(--text);border-radius:var(--r-small);font-size:var(--t-14);line-height:var(--l-22);box-shadow:var(--elevation)}
-.marker:is(:hover,:focus-visible,[aria-pressed=true]) {z-index:1}
-.marker:is(:hover,:focus-visible) span {color:var(--accent);background:var(--tint)}
+.marker {cursor:grab}
 .marker span.above {top:auto;bottom:50px}
-.marker[aria-pressed=true] span,.dragging span {visibility:hidden}
+.marker[data-pin][aria-pressed=true] span,.dragging span {visibility:hidden}
 .marker.flipped {transform:translate(-50%,-6px)}
-.flipped svg {transform:rotate(180deg)}
+.flipped svg {bottom:-4px}
+.flipped::before {transform:translateY(-8px) rotate(45deg)}
 .flipped span {top:50px}
 .placing,.placing .marker {cursor:crosshair}
 .grabbing,.grabbing .marker {cursor:grabbing}
@@ -54,3 +52,7 @@ header,.map-controls {flex:none}
 #results .kind {flex:none}
 #results p {margin:0;color:var(--secondary)}
 #peek [contenteditable] {white-space:pre-wrap;overflow-wrap:anywhere}
+#marker-form .select {position:relative;display:block}
+#marker-form select {appearance:none;padding-right:var(--s-36)}
+#marker-form select:hover {border-color:var(--accent)}
+#marker-form .select svg {position:absolute;right:12px;top:11px;pointer-events:none}

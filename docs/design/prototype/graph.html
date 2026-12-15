@@ -21,9 +21,10 @@
   <button class="primary" id="add" aria-controls="tray" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add entities</button>
 </div>
 </header>
+<div id="edge-key" role="group" aria-label="Relationship families"></div>
 <div class="graph-workspace">
   <div class="network" tabindex="0" role="region" aria-label="Relationship graph" aria-describedby="hint">
-    <svg aria-hidden="true"></svg>
+    <svg aria-hidden="true"><defs></defs><g></g></svg>
     <div id="nodes"></div>
     <div id="edges"></div>
   </div>
@@ -52,6 +53,14 @@
       </div>
       <label>Relationship label<input id="wording" required maxlength="255" pattern=".*\S.*" placeholder="Choose or type a label" autocomplete="off"></label>
       <div id="suggestions-graph"></div>
+      <label>Relationship family
+        <select name="family">
+          <option value="mentor">Family or mentor</option>
+          <option value="alliance">Alliance</option>
+          <option value="rivalry">Rivalry</option>
+          <option value="other" selected>Other</option>
+        </select>
+      </label>
       <fieldset>
         <legend>Direction</legend>
         <div class="row">
@@ -107,10 +116,15 @@
 <dialog id="create" aria-label="Create entity">
 <button class="icon" aria-label="Close" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
 <h2>Create entity</h2>
+<p class="muted" id="create-origin" hidden></p>
 <form>
-<label>Name<input required maxlength="70" name="title" placeholder="Entity name"></label>
-<label>Kind<select name="kind"><option>Character</option><option>Location</option><option>Faction</option><option>Event</option><option>Item</option><option>Custom</option><option>Species</option><option>System</option></select></label>
+<label>Name<input required maxlength="70" name="title" autofocus placeholder="Entity name"></label>
+<label>Kind<select name="kind" required aria-describedby="kind-error"><option value="">Choose a kind</option><option>Character</option><option>Location</option><option>Faction</option><option>Event</option><option>Item</option><option>Custom</option><option>Species</option><option>System</option></select></label>
+<p id="kind-error" role="alert" hidden>Choose a kind to create this entity.</p>
+<div class="row">
 <button class="primary">Create entity</button>
+<button type="button" class="outline" data-close>Cancel</button>
+</div>
 </form>
 </dialog>
 <div role="status" class="toast" hidden></div>

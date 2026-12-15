@@ -11,7 +11,6 @@
 <body class="phone" id="worlds">
 <main>
 <header class="row"><a class="logo" href="index.html"><span class="brand"><svg aria-hidden="true" viewBox="0 0 36 36"><path d="M2 9v20c6-2 10-1 16 3 6-4 10-5 16-3V9M7 5v19q6-1 11 4 5-5 11-4V5Q23 5 18 10 13 5 7 5Z"/><path d="M18 10v17M11 11l3 2m8 0 3-2"/></svg>Loremaster</span></a>
-<button class="theme icon" aria-label="Switch theme"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button>
 </header>
 <div class="scroll">
 <h1>Your worlds</h1>
@@ -20,13 +19,10 @@
 <span class="quiet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-1-10 7 7 0 0 1 13 1 4.5 4.5 0 0 1 0 9M9 16l2 2 5-6"/></svg>Available offline</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a>
 <div class="worlds-list"><a href="#archive" data-archive class="row"><img class="" src="art/chart.webp" alt="">
 <div><strong>Before the Stilling</strong><span>Archived draft</span></div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a>
-<a class="row" href="#new" data-world><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Create world</a></div></div>
-<nav><a href="list.html" class=""><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6V20"/></svg>Lore</a>
-<a href="atlas.html" class=""><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5 9 2l6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg>Map</a>
-<a href="capture.html?new=1" class=""><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Capture</a>
-<a href="sync.html" class=""><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 4v6h-6M3 20v-6h6M21 10C18 1 7 1 4 8m-1 6c3 9 14 9 17 2"/></svg>Sync</a>
-<a href="worlds.html" class="selected" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3q-9 9 0 18 9-9 0-18"/></svg>Worlds</a>
-</nav>
+<a class="row" href="#new" data-world><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Create world</a></div>
+<h2>Appearance</h2>
+<button class="theme quiet" aria-label="Switch theme"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><span></span></button>
+</div>
 </main>
 
 <dialog id="peek" aria-labelledby="peek-title">
@@ -36,10 +32,15 @@
 <dialog id="create" aria-label="Create entity">
 <button class="icon" aria-label="Close" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
 <h2>Create entity</h2>
+<p class="muted" id="create-origin" hidden></p>
 <form>
-<label>Name<input required maxlength="70" name="title" placeholder="Entity name"></label>
-<label>Kind<select name="kind"><option>Character</option><option>Location</option><option>Faction</option><option>Event</option><option>Item</option><option>Custom</option><option>Species</option><option>System</option></select></label>
+<label>Name<input required maxlength="70" name="title" autofocus placeholder="Entity name"></label>
+<label>Kind<select name="kind" required aria-describedby="kind-error"><option value="">Choose a kind</option><option>Character</option><option>Location</option><option>Faction</option><option>Event</option><option>Item</option><option>Custom</option><option>Species</option><option>System</option></select></label>
+<p id="kind-error" role="alert" hidden>Choose a kind to create this entity.</p>
+<div class="row">
 <button class="primary">Create entity</button>
+<button type="button" class="outline" data-close>Cancel</button>
+</div>
 </form>
 </dialog>
 <div role="status" class="toast" hidden></div>

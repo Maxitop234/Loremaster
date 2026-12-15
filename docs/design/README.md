@@ -8,9 +8,9 @@ The project rules put shared vocabulary in contracts. ADRs 0001–0003 put React
 
 Design around a writer asking “Where else did I say that?” Keep a line of prose and the sentences that cite it in view together. Give the world’s pictures room, then leave them behind when the writer scrolls. Keep names legible at a glance across a table and put capture within thumb reach.
 
-Six base inks are Salt `#ffffff`, Sound `#18272f`, Tide `#006960`, Shoal `#83e1cf`, Plum `#703e92` and Berry `#a32c49`. Begin with Salt on the page and Sound for text, reverse into blue slate at night. Use Tide/Shoal for actions, mentions and active navigation, Berry/rose for missing links and danger, green for saved, ochre for offline or pending, Plum/lilac for sync in progress. Give quiet surfaces a little of the world's colour.
+Six base inks are Salt `#ffffff`, Sound `#18272f`, Tide `#006960`, Shoal `#83e1cf`, Plum `#703e92` and Berry `#a32c49`. Begin with Salt on the page and Sound for text, reverse into blue slate at night. Use Tide/Shoal for actions, mentions and active navigation, Berry/rose for missing links and danger, green for saved, ochre for offline or pending, Plum/lilac for sync in progress. The kind palette has a separate rule. **Kind colours never reuse a semantic ink.** Red Fleet has an olive Faction label, while its live mentions stay Tide or Shoal and the missing Ninth Bell stays Berry or rose. Give quiet surfaces a little of the world's colour.
 
-Set the interface in DM Sans. Set the writer’s words and major titles in Literata. Start at 16 and multiply by 1.125, rounding once. Use 18/30 for reading with a 64ch ceiling. Bundle both under SIL OFL 1.1.
+Use Literata for headings, card titles and prose, including writing areas such as Quick capture. Use DM Sans for controls, short form fields, labels, navigation and metadata. Start at 16 and multiply by 1.125, rounding once. Use 18/30 for reading with a 64ch ceiling. Bundle both under SIL OFL 1.1.
 
 ```
 Web 1440
@@ -27,13 +27,13 @@ Web 1440
 
 Phone 390
 +---------------------------+
-| back     context     edit |
+| back   sources  edit  sync |
 | name             portrait |
 | fields                    |
 | prose [[Name]]            |
 | Referenced By             |
 +---------------------------+
-| Lore   Map   +   Sync  Worlds |
+| Lore  Map  +  Search  Worlds |
 +---------------------------+
 ```
 
@@ -49,17 +49,33 @@ Keep the paired brackets a writer types. A live name carries two close strokes a
 
 ## Prototype and revision
 
-Open [the screen index](prototype/index.html) from disk. The sun or moon switches the theme and carries it into linked views. Use Ctrl+K or Cmd+K in the workspace. Search for “glass”, follow a source from Iria's entry or open the missing Ninth Bell. Select an event to read it, drag a zoomed map or tap a pin. On phone, tap Capture, enter text, then tap Save idea. The direct capture link shows a note in progress. This is a static study. Creation, saving and sync are illustrated interactions with no backing store. Reloading restores the sample data.
+Open [the screen index](prototype/index.html) from disk. The sun or moon switches the theme and carries it into linked views. Use Ctrl+K or Cmd+K in the workspace. Search for “glass”, follow a source from Iria's entry or open the missing Ninth Bell. Select an event to read it, drag a zoomed map or tap a pin. This static study has no server.
 
-The web sidebar is now an icon rail with pinned portraits. The cover spans the full workspace on [world home](prototype/home.html). Move the pointer to the bottom centre to reveal the arrow. Click it to open the navigation dock and click the same spot again to close it. You can also tab to the arrow and press Enter or Space, use **Alt+J** or select the rail button above the theme switch. Scroll or use Left and Right to choose, then press Enter or click an item to open it. Escape closes the dock and returns focus.
+On phone, [Search](prototype/search.html) finds titles, tags, fields, passages and saved ideas. Choose a match to preview an entry or jump to the idea in Lore. With no matches, **Create entity** starts with the name you typed. Tap the header status to open Sync. Its pending count follows the queue for the tab session. Change the theme in **Worlds → Appearance**.
 
-Choose **Entities** in the rail or dock to [browse cards](prototype/entities.html). On [phone](prototype/list.html), tap **Lore**. Both show pinned entries first. Combine a search with kind, tag and allegiance, then remove a filter with its ×. Use the arrow keys to move between cards. Click or press Enter once to preview and again to open the page. Escape returns to the card. Ctrl+K or Cmd+K still opens the web command palette.
+On phone, tap **Capture**, write an idea and choose **Save idea**. **New idea** clears and focuses the writing area. **View ideas** opens [Ideas](prototype/list.html?ideas=1), also available from **Lore**. The newest idea comes first, with its first line as the title. Ideas last for the tab session, including reloads. If storage is unavailable, View ideas shows the list on the capture page until you leave it.
 
-In [Relationships](prototype/graph.html), drag an entity or focus it and press **Shift + an arrow key**. Select two entities and choose **Connect** to preview a label and direction. Select a label to edit or delete the connection. **Add entities** searches the remaining names by kind. Removing a node hides its connections until you add it back. Graph edits last for the tab session, including reloads. Drag empty space or use the arrows to pan, zoom with the wheel or **+ / −**, and press **F** to fit all.
+The web sidebar is now an icon rail with pinned portraits. The cover spans the full workspace on [world home](prototype/home.html). Move the pointer to the bottom centre to reveal the arrow. The raised arrow takes clicks across its full square, including the corners. Scroll to the end to bring the last row clear of it. Click it to open the navigation dock and click the same spot again to close it. You can also tab to the arrow and press Enter or Space, use **Alt+J** or select the rail button above the theme switch. Scroll or use Left and Right to choose, then press Enter or click an item to open it. Escape closes the dock and returns focus.
+
+On [world home](prototype/home.html), **Continue writing** opens [Iria Vale in edit mode](prototype/entity.html?edit=1). **Threads to pull** shows missing names in context. Choose **Create** to start a page with the name filled in, or follow the chart below to the Inner islands.
+
+On [new world home](prototype/empty.html), preview a local cover and write a one-line premise. Choose a starter to set the kind in **Create entity**, or choose **Start with a blank page** to write straight away. The cover and premise last until you leave or reload. On [phone](prototype/new-world.html), **Capture** opens a blank page. Lore, Map and Search show empty states until you return to Worlds.
+
+On web, use **Entities** in the breadcrumb to browse every entry or choose the kind to see just that shelf. **Saved** appears only while editing. Below 1200 px, choose **4 sources** on Iria’s page to open Referenced By over the manuscript. Press Escape or choose the count again to close it. The command palette and phone mention sheet use kind icons for entries without artwork.
+
+Open [Iria Vale](prototype/entity.html) and choose **Ninth Bell**. Create entity shows the source and fills in the name. Choose a kind before creating, or use **Cancel**, × or Escape to return to the missing link. The map starts new markers as Locations.
+
+Choose **Entities** in the rail or dock to [browse cards](prototype/entities.html). On [phone](prototype/list.html), tap **Lore**. Web shelves keep pinned entries first within each kind. This fixed order replaces the sort menu. Type a kind, tag or allegiance and click a suggestion or press Down then Enter to add it. Press Enter in the field to jump straight to matching cards. Combine filters with a text search and remove a filter with its ×. Phone keeps its filter and sort menus. Use the arrow keys to move between cards. Click or press Enter once to preview and again to open the page. Escape returns to the card. Ctrl+K or Cmd+K still opens the web command palette.
+
+In [Relationships](prototype/graph.html), drag an entity or focus it and press **Shift + an arrow key**. Select two entities and choose **Connect** to preview a label and direction. One arrowhead points to the target. Two-way links have an arrowhead at each end. Swap the endpoints to reverse a one-way link. Choose a relationship family to match the legend. New links default to **Other**. The family maps to `relationship_types.category`. Select a label to edit or delete the connection. **Add entities** searches the remaining names by kind. Removing a node hides its connections until you add it back. Graph edits last for the tab session, including reloads. Drag empty space or use the arrows to pan, zoom with the wheel or **+ / −**, and press **F** to fit all.
 
 On the [Inner islands map](prototype/map.html), zoom around the pointer with the wheel or use **+ / −**. Drag the chart or use the arrow keys to pan. Press **0** to reset. Choose **Add marker** or press **M**, then click a spot or use the arrows and Enter. Link an existing entry or create one, choose a layer and save. Drag a pin or press **Shift + an arrow key** on it to move it, then confirm. **Escape** cancels. Removing a pin keeps the entry available in the map search until reload. Pins use the [ERD’s](../architecture/erd.md) normalised image coordinates, entity and layer links. The phone map stays view-only.
 
-The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the phone at 390 × 844. Playwright captures both in Chromium at twice the logical resolution. Lossy WebP at quality 82 keeps the full set small enough to browse offline.
+Both maps use a pin icon for Locations and a calendar for Events. The Add marker form leaves the draft and its live name visible. On the [phone map](prototype/atlas.html), zoom in to separate crowded labels or tap a pin to give its name priority above the sheet.
+
+On the [timeline](prototype/time.html), both tracks share a daily scale. A point marks a single date. A span runs to the event’s end date when present, using the [ERD’s](../architecture/erd.md) `timeline_events.end_parts` and `end_tick`. Select an event to read its details. Left and Right follow dates within a track. Up and Down select the nearest start date on the other track.
+
+The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the phone at 390 × 844. Playwright captures both in Chromium at twice the logical resolution. The screenshots use lossy WebP at quality 70, or 42 for the artwork-filled web map.
 
 <details>
 <summary>Browse the screenshots by screen and theme</summary>
@@ -75,27 +91,37 @@ The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the ph
 | Card preview | [Light](screenshots/entities-preview-light.webp) | [Dark](screenshots/entities-preview-dark.webp) |
 | No matching cards | [Light](screenshots/entities-no-results-light.webp) | [Dark](screenshots/entities-no-results-dark.webp) |
 | Entity page | [Light](screenshots/entity-light.webp) | [Dark](screenshots/entity-dark.webp) |
+| Entity with sources open at 1024 × 900 | [Light](screenshots/entity-sources-light.webp) | [Dark](screenshots/entity-sources-dark.webp) |
+| Create Ninth Bell from Iria Vale | [Light](screenshots/create-light.webp) | [Dark](screenshots/create-dark.webp) |
 | Lower manuscript | [Light](screenshots/entity-blocks-light.webp) | [Dark](screenshots/entity-blocks-dark.webp) |
 | Command palette | [Light](screenshots/palette-light.webp) | [Dark](screenshots/palette-dark.webp) |
 | Relationships | [Light](screenshots/graph-light.webp) | [Dark](screenshots/graph-dark.webp) |
-| Relationships with dock arrow | [Light](screenshots/graph-handle-light.webp) | — |
-| Connecting two entities | [Light](screenshots/graph-connect-light.webp) | [Dark](screenshots/graph-connect-dark.webp) |
+| Relationships with dock arrow | [Light](screenshots/graph-handle-light.webp) | [Dark](screenshots/graph-handle-dark.webp) |
+| Connecting two entities with a two-way rivalry | [Light](screenshots/graph-connect-light.webp) | [Dark](screenshots/graph-connect-dark.webp) |
 | Add entities to the graph | [Light](screenshots/graph-tray-light.webp) | [Dark](screenshots/graph-tray-dark.webp) |
+| Inner islands map | [Light](screenshots/map-light.webp) | [Dark](screenshots/map-dark.webp) |
 | Zoomed map | [Light](screenshots/map-zoomed-light.webp) | [Dark](screenshots/map-zoomed-dark.webp) |
 | Add marker | [Light](screenshots/map-marker-light.webp) | [Dark](screenshots/map-marker-dark.webp) |
 | Saved marker | [Light](screenshots/map-saved-light.webp) | [Dark](screenshots/map-saved-dark.webp) |
 | Timeline | [Light](screenshots/time-light.webp) | [Dark](screenshots/time-dark.webp) |
 | New world | [Light](screenshots/empty-light.webp) | [Dark](screenshots/empty-dark.webp) |
 | Empty search | [Light](screenshots/no-results-light.webp) | [Dark](screenshots/no-results-dark.webp) |
+| New world on phone | [Light](screenshots/new-world-light.webp) | [Dark](screenshots/new-world-dark.webp) |
 | Phone worlds | [Light](screenshots/worlds-light.webp) | [Dark](screenshots/worlds-dark.webp) |
+| Phone search for “glass” | [Light](screenshots/search-light.webp) | [Dark](screenshots/search-dark.webp) |
 | Entity list | [Light](screenshots/list-light.webp) | [Dark](screenshots/list-dark.webp) |
-| Read entity | [Light](screenshots/read-light.webp) | [Dark](screenshots/read-dark.webp) |
+| Read entity, Iria Vale’s profile and opening paragraphs | [Light](screenshots/read-light.webp) | [Dark](screenshots/read-dark.webp) |
+| Read entity, stacked columns, toggle and Pilot skills | [Light](screenshots/read-blocks-light.webp) | [Dark](screenshots/read-blocks-dark.webp) |
 | Incoming references | [Light](screenshots/read-sources-light.webp) | [Dark](screenshots/read-sources-dark.webp) |
 | Edit entity | [Light](screenshots/edit-light.webp) | [Dark](screenshots/edit-dark.webp) |
 | Mention suggestions | [Light](screenshots/edit-mention-light.webp) | [Dark](screenshots/edit-mention-dark.webp) |
-| Preserved blocks | [Light](screenshots/edit-blocks-light.webp) | [Dark](screenshots/edit-blocks-dark.webp) |
+| Leave with unsaved changes | [Light](screenshots/edit-leave-light.webp) | [Dark](screenshots/edit-leave-dark.webp) |
+| Web editing placeholders | [Light](screenshots/edit-blocks-light.webp) | [Dark](screenshots/edit-blocks-dark.webp) |
 | Quick capture | [Light](screenshots/capture-light.webp) | [Dark](screenshots/capture-dark.webp) |
+| Quick capture after saving | [Light](screenshots/capture-saved-light.webp) | [Dark](screenshots/capture-saved-dark.webp) |
+| Ideas in Lore | [Light](screenshots/ideas-light.webp) | [Dark](screenshots/ideas-dark.webp) |
 | Offline | [Light](screenshots/sync-light.webp) | [Dark](screenshots/sync-dark.webp) |
+| Compare Vesper Quay edits | [Light](screenshots/sync-compare-light.webp) | [Dark](screenshots/sync-compare-dark.webp) |
 | Back online | [Light](screenshots/sync-online-light.webp) | [Dark](screenshots/sync-online-dark.webp) |
 | Phone map | [Light](screenshots/atlas-light.webp) | [Dark](screenshots/atlas-dark.webp) |
 | Selected location | [Light](screenshots/atlas-location-light.webp) | [Dark](screenshots/atlas-location-dark.webp) |
@@ -104,7 +130,11 @@ The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the ph
 
 In the first captures, a map layer covered a western pin at 1024, the handset's inline hit areas opened gaps in paragraphs and incoming sources were hard to discover below the fold. The final layout puts the layer key at bottom left, centres each 48 dp link on a reading line and offers a source count at the top of the phone. Direction marks clarify who taught whom in the graph. Removed the home page's saved indicator because nothing there is editable.
 
-On the phone, docking six writing controls above the keyboard keeps them within reach as the manuscript scrolls. Type `[[` or tap Mention to [search local names](prototype/edit.html?mention=1) with the insertion point still visible. Labelled fields make the Pilot details editable in place, while distinct icons help writers recognise each preserved web block. [Offline](prototype/sync.html), a note below the disabled Sync now button tells writers they need a connection. [Back online](prototype/sync.html?online=1), the button becomes available and the queue stays visible until sync finishes.
+On the phone, [read mode](prototype/read.html) renders every block it understands visually, stacking columns and fitting tables and galleries to the page. Only [edit mode](prototype/edit.html) uses placeholders for sections edited on the web.
+
+In the phone editor, tap Home port or Allegiance to change or clear the link. Type `[[` or tap Mention to [search local names](prototype/edit.html?mention=1). Create inserts a missing link when there’s no exact match. Select text and use Bold or Italic (Ctrl or Cmd with B or I). Blocks includes images. Undo and Redo cover both fields and prose. Going back with unsaved changes offers Save, Discard and Keep editing.
+
+[Offline](prototype/sync.html?online=0), a note below the disabled Sync now button tells writers they need a connection. [Back online](prototype/sync.html?online=1), the button becomes available and the queue stays visible until sync finishes. Choose **Compare** on Vesper Quay to review the underlined changes and restore the phone copy or keep the web version.
 
 ## Implementation language
 
@@ -131,6 +161,65 @@ On the phone, docking six writing controls above the keyboard keeps them within 
 | danger on blush | 5.98 | 6.42 |
 | control on surface (non-text) | 3.52 | 4.93 |
 
+Each kind uses its own ink and quiet thumbnail fill, from `kindCharacter` and `kindCharacterFill` through `kindCustom` and `kindCustomFill`. Keep the icon and name together. Keep each chromatic kind ink within 15° of its hue across themes and at least 30° from every semantic ink.
+
+Keep Character, Location, Faction, Event and Item at least 30° apart in OKLCH hue. The only exception is dark Faction and Item. For that pair, require an absolute difference of at least 0.08 in lightness or 0.05 in chroma. Apply the same fallback when Species or System shares a frequent kind’s hue family. Both can also use near-neutral inks. Custom stays neutral.
+
+<details>
+<summary>Kind ink measurements in both themes</summary>
+
+The first five numeric columns show the shortest OKLCH hue distance in degrees. Custom is achromatic. The remaining columns give WCAG contrast ratios against each background, including tint on hover or selection.
+
+| Theme | Kind | Danger / broken | Sync | Offline | Success | Accent / mention | Surface | Own fill | Raised | Ground | Tint |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Light | Character | 134.9 | 73.4 | 179.2 | 81.7 | 51.5 | 7.68 | 6.66 | 7.68 | 7.03 | 6.36 |
+| Light | Location | 97.6 | 36.1 | 143.6 | 119.0 | 88.7 | 8.16 | 6.94 | 8.16 | 7.48 | 6.76 |
+| Light | Faction | 111.6 | 173.1 | 65.6 | 31.8 | 62.1 | 7.74 | 6.75 | 7.74 | 7.09 | 6.41 |
+| Light | Item | 78.2 | 139.7 | 32.2 | 65.2 | 95.5 | 7.92 | 6.85 | 7.92 | 7.26 | 6.56 |
+| Light | Species | 102.0 | 163.5 | 56.0 | 41.4 | 71.7 | 11.65 | 10.12 | 11.65 | 10.67 | 9.65 |
+| Light | System | 30.7 | 30.8 | 76.7 | 174.1 | 155.6 | 7.07 | 6.10 | 7.07 | 6.47 | 5.85 |
+| Light | Event | 31.1 | 30.3 | 77.1 | 174.6 | 155.2 | 8.30 | 7.07 | 8.30 | 7.60 | 6.87 |
+| Light | Custom | — | — | — | — | — | 7.94 | 6.84 | 7.94 | 7.27 | 6.57 |
+| Dark | Character | 125.8 | 62.5 | 171.1 | 87.9 | 61.9 | 8.60 | 6.81 | 7.17 | 9.23 | 5.60 |
+| Dark | Location | 95.0 | 31.6 | 158.1 | 118.7 | 92.7 | 7.97 | 6.38 | 6.65 | 8.56 | 5.19 |
+| Dark | Faction | 115.3 | 178.7 | 52.3 | 31.0 | 56.9 | 9.00 | 6.93 | 7.50 | 9.66 | 5.86 |
+| Dark | Item | 93.9 | 157.3 | 30.8 | 52.4 | 78.4 | 12.02 | 9.16 | 10.02 | 12.91 | 7.82 |
+| Dark | Species | 106.8 | 170.2 | 43.7 | 39.5 | 65.5 | 11.78 | 9.38 | 9.82 | 12.65 | 7.67 |
+| Dark | System | 31.7 | 31.7 | 94.8 | 178.0 | 156.0 | 7.20 | 5.78 | 6.01 | 7.74 | 4.69 |
+| Dark | Event | 31.9 | 31.5 | 95.0 | 178.2 | 155.8 | 8.42 | 6.60 | 7.02 | 9.04 | 5.48 |
+| Dark | Custom | — | — | — | — | — | 8.79 | 6.83 | 7.33 | 9.44 | 5.72 |
+
+**OKLCH hue distances between frequent kinds (degrees)**
+
+| Pair | Light | Dark |
+| --- | ---: | ---: |
+| Character – Location | 37.3 | 30.8 |
+| Character – Faction | 113.5 | 118.8 |
+| Character – Event | 103.7 | 93.9 |
+| Character – Item | 146.9 | 140.3 |
+| Location – Faction | 150.8 | 149.6 |
+| Location – Event | 66.4 | 63.1 |
+| Location – Item | 175.8 | 171.1 |
+| Faction – Event | 142.8 | 147.3 |
+| Faction – Item | 33.4 | 21.4 |
+| Event – Item | 109.4 | 125.8 |
+
+Dark offline (71.0°) and success (154.2°) leave only 23.2° between their 30° exclusion zones. Dark Faction and Item are 21.4° apart. The lighter Item ink meets the fallback with |ΔL| = 0.095 and |ΔC| = 0.011.
+
+**OKLCH ink hue across themes (degrees)**
+
+| Kind | Light | Dark | Distance |
+| --- | ---: | ---: | ---: |
+| Character | 236.1 | 242.1 | 6.0 |
+| Location | 273.4 | 272.9 | 0.5 |
+| Faction | 122.6 | 123.3 | 0.7 |
+| Item | 89.2 | 101.9 | 12.7 |
+| Species | 113.0 | 114.7 | 1.8 |
+| System | 340.3 | 336.2 | 4.0 |
+| Event | 339.8 | 336.0 | 3.8 |
+
+</details>
+
 The Glass Sea uses Tide as `worlds.theme.accent`. Follow its hue into the current navigation row, callout, linked names and primary action. For arbitrary world colours, start with the supplied hue, maintain the reference role's lightness and reduce chroma into sRGB. Test the resulting foreground against **every** surface on which it appears, including hover and selection. Retain the complete default accent group in that mode if any pair fails. Keep danger, missing, offline and sync roles fixed. Use the world cover at the top of home and in the switcher with a centre crop. Separate all type from artwork. Use a globe and the world name if the cover is missing. Only map pins sit on imagery and have opposing light and dark edges.
 
 ### Type and structure
@@ -148,6 +237,8 @@ The 1.125 scale, rounded to whole pixels, runs through 12, 13, 14, 16, 18, 20, 2
 
 Use a 4 px grid with 2 px half-steps for optical spacing. Separate icon and label by 8, rows by 12–16, groups by 24–32. The web icon rail is 72 px wide. Give sources 23% of the viewport clamped to 260–360. Limit the central article including gutters to 830 px and its paragraphs to 64ch. At 1024, keep 24 px article insets. Phone uses 20 dp page insets, a 56 dp top bar and 72 dp navigation plus the safe area. Text may grow and wrap. Expand rows for long names and let long atomic labels wrap internally if the line is narrower than the name.
 
+Keep primary actions filled and destructive actions in the danger ink. Use borderless text and icons for secondary actions, with a visible hover treatment and keyboard focus ring. Give tags a quiet fill without a border. Let spacing separate cards and manuscript sections, keeping field boundaries and table rules visible.
+
 Reserve 4 px corners for small labels, 8 for controls, 14 for images or dialogs and fully round shapes for identity nodes. Keep lists flat. Float only transient surfaces or controls over imagery with the theme shadow at (0, 8), blur 24 and spread 0. Draw icons on a 24-unit square, 1.8-unit strokes with rounded joins, normally 20 px. Pair kind colours with a person, pin, flag, calendar or cube and the kind name. No icon font.
 
 Use 120 ms for a pressed or hovered colour, 180 ms for opening a dialog and no automatic entrances. Reduce both to 0 with `prefers-reduced-motion` or Flutter's disableAnimations flag. Keep a visible 3 px focus outline with a 2 px offset. Use a two-tone ring over maps and a full-width rule for the focused search field. Keep phone controls at least 48 × 48 dp, including inline mentions. Where adjacent targets would overlap, allow more leading or put the next mention on a new line.
@@ -162,7 +253,7 @@ Use 120 ms for a pressed or hovered colour, 180 ms for opening a dialog and no a
 | Mention and source | Live targets display the current title. For a deleted or missing target retain the typed label, dashes and question mark. Offer creation for a new name and a picker for ambiguous matches. Resolve exact titles before aliases. Show one source per live entry. Derive sources locally on phone. On a public wiki render inaccessible targets as plain labels and omit their sources. |
 | Editor | Paragraphs, headings, images, lists, quotes, mentions and callouts are native. Web also edits columns, toggle (open or closed), stat block, table and gallery. Preserve each unsupported or unknown subtree in position on phone, including unknown attributes, marks and array order. Never serialise the placeholder itself. |
 | Graph, map and timeline | Directed relationship labels read from source to target. Open a node to inspect it. Map layers can be visible or hidden. Keep pins in normalised image coordinates through zoom and pan. A selected pin opens a Location preview. Phone supports viewing only. Show the calendar, era, tracks and selected event with its details. |
-| Capture and sync | Open a focused note in one tap and save in one more. Use a custom Field note template. Mark offline and pending with text and icon. Keep pending until server acknowledgement. If sync fails, tell the user to reconnect. Report the winning server write as information only. |
+| Capture and sync | Open a focused note in one tap and save in one more. The interface calls captures “ideas”. Each uses the custom Field note template. Mark offline and pending with text and icon. Keep pending until server acknowledgement. If sync fails, tell the user to reconnect. A conflict never discards writing. The losing version is kept as a copy the writer can compare and restore. |
 
 The sample Tide calendar counts years Before Sounding and After Sounding (AS). Each year has six 30-day months from Rime through Drift, Swell, Flood, Ebb and Hush. Month placements use the original date parts for display and ticks for ordering. The Red Fleet, Brine Court and Sounding Choir all depend on the crossing at Vesper Quay. The timeline shows 55 AS, six years before Iria’s passage log.
 
@@ -183,9 +274,13 @@ For phone editing, let `Scaffold` resize its body for the keyboard. Stack an `Ex
 
 ### Open questions
 
+How should a writer turn a saved idea into an entity?
+
+Bold and italic are standard TipTap marks. Should the [document schema](../../contracts/tiptap/schema.md) list `bold` and `italic` as core marks for phone editing? Neither appears in the catalogue yet.
+
 Should each writer’s visible graph nodes and positions follow them across devices? The [schema](../architecture/erd.md) has no per-user layout. The prototype maps the label and source and target IDs to one `entity_relationships` row. One-way and two-way select types with `relationship_types.is_directed` true and false respectively. Swapping the endpoints reverses a one-way connection.
 
-Should entity pins follow a user across devices? Map pins describe places and cannot stand in for favourites. Should a conflict notice be available after a reinstall? The sample assumes the client can compare its base version with the server response. The exact conflict payload needs agreement in the sync protocol. Neither decision requires a schema edit in this study.
+Should entity pins follow a user across devices? Map pins describe places and cannot stand in for favourites. The ERD has no dedicated place for conflict copies. Where should the client store them, and should they survive a reinstall? The sample assumes the client can compare its base version with the server response. The exact conflict payload needs agreement in the sync protocol. Neither decision requires a schema edit in this study.
 
 
 <details>
