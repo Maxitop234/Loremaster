@@ -1,7 +1,7 @@
 # 014. Dock handle never covers page content
 
 - Phase: 3 (prototype)
-- Status: todo
+- Status: done
 - Related ADRs: 0005
 
 ## Goal
@@ -14,10 +14,10 @@ The dock arrow handle sits on top of the last visible list row. Hovering the bot
 - Out: what the dock contains, the rail, Alt+J.
 
 ## Acceptance criteria
-- [ ] At the bottom of home, entities and entity, no interactive element intersects the handle's hit area at 1024 and 1440 px.
-- [ ] Hovering or clicking the handle never highlights or activates content beneath it, at any scroll position.
-- [ ] The graph and map bottom bars still do not collide with the handle.
-- [ ] Screenshots: `home-handle` (light + dark).
+- [x] At the bottom of home, entities and entity, no interactive element intersects the handle's hit area at 1024 and 1440 px.
+- [x] Hovering or clicking the handle never highlights or activates content beneath it, at any scroll position.
+- [x] The graph and map bottom bars still do not collide with the handle.
+- [x] Screenshots: `home-handle` (light + dark).
 
 ## Shared rules (all prototype revision tasks)
 - Work only in `docs/design/prototype/`, `docs/design/screenshots/` and `docs/design/README.md` (short revision note), plus `contracts/design-tokens/tokens.json` when a token is added or changed (keep `tokens.css` in step by hand: it has no generator). Static HTML/CSS/vanilla JS, no build step, no network requests, colours from `tokens.css` only.

@@ -51,7 +51,7 @@ Keep the paired brackets a writer types. A live name carries two close strokes a
 
 Open [the screen index](prototype/index.html) from disk. The sun or moon switches the theme and carries it into linked views. Use Ctrl+K or Cmd+K in the workspace. Search for “glass”, follow a source from Iria's entry or open the missing Ninth Bell. Select an event to read it, drag a zoomed map or tap a pin. On phone, tap Capture, enter text, then tap Save idea. The direct capture link shows a note in progress. This is a static study. Creation, saving and sync are illustrated interactions with no backing store. Reloading restores the sample data.
 
-The web sidebar is now an icon rail with pinned portraits. The cover spans the full workspace on [world home](prototype/home.html). Move the pointer to the bottom centre to reveal the arrow. Click it to open the navigation dock and click the same spot again to close it. You can also tab to the arrow and press Enter or Space, use **Alt+J** or select the rail button above the theme switch. Scroll or use Left and Right to choose, then press Enter or click an item to open it. Escape closes the dock and returns focus.
+The web sidebar is now an icon rail with pinned portraits. The cover spans the full workspace on [world home](prototype/home.html). Move the pointer to the bottom centre to reveal the arrow. The raised arrow takes clicks across its full square, including the corners. Scroll to the end to bring the last row clear of it. Click it to open the navigation dock and click the same spot again to close it. You can also tab to the arrow and press Enter or Space, use **Alt+J** or select the rail button above the theme switch. Scroll or use Left and Right to choose, then press Enter or click an item to open it. Escape closes the dock and returns focus.
 
 On [world home](prototype/home.html), **Continue writing** opens [Iria Vale in edit mode](prototype/entity.html?edit=1). **Threads to pull** shows missing names in context. Choose **Create** to start a page with the name filled in, or follow the chart below to the Inner islands.
 
@@ -82,7 +82,7 @@ The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the ph
 | Lower manuscript | [Light](screenshots/entity-blocks-light.webp) | [Dark](screenshots/entity-blocks-dark.webp) |
 | Command palette | [Light](screenshots/palette-light.webp) | [Dark](screenshots/palette-dark.webp) |
 | Relationships | [Light](screenshots/graph-light.webp) | [Dark](screenshots/graph-dark.webp) |
-| Relationships with dock arrow | [Light](screenshots/graph-handle-light.webp) | — |
+| Relationships with dock arrow | [Light](screenshots/graph-handle-light.webp) | [Dark](screenshots/graph-handle-dark.webp) |
 | Connecting two entities | [Light](screenshots/graph-connect-light.webp) | [Dark](screenshots/graph-connect-dark.webp) |
 | Add entities to the graph | [Light](screenshots/graph-tray-light.webp) | [Dark](screenshots/graph-tray-dark.webp) |
 | Zoomed map | [Light](screenshots/map-zoomed-light.webp) | [Dark](screenshots/map-zoomed-dark.webp) |

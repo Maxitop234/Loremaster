@@ -52,6 +52,7 @@ kbd,.tags span {font:var(--weight-medium) var(--t-13)/var(--l-20) var(--family-u
  .index main {padding:var(--s-20)}
 }
 /* Workspace */
+.web {--dock-clearance:calc(var(--s-44) + var(--s-8) + var(--s-20))}
 .web {display:grid;grid-template-columns:var(--s-72) minmax(0,1fr);--gutter:clamp(24px,4vw,72px)}
 .rail,.rail nav,.rail footer {display:flex;flex-direction:column;align-items:center;gap:var(--s-4)}
 .rail {position:sticky;top:0;z-index:2;height:100dvh;overflow:auto;scrollbar-width:thin;padding:var(--s-12) 0;background:var(--ground);border-right:1px solid var(--line)}
@@ -67,8 +68,8 @@ kbd,.tags span {font:var(--weight-medium) var(--t-13)/var(--l-20) var(--family-u
 .rail [aria-current] svg {stroke-width:2.4}
 .rail footer {margin-top:auto;padding-top:var(--s-12)}
 .avatar {display:grid;place-items:center;background:var(--lilac);color:var(--sync);border-radius:50%;font-size:var(--t-13);font-weight:var(--weight-bold)}
-#launcher,#dock-handle {background:var(--accent);color:var(--onAccent)}
-:is(#launcher,#dock-handle):hover:not(:focus-visible) {box-shadow:inset 0 0 0 2px var(--onAccent);outline:1px solid var(--accent)}
+#launcher {background:var(--accent);color:var(--onAccent)}
+#launcher:hover:not(:focus-visible) {box-shadow:inset 0 0 0 2px var(--onAccent);outline:1px solid var(--accent)}
 .rail [aria-label]:is(a,button):is(:hover,:focus-visible)::after {
  content:attr(aria-label);position:fixed;left:var(--s-80);z-index:1;pointer-events:none;
  white-space:nowrap;font:var(--weight-medium) var(--t-14)/var(--l-22) var(--family-ui);letter-spacing:normal;
@@ -83,9 +84,16 @@ kbd,.tags span {font:var(--weight-medium) var(--t-13)/var(--l-20) var(--family-u
 .flyout .row {width:100%;justify-content:start;gap:var(--s-12);font-size:var(--t-14);padding:var(--s-8) var(--s-12)}
 #dock-handle {
  position:fixed;inset:auto 0 var(--s-8);margin:auto;z-index:3;width:var(--s-44);height:var(--s-44);
- box-shadow:var(--elevation);opacity:0;pointer-events:none;transition:opacity var(--motion-press) var(--motion-open)
+ background:var(--raised);color:var(--accent);box-shadow:var(--elevation);opacity:0;pointer-events:none
 }
-#dock-handle:is(.near,:hover,:focus) {opacity:1;pointer-events:auto;transition-delay:0s}
+/* Include the rounded corners in the hit area and switch visibility with hit testing. */
+#dock-handle::before {content:"";position:absolute;inset:0}
+/* Catch direct mouse jumps before pointermove can reveal the arrow. */
+@media(any-hover:hover) {
+ #dock-handle {pointer-events:auto}
+}
+#dock-handle:is(.near,:hover,:focus) {opacity:1;pointer-events:auto}
+#dock-handle:hover {box-shadow:var(--elevation),inset 0 0 0 2px var(--accent)}
 .web:has(dialog[open]) #dock-handle {opacity:0;pointer-events:none;transition:none}
 /* Leave room between the rail-side controls and the centred handle. */
 .graph-controls #selection,.map-controls #placement {max-width:calc(50vw - var(--s-96) - var(--s-36))}
@@ -121,7 +129,7 @@ header strong {color:var(--text)}
 .actions {gap:var(--s-24)}
 .saved {font-size:var(--t-13)}
 .saved svg {color:var(--success)}
-.home,.timeline {margin:var(--s-32) auto var(--s-64);padding:0 var(--gutter);max-width:1330px}
+.home,.timeline {margin:var(--s-32) auto var(--dock-clearance);padding:0 var(--gutter);max-width:1330px}
 .web .cover {height:clamp(240px,22vw,360px);border-radius:0}
 .home-columns {display:grid;grid-template-columns:minmax(0,1fr) 36%;gap:var(--gutter);margin-top:var(--s-32)}
 .home section > .muted {font-size:var(--t-14);line-height:var(--l-22);margin-bottom:var(--s-4)}
@@ -293,7 +301,6 @@ mark {background:transparent;color:var(--accent);font-weight:var(--weight-bold);
 .toast {position:fixed;bottom:96px;left:50%;transform:translateX(-50%);z-index:4;background:var(--text);color:var(--surface);border-radius:var(--r-control);padding:var(--s-12) var(--s-18);width:max-content;max-width:90vw}
 @media(prefers-reduced-motion:reduce) {
  * {animation-duration:var(--motion-reduced)!important;transition-duration:var(--motion-reduced)!important}
- #dock-handle {transition-delay:0s}
 }
 /* Phone */
 .phone {background:var(--ground)}
@@ -443,7 +450,7 @@ input::placeholder,textarea::placeholder {opacity:1;color:var(--secondary)}
 #finder input {caret-color:var(--accent)}
 #peek p[contenteditable] {overflow-wrap:anywhere}
 /* Entity browser */
-.catalogue {max-width:1380px;margin:var(--s-28) auto var(--s-64);padding:0 var(--gutter)}
+.catalogue {max-width:1380px;margin:var(--s-28) auto var(--dock-clearance);padding:0 var(--gutter)}
 .world-home {width:max-content;color:var(--secondary);font-size:var(--t-14);gap:var(--s-4);margin-bottom:var(--s-6)}
 .world-home svg {width:16px}
 .world-home:hover {color:var(--accent)}
