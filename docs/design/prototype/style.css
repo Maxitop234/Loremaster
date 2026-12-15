@@ -374,6 +374,21 @@ input::placeholder,textarea::placeholder {opacity:1;color:var(--secondary)}
 .fields {display:grid;gap:var(--s-12);margin-bottom:var(--s-28)}
 .fields label {display:grid;grid-template-columns:var(--s-96) 1fr;align-items:center;color:var(--secondary);font-size:var(--t-14)}
 .fields input {width:100%;padding:0 var(--s-12);font-size:var(--t-16);color:var(--text);border:1px solid var(--control);border-radius:var(--r-control)}
+#dirty {display:block;color:var(--offline);font:var(--weight-medium) var(--t-13)/var(--l-16) var(--family-ui)}
+#edit .fields button {justify-self:start;max-width:100%;padding:0 var(--s-12);font-size:var(--t-16);color:var(--accent);background:var(--tint);overflow-wrap:anywhere}
+#edit .fields button::before {content:"[[";letter-spacing:-.08em}
+#edit .fields button::after {content:"]]";letter-spacing:-.08em}
+#edit .fields button[value=""]::before,#edit .fields button[value=""]::after {display:none}
+#edit .fields button:is(:hover,[aria-expanded=true]),#edit .format [aria-pressed=true] {background:var(--accent);color:var(--onAccent)}
+#edit .format :is([aria-pressed=true],[aria-expanded=true]):hover,#edit .fields button[aria-expanded=true]:hover {text-decoration:underline}
+#edit .format button:disabled {color:var(--secondary);background:none;cursor:default}
+#edit #insert[aria-expanded=true] {background:var(--tint);color:var(--accent)}
+#edit .story .mention {max-width:100%;white-space:normal}
+#edit .story .broken {text-align:start;overflow-wrap:anywhere}
+#suggestions .quiet {color:var(--accent);overflow-wrap:anywhere;text-align:start}
+#clear-link,#discard {color:var(--danger)}
+#clear-link:hover,#discard:hover {background:var(--blush)}
+#leave button {width:100%;margin-top:var(--s-8)}
 #edit .story {overflow-wrap:anywhere;caret-color:var(--accent)}
 #edit .story [contenteditable=true] {min-height:var(--s-48)}
 #edit .story>h2 {display:block;margin:0;padding:var(--s-8) 0}
