@@ -9,9 +9,46 @@ const create = $("#create");
 const finder = $("#finder");
 const escapeText = text => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
+const queue = {pending: ["iria", "glass"], online: false, resolution: "", synced: false};
+function loadQueue() {
+  try {
+    Object.assign(queue, JSON.parse(sessionStorage.getItem("glass-sea-sync")));
+  } catch { /* Keep the current page's state without storage. */ }
+}
+function updateChip() {
+  const chip = $(".sync-chip");
+  const count = queue.pending.length;
+  const label = count ? count + " pending" : queue.online ? "Synced" : "Offline";
+  chip.querySelector("span").textContent = label;
+  chip.classList.toggle("synced", queue.online && !count);
+  chip.ariaLabel = "Sync, " + label;
+}
+if (phone && page !== "edit" && page !== "capture") {
+  $("main").insertAdjacentHTML("beforeend", `<nav><a href="list.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6V20"/></svg>Lore</a>
+<a href="atlas.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5 9 2l6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg>Map</a>
+<a href="capture.html?new=1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Capture</a>
+<a href="search.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5"/></svg>Search</a>
+<a href="worlds.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3q-9 9 0 18 9-9 0-18"/></svg>Worlds</a>
+</nav>`);
+  const current = page === "read" ? "list" : page;
+  $("header").insertAdjacentHTML("beforeend", '<a href="sync.html" class="sync-chip row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 4v6h-6M3 20v-6h6M21 10C18 1 7 1 4 8m-1 6c3 9 14 9 17 2"/></svg><span></span></a>');
+  const active = current === "sync" ? $(".sync-chip") : $(`nav a[href="${current}.html"]`);
+  active.setAttribute("aria-current", "page");
+  active.classList.add("selected");
+  loadQueue();
+  updateChip();
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) {
+      loadQueue();
+      updateChip();
+    }
+  });
+}
+
 function theme(dark) {
   html.dataset.theme = dark ? "dark" : "light";
-  $(".theme").setAttribute("aria-label", dark ? "Use light theme" : "Use dark theme");
+  $(".theme")?.setAttribute("aria-label", dark ? "Use light theme" : "Use dark theme");
+  if (page === "worlds") $(".theme span").textContent = $(".theme").ariaLabel;
   all("a[href*='.html']").forEach(a => {
     const url = new URL(a.href);
     url.searchParams.set("theme", html.dataset.theme);
@@ -19,7 +56,7 @@ function theme(dark) {
   });
 }
 theme(params.get("theme") === "dark");
-$(".theme").onclick = () => theme(html.dataset.theme !== "dark");
+if ($(".theme")) $(".theme").onclick = () => theme(html.dataset.theme !== "dark");
 
 function go(name) {
   location.href = name + ".html?theme=" + html.dataset.theme;
@@ -187,7 +224,8 @@ if ($("#write")) $("#write").onclick = () => {
   if (!editing) $(".story p").focus();
 };
 if (page === "edit") write(true);
-if (page === "capture" || page === "list") {
+const searchableIdeas = [];
+if (["capture", "list", "search"].includes(page)) {
   const key = "glass-sea-ideas";
   let ideas = [];
   try {
@@ -195,16 +233,19 @@ if (page === "capture" || page === "list") {
     if (Array.isArray(saved)) ideas = saved.filter(text => typeof text === "string");
   } catch { /* Keep captures in memory when storage is unavailable. */ }
 
+  searchableIdeas.push(...ideas,
+    "Who lights the beacon on nights when the keeper is at sea?",
+    "Oran recognises a ship by the sound of its rigging."
+  );
+
   function ideaList() {
     const list = document.createElement("ol");
     list.className = "ideas";
-    for (const text of [...ideas,
-      "Who lights the beacon on nights when the keeper is at sea?",
-      "Oran recognises a ship by the sound of its rigging."
-    ]) {
+    for (const [index, text] of searchableIdeas.entries()) {
       const item = document.createElement("li");
       const title = document.createElement("h3");
       const [first, ...rest] = text.split("\n");
+      item.id = "idea-" + index;
       title.textContent = first;
       item.append(title);
       if (rest.length) item.append(rest.join("\n"));
@@ -239,6 +280,7 @@ if (page === "capture" || page === "list") {
         return;
       }
       ideas.unshift(text);
+      searchableIdeas.unshift(text);
       try {
         sessionStorage.setItem(key, JSON.stringify(ideas));
         status.textContent = "Saved to Ideas in Lore";
@@ -276,14 +318,27 @@ if (page === "sync") {
   const close = $("#versions [data-close]");
   const port = $("#queue [data-peek=port]");
   const sync = $("[data-sync]");
-  const online = params.get("online") === "1";
-  const pending = () => all("#queue .entry:not([hidden])");
+  if (params.has("online")) queue.online = params.get("online") === "1";
+  const entries = all("#queue .entry");
   let syncing = false;
 
   function updateQueue() {
-    const count = pending().length;
+    const count = queue.pending.length;
+    for (const entry of entries) entry.hidden = !queue.pending.includes(entry.dataset.key);
+    $(".conflict").hidden = !!queue.resolution;
+    $("#kept").hidden = queue.resolution !== "web";
+    $(".offline").hidden = queue.online;
+    $(".online").hidden = !queue.online || !count;
+    $("#sync-reason").hidden = queue.online;
+    if (queue.online) sync.removeAttribute("aria-describedby");
+    else sync.setAttribute("aria-describedby", "sync-reason");
+    if (queue.synced) $("#last-sync").textContent = "Just now";
+    updateChip();
+    try {
+      sessionStorage.setItem("glass-sea-sync", JSON.stringify(queue));
+    } catch { /* The queue still works in memory. */ }
     $("#pending").textContent = count === 1 ? "1 pending change" : (count || "No") + " pending changes";
-    sync.disabled = !online || syncing || !count;
+    sync.disabled = !queue.online || syncing || !count;
     sync.textContent = syncing ? "Syncing…" : count ? "Sync now" : "Synced";
   }
 
@@ -297,37 +352,33 @@ if (page === "sync") {
   };
   keep.onclick = () => {
     versions.close();
-    $(".conflict").hidden = true;
-    $("#kept").hidden = false;
+    queue.resolution = "web";
+    updateQueue();
     $("#kept").focus();
   };
   all("[data-restore]").forEach(button => button.onclick = () => {
     versions.close();
-    $(".conflict").hidden = true;
-    port.hidden = false;
+    queue.resolution = "phone";
+    queue.pending.push("port");
     updateQueue();
     port.focus();
     notify("Phone version restored. It will sync next.");
   });
 
-  if (online) {
-    $(".offline").hidden = true;
-    $(".online").hidden = false;
-    $("#sync-reason").hidden = true;
-    sync.removeAttribute("aria-describedby");
-    sync.disabled = false;
-  }
+  updateQueue();
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) updateQueue();
+  });
   sync.onclick = () => {
-    const batch = pending();
+    const batch = [...queue.pending];
     syncing = true;
     updateQueue();
     setTimeout(() => {
-      batch.forEach(entry => entry.remove());
+      queue.pending = queue.pending.filter(key => !batch.includes(key));
+      queue.synced = true;
       syncing = false;
-      $(".online").hidden = true;
-      $("#last-sync").textContent = "Just now";
       updateQueue();
-      if (!pending().length) notify(batch.length === 1 ? "1 change synced." : batch.length + " changes synced.");
+      if (!queue.pending.length) notify(batch.length === 1 ? "1 change synced." : batch.length + " changes synced.");
     }, 900);
   };
 }

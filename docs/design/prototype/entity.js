@@ -44,7 +44,7 @@ function displayEntry(key) {
   $(".story").innerHTML = `<p>${summary}</p><p>${body}</p>`;
   if (phone) {
     for (const link of all('header a[href*=".html"]')) {
-      if (link.href.includes("list.html")) continue;
+      if (!link.href.includes("edit.html") && !link.href.includes("read.html")) continue;
       const url = new URL(link.href);
       url.searchParams.set("id", key);
       link.href = url;

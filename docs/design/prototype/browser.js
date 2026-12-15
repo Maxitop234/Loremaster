@@ -5,6 +5,31 @@
   const close = symbol("M6 6l12 12m0-12L6 18");
   const chevron = symbol("m6 9 6 6 6-6");
   const searchIcon = symbol("M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5");
+  const previewMarkup = `
+    <dialog id="preview" aria-labelledby="preview-name">
+      <button class="icon" aria-label="Close preview" data-close>${close}</button>
+      <div class="excerpt"></div>
+      <div class="row">
+        <a class="primary" autofocus>Open page</a>
+        <a class="outline">${symbol("M4 16 17 3q1-1 2 0l2 2q1 1 0 2L8 20l-5 1Zm11-11 4 4")}Edit</a>
+      </div>
+    </dialog>`;
+
+  if (page === "search") {
+    $("#browser").innerHTML = `
+      <div class="filters"><div class="find">${searchIcon}
+        <input type="search" aria-label="Search The Glass Sea" placeholder="Search The Glass Sea" autofocus>
+        <button aria-label="Clear search" hidden>${close}</button>
+      </div></div>
+      <p id="count" role="status"></p>
+      <div id="results"></div>
+      <div class="no-cards" hidden>
+        <h2>No matches</h2><p></p><button class="primary" data-create>Create entity</button>
+      </div>${previewMarkup}`;
+    connectPreview($("#results"));
+    worldSearch();
+    return;
+  }
   const filters = [
     ["Kind", Object.keys(kinds), "M3 3h7v7H3ZM17 3l5 7H12ZM3 17a4 4 0 1 0 8 0 4 4 0 1 0-8 0ZM17 13l4 4-4 4-4-4Z"],
     ["Tag", entries.flatMap(entry => entry.tags), "M3 3h9l10 10-9 9L3 12ZM8 8h.1"],
@@ -41,14 +66,7 @@
       ${searchIcon}<h2>No matching entities</h2>
       <p></p><button class="primary">Clear all filters</button>
     </div>
-    <dialog id="preview" aria-labelledby="preview-name">
-      <button class="icon" aria-label="Close preview" data-close>${close}</button>
-      <div class="excerpt"></div>
-      <div class="row">
-        <a class="primary" autofocus>Open page</a>
-        <a class="outline">${symbol("M4 16 17 3q1-1 2 0l2 2q1 1 0 2L8 20l-5 1Zm11-11 4 4")}Edit</a>
-      </div>
-    </dialog>`;
+    ${previewMarkup}`;
 
   const query = $(".filters input");
   const facets = phone ? all(".facet select") : filters.map(() => ({value: ""}));
@@ -56,8 +74,6 @@
   const sort = $(".sort select");
   const grid = phone ? $(".cards") : $(".shelves");
   const suggestions = $(".suggestions");
-  const preview = $("#preview");
-  const openPage = $("#preview .primary");
   const noCards = $(".no-cards");
   if (Object.hasOwn(kinds, params.get("kind"))) kind.value = params.get("kind");
   if (empty) {
@@ -199,38 +215,129 @@
     cards.filter(card => card.offsetTop === top).sort((a,b) => distance(a) - distance(b))[0]?.focus();
   };
 
-  preview.onkeydown = e => {
-    if (e.key !== "Tab") return;
-    const first = $("#preview button");
-    const last = $("#preview .outline");
-    if (e.target === (e.shiftKey ? first : last)) {
-      e.preventDefault();
-      (e.shiftKey ? last : first).focus();
-    }
-  };
-  grid.onclick = e => {
-    const card = e.target.closest(".entity-card");
-    if (!card) return;
-    const key = card.dataset.key;
-    const entry = lore[key];
-    $(".excerpt").innerHTML = `${artwork(entry)}${kindLabel(entry)}
-      <h2 id="preview-name">${entry.name}</h2>${tagList(entry)}
-      <dl>${fieldList(entry)}</dl><p>${entry.body}</p>`;
-    const suffix = `?id=${key}&theme=${html.dataset.theme}`;
-    openPage.href = (phone ? "read.html" : "entity.html") + suffix;
-    $("#preview .outline").href = phone ? "edit.html" + suffix : openPage.href + "&edit=1";
-    preview.showModal();
-    preview.scrollTop = 0;
-    // A second click on the same card can land outside the enlarged card.
-    preview.onclick = event => {
-      if (event.target.closest("a,button")) return;
-      const bounds = card.getBoundingClientRect();
-      const onCard = event.clientX >= bounds.left && event.clientX <= bounds.right &&
-        event.clientY >= bounds.top && event.clientY <= bounds.bottom;
-      if (onCard || event.target.closest(".excerpt")) openPage.click();
-      else if (event.target === preview) preview.close();
-    };
-  };
+  connectPreview(grid);
   // The browser can restore filter values after Back navigation.
   window.addEventListener("pageshow", render);
+
+  function connectPreview(container) {
+    const preview = $("#preview");
+    const openPage = $("#preview .primary");
+    preview.onkeydown = e => {
+      if (e.key !== "Tab") return;
+      const first = $("#preview button");
+      const last = $("#preview .outline");
+      if (e.target === (e.shiftKey ? first : last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+    };
+    container.onclick = e => {
+      const card = e.target.closest("[data-key]");
+      if (!card) return;
+      const key = card.dataset.key;
+      const entry = lore[key];
+      $(".excerpt").innerHTML = `${artwork(entry)}${kindLabel(entry)}
+        <h2 id="preview-name">${entry.name}</h2>${tagList(entry)}
+        <dl>${fieldList(entry)}</dl><p>${entry.body}</p>`;
+      const suffix = `?id=${key}&theme=${html.dataset.theme}`;
+      openPage.href = (phone ? "read.html" : "entity.html") + suffix;
+      $("#preview .outline").href = phone ? "edit.html" + suffix : openPage.href + "&edit=1";
+      preview.showModal();
+      preview.scrollTop = 0;
+      // A second click on the same card can land outside the enlarged card.
+      preview.onclick = event => {
+        if (event.target.closest("a,button")) return;
+        const bounds = card.getBoundingClientRect();
+        const onCard = event.clientX >= bounds.left && event.clientX <= bounds.right &&
+          event.clientY >= bounds.top && event.clientY <= bounds.bottom;
+        if (onCard || event.target.closest(".excerpt")) openPage.click();
+        else if (event.target === preview) preview.close();
+      };
+    };
+  }
+
+  function worldSearch() {
+    const input = $(".find input");
+    const results = $("#results");
+    const emptyState = $(".no-cards");
+    const clear = $(".find button");
+    clear.onclick = () => {
+      input.value = "";
+      renderSearch();
+      input.focus();
+    };
+    function renderSearch() {
+      clear.hidden = !input.value;
+      const name = input.value.trim();
+      const query = name.toLowerCase();
+      results.replaceChildren();
+      // Append in lore order within each rank, then add ideas to the same ranks.
+      const prefixes = [], titles = [], tags = [], fields = [], passages = [];
+      const matches = value => value.toLowerCase().includes(query);
+      function result(title, label, prose, key, ideaIndex) {
+        let rank, text;
+        if (matches(title)) {
+          rank = title.toLowerCase().startsWith(query) ? prefixes : titles;
+          text = title;
+        } else {
+          const entry = lore[key];
+          const tag = entry?.tags.find(matches);
+          const field = entry && Object.entries(entry.fields).map(pair => pair.join(": ")).find(matches);
+          rank = tag ? tags : field ? fields : passages;
+          text = tag ? "Tag: " + tag : field || prose.find(matches);
+          if (!text) return;
+        }
+        const row = document.createElement(key ? "button" : "a");
+        if (key) {
+          row.dataset.key = key;
+          row.setAttribute("aria-haspopup", "dialog");
+        } else {
+          row.href = `list.html?ideas=1&theme=${html.dataset.theme}#idea-${ideaIndex}`;
+        }
+        row.className = "search-result";
+        const start = text.toLowerCase().indexOf(query);
+        const end = start + query.length;
+        const before = (start > 48 ? "…" : "") + text.slice(Math.max(0, start - 48), start);
+        const after = text.slice(end, end + 80) + (text.length > end + 80 ? "…" : "");
+        const match = escapeText(before) + "<mark>" + escapeText(text.slice(start, end)) + "</mark>" + escapeText(after);
+        row.innerHTML = label + (text === title ? `<strong>${match}</strong>` :
+          `<strong>${escapeText(title)}</strong><span class="muted">${match}</span>`);
+        rank.push(row);
+      }
+      if (query) {
+        for (const [key, entry] of Object.entries(lore)) {
+          result(entry.name, kindLabel(entry), [entry.summary, entry.body], key);
+        }
+        searchableIdeas.forEach((text, index) => {
+          const [title, ...lines] = text.split("\n");
+          result(title, '<span class="kind k-custom">' + symbol(kinds.Custom[1]) + 'Idea</span>',
+            [lines.join("\n")], null, index);
+        });
+      }
+      results.append(...prefixes, ...titles, ...tags, ...fields, ...passages);
+      const count = results.childElementCount;
+      $("#count").textContent = query ? count + (count === 1 ? " result" : " results") :
+        "Find titles, tags, fields, passages and ideas in The Glass Sea.";
+      emptyState.hidden = !query || !!count;
+      $(".no-cards p").textContent = "Try another search or create “" + name + "”.";
+      $(".no-cards button").dataset.create = name;
+    }
+    input.oninput = renderSearch;
+    input.onkeydown = event => {
+      if (input.value.trim() && (event.key === "ArrowDown" || event.key === "Enter")) {
+        event.preventDefault();
+        const first = results.firstElementChild || $(".no-cards button");
+        if (event.key === "Enter") first.click();
+        else first.focus();
+      }
+    };
+    results.onkeydown = event => {
+      if (!["ArrowDown", "ArrowUp"].includes(event.key)) return;
+      event.preventDefault();
+      if (event.key === "ArrowDown") event.target.nextElementSibling?.focus();
+      else (event.target.previousElementSibling || input).focus();
+    };
+    window.addEventListener("pageshow", renderSearch);
+    renderSearch();
+  }
 })();

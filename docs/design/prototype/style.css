@@ -24,7 +24,7 @@ button,.primary,.icon,.row,a {transition:background-color var(--motion-press),co
 img {display:block;object-fit:cover}
 svg {fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;width:20px;height:20px;flex:none}
 .icon {width:36px;height:36px;flex:none}
-[data-theme=dark] .theme svg:first-child,html:not([data-theme=dark]) .theme svg:last-child {display:none}
+[data-theme=dark] .theme svg:first-child,html:not([data-theme=dark]) .theme svg:last-of-type {display:none}
 .between {justify-content:space-between}
 .muted,dt,small,.saved,.source>span,header,.worlds-list span {color:var(--secondary)}
 .quiet,.outline,.brand svg,h2 svg,.summary,.logo:hover {color:var(--accent)}
@@ -115,7 +115,7 @@ html:has(#dock[open]) {overflow:hidden}
 #dock [tabindex="0"] {background:var(--accent);color:var(--onAccent)}
 #dock [tabindex="0"] svg {color:inherit;width:40px;height:40px}
 #dock-help {display:flex;align-items:center;justify-content:center;gap:var(--s-24);margin-top:var(--s-16);font-size:var(--t-13);color:var(--secondary)}
-.actions,.phone header strong+.quiet,.phone header strong+.theme {margin-left:auto}
+.actions,.phone header strong+.quiet {margin-left:auto}
 @media(max-height:800px) {
  .rail {gap:var(--s-2);padding:var(--s-8) 0}
  .rail nav,.rail footer {gap:var(--s-2);padding-top:var(--s-6)}
@@ -483,7 +483,6 @@ input::placeholder,textarea::placeholder {opacity:1;color:var(--secondary)}
 [contenteditable=true]:focus-visible {background:var(--ground);outline-offset:4px}
 #peek .worldLink img {width:36px;height:36px;margin:0}
 #finder button[data-close]:focus-visible {outline:3px solid var(--accent)}
-#worlds header .theme {margin-left:auto}
 #read .scroll {padding-bottom:var(--s-96)}
 #finder input::-webkit-search-cancel-button {appearance:none}
 #finder>.row,#finder footer {border-radius:0}
@@ -593,3 +592,20 @@ html:has(#preview[open]) {overflow:hidden}
 #list #preview .row {padding:0 var(--s-20) var(--s-20)}
 #read header .icon+.quiet {margin-left:auto}
 .workspace:not(:has(.refs)) {display:block}
+
+.phone header strong {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phone .sync-chip {margin-left:auto;flex:none;padding:0 var(--s-8);gap:var(--s-6);font-size:var(--t-14);font-weight:var(--weight-semi);background:var(--warning);color:var(--offline)}
+.phone .sync-chip.synced {background:var(--tint);color:var(--accent)}
+.phone nav a:hover {background:var(--tint);color:var(--accent)}
+#worlds .scroll>h2 {margin-top:var(--s-24);font-size:var(--t-18)}
+#worlds .theme {padding-inline:var(--s-8)}
+#search #count {margin:var(--s-16) 0 var(--s-8);color:var(--secondary);font-size:var(--t-14)}
+#search .scroll,#search #peek {overflow-wrap:anywhere}
+.search-result {display:grid;width:100%;justify-content:stretch;text-align:left;padding:var(--s-12) var(--s-8);gap:var(--s-4);border-radius:var(--r-control);font-weight:var(--weight-regular)}
+.search-result strong {font:var(--weight-bold) var(--t-18)/var(--l-28) var(--family-book)}
+.search-result .muted {font-size:var(--t-14);line-height:var(--l-22)}
+.search-result:hover {background:var(--tint);color:var(--text)}
+.ideas li:target {outline:3px solid var(--accent);outline-offset:2px;scroll-margin:var(--s-12)}
+#search .find {padding-right:0}
+#search .find input {outline:none}
+#search .find input::-webkit-search-cancel-button {appearance:none}

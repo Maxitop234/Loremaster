@@ -1,7 +1,7 @@
 # 020. Phone search replaces the Sync tab
 
 - Phase: 3 (prototype)
-- Status: todo
+- Status: done
 - Related ADRs: 0005
 
 ## Goal
@@ -16,11 +16,11 @@ The phone has no world-wide search, while Sync, which is a status and not a plac
 - Out: the web shell.
 
 ## Acceptance criteria
-- [ ] All phone pages share the same five tabs with the correct current tab. Sync is reachable from the header on every phone page except focused editing screens.
-- [ ] Search finds an entry by title, tag, field and body text, and opens it.
-- [ ] The theme toggle appears only on Worlds, and the choice still carries across pages.
-- [ ] The header fits at 360 px with long titles and every target is at least 44 x 44.
-- [ ] Screenshots: every phone screen whose header or tabs changed, plus search (light + dark).
+- [x] All phone pages share the same five tabs with the correct current tab. Sync is reachable from the header on every phone page except focused editing screens.
+- [x] Search finds an entry by title, tag, field and body text, and opens it.
+- [x] The theme toggle appears only on Worlds, and the choice still carries across pages.
+- [x] The header fits at 360 px with long titles and every target is at least 44 x 44.
+- [x] Screenshots: every phone screen whose header or tabs changed, plus search (light + dark).
 
 ## Shared rules (all prototype revision tasks)
 - Work only in `docs/design/prototype/`, `docs/design/screenshots/` and `docs/design/README.md` (short revision note), plus `contracts/design-tokens/tokens.json` when a token is added or changed (keep `tokens.css` in step by hand: it has no generator). Static HTML/CSS/vanilla JS, no build step, no network requests, colours from `tokens.css` only.

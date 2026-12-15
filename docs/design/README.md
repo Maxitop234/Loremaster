@@ -27,13 +27,13 @@ Web 1440
 
 Phone 390
 +---------------------------+
-| back     context     edit |
+| back   sources  edit  sync |
 | name             portrait |
 | fields                    |
 | prose [[Name]]            |
 | Referenced By             |
 +---------------------------+
-| Lore   Map   +   Sync  Worlds |
+| Lore  Map  +  Search  Worlds |
 +---------------------------+
 ```
 
@@ -50,6 +50,8 @@ Keep the paired brackets a writer types. A live name carries two close strokes a
 ## Prototype and revision
 
 Open [the screen index](prototype/index.html) from disk. The sun or moon switches the theme and carries it into linked views. Use Ctrl+K or Cmd+K in the workspace. Search for “glass”, follow a source from Iria's entry or open the missing Ninth Bell. Select an event to read it, drag a zoomed map or tap a pin. This static study has no server.
+
+On phone, [Search](prototype/search.html) finds titles, tags, fields, passages and saved ideas. Choose a match to preview an entry or jump to the idea in Lore. With no matches, **Create entity** starts with the name you typed. Tap the header status to open Sync. Its pending count follows the queue for the tab session. Change the theme in **Worlds → Appearance**.
 
 On phone, tap **Capture**, write an idea and choose **Save idea**. **New idea** clears and focuses the writing area. **View ideas** opens [Ideas](prototype/list.html?ideas=1), also available from **Lore**. The newest idea comes first, with its first line as the title. Ideas last for the tab session, including reloads. If storage is unavailable, View ideas shows the list on the capture page until you leave it.
 
@@ -100,8 +102,10 @@ The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the ph
 | New world | [Light](screenshots/empty-light.webp) | [Dark](screenshots/empty-dark.webp) |
 | Empty search | [Light](screenshots/no-results-light.webp) | [Dark](screenshots/no-results-dark.webp) |
 | Phone worlds | [Light](screenshots/worlds-light.webp) | [Dark](screenshots/worlds-dark.webp) |
+| Phone search for “glass” | [Light](screenshots/search-light.webp) | [Dark](screenshots/search-dark.webp) |
 | Entity list | [Light](screenshots/list-light.webp) | [Dark](screenshots/list-dark.webp) |
-| Read entity, from In port to Pilot skills | [Light](screenshots/read-light.webp) | [Dark](screenshots/read-dark.webp) |
+| Read entity, Iria Vale’s profile and opening paragraphs | [Light](screenshots/read-light.webp) | [Dark](screenshots/read-dark.webp) |
+| Read entity, stacked columns, toggle and Pilot skills | [Light](screenshots/read-blocks-light.webp) | [Dark](screenshots/read-blocks-dark.webp) |
 | Incoming references | [Light](screenshots/read-sources-light.webp) | [Dark](screenshots/read-sources-dark.webp) |
 | Edit entity | [Light](screenshots/edit-light.webp) | [Dark](screenshots/edit-dark.webp) |
 | Mention suggestions | [Light](screenshots/edit-mention-light.webp) | [Dark](screenshots/edit-mention-dark.webp) |
@@ -124,7 +128,7 @@ On the phone, [read mode](prototype/read.html) renders every block it understand
 
 In the phone editor, tap Home port or Allegiance to change or clear the link. Type `[[` or tap Mention to [search local names](prototype/edit.html?mention=1). Create inserts a missing link when there’s no exact match. Select text and use Bold or Italic (Ctrl or Cmd with B or I). Blocks includes images. Undo and Redo cover both fields and prose. Going back with unsaved changes offers Save, Discard and Keep editing.
 
-[Offline](prototype/sync.html), a note below the disabled Sync now button tells writers they need a connection. [Back online](prototype/sync.html?online=1), the button becomes available and the queue stays visible until sync finishes. Choose **Compare** on Vesper Quay to review the underlined changes and restore the phone copy or keep the web version.
+[Offline](prototype/sync.html?online=0), a note below the disabled Sync now button tells writers they need a connection. [Back online](prototype/sync.html?online=1), the button becomes available and the queue stays visible until sync finishes. Choose **Compare** on Vesper Quay to review the underlined changes and restore the phone copy or keep the web version.
 
 ## Implementation language
 
