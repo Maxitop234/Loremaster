@@ -1,7 +1,7 @@
 # 013. More book type, fewer boxes
 
 - Phase: 3 (prototype)
-- Status: todo
+- Status: done
 - Related ADRs: 0005; UI/UX review finding 3 (high), part 4 of 4
 
 ## Goal
@@ -18,10 +18,10 @@ Across the prototype: outlined buttons, bordered tag chips and DM Sans chrome ev
 - Out: colour palette (009) and the layouts from 010-012.
 
 ## Acceptance criteria
-- [ ] Section and card headings render in Literata on all screens; controls remain DM Sans.
-- [ ] No outlined secondary buttons and no bordered tag chips remain.
-- [ ] Inputs and focusable controls keep a boundary or focus state meeting WCAG 1.4.11 (3:1) in both themes.
-- [ ] Screenshots: entity, entities and phone read (light + dark), plus any screen whose look changed noticeably (under 10 MB total).
+- [x] Section and card headings render in Literata on all screens; controls remain DM Sans.
+- [x] No outlined secondary buttons and no bordered tag chips remain.
+- [x] Inputs and focusable controls keep a boundary or focus state meeting WCAG 1.4.11 (3:1) in both themes.
+- [x] Screenshots: entity, entities and phone read (light + dark), plus any screen whose look changed noticeably (under 10 MB total).
 
 ## Shared rules (all prototype revision tasks)
 - Work only in `docs/design/prototype/`, `docs/design/screenshots/` and `docs/design/README.md` (short revision note), plus `contracts/design-tokens/tokens.json` when a token is added or changed (keep `tokens.css` in step by hand: it has no generator). Static HTML/CSS/vanilla JS, no build step, no network requests, colours from `tokens.css` only.

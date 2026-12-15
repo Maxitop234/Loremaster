@@ -10,7 +10,7 @@ Design around a writer asking “Where else did I say that?” Keep a line of pr
 
 Six base inks are Salt `#ffffff`, Sound `#18272f`, Tide `#006960`, Shoal `#83e1cf`, Plum `#703e92` and Berry `#a32c49`. Begin with Salt on the page and Sound for text, reverse into blue slate at night. Use Tide/Shoal for actions, mentions and active navigation, Berry/rose for missing links and danger, green for saved, ochre for offline or pending, Plum/lilac for sync in progress. The kind palette has a separate rule. **Kind colours never reuse a semantic ink.** Red Fleet has an olive Faction label, while its live mentions stay Tide or Shoal and the missing Ninth Bell stays Berry or rose. Give quiet surfaces a little of the world's colour.
 
-Set the interface in DM Sans. Set the writer’s words and major titles in Literata. Start at 16 and multiply by 1.125, rounding once. Use 18/30 for reading with a 64ch ceiling. Bundle both under SIL OFL 1.1.
+Use Literata for headings, card titles and prose, including writing areas such as Quick capture. Use DM Sans for controls, short form fields, labels, navigation and metadata. Start at 16 and multiply by 1.125, rounding once. Use 18/30 for reading with a 64ch ceiling. Bundle both under SIL OFL 1.1.
 
 ```
 Web 1440
@@ -63,7 +63,7 @@ On the [Inner islands map](prototype/map.html), zoom around the pointer with the
 
 On the [timeline](prototype/time.html), both tracks share a daily scale. A point marks a single date. A span runs to the event’s end date when present, using the [ERD’s](../architecture/erd.md) `timeline_events.end_parts` and `end_tick`. Select an event to read its details. Left and Right follow dates within a track. Up and Down select the nearest start date on the other track.
 
-The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the phone at 390 × 844. Playwright captures both in Chromium at twice the logical resolution. The screenshots use lossy WebP at quality 70, except for both sync-compare screenshots, which retain quality 75.
+The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the phone at 390 × 844. Playwright captures both in Chromium at twice the logical resolution. The screenshots use lossy WebP at quality 70.
 
 <details>
 <summary>Browse the screenshots by screen and theme</summary>
@@ -213,6 +213,8 @@ The 1.125 scale, rounded to whole pixels, runs through 12, 13, 14, 16, 18, 20, 2
 | World and entity titles | Literata 700 | 41/56 and 46/64 web, 32/44 phone |
 
 Use a 4 px grid with 2 px half-steps for optical spacing. Separate icon and label by 8, rows by 12–16, groups by 24–32. The web icon rail is 72 px wide. Give sources 23% of the viewport clamped to 260–360. Limit the central article including gutters to 830 px and its paragraphs to 64ch. At 1024, keep 24 px article insets. Phone uses 20 dp page insets, a 56 dp top bar and 72 dp navigation plus the safe area. Text may grow and wrap. Expand rows for long names and let long atomic labels wrap internally if the line is narrower than the name.
+
+Keep primary actions filled and destructive actions in the danger ink. Use borderless text and icons for secondary actions, with a visible hover treatment and keyboard focus ring. Give tags a quiet fill without a border. Let spacing separate cards and manuscript sections, keeping field boundaries and table rules visible.
 
 Reserve 4 px corners for small labels, 8 for controls, 14 for images or dialogs and fully round shapes for identity nodes. Keep lists flat. Float only transient surfaces or controls over imagery with the theme shadow at (0, 8), blur 24 and spread 0. Draw icons on a 24-unit square, 1.8-unit strokes with rounded joins, normally 20 px. Pair kind colours with a person, pin, flag, calendar or cube and the kind name. No icon font.
 
