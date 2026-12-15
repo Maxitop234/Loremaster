@@ -153,6 +153,13 @@ const examples = {
   glass:["Title","Glass compass"], fleet:["Tag","glass traders"],
   iria:["Field","Instrument: Glass compass"], still:["Body","…the sea turned to glass."]
 };
+function entryThumbnail({art, kind}) {
+  if (art) return `<img class="thumb" alt="" src="art/${art}.webp">`;
+  const [color, path] = kinds[kind];
+  return `<span class="thumb ${color}" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="${path}"/></svg></span>`;
+}
+
 function search() {
   const value = $("#finder input").value.trim();
   const query = value.toLowerCase();
@@ -166,10 +173,7 @@ function search() {
     const index = text.toLowerCase().indexOf(query);
     const excerpt = text.slice(0,index) + "<mark>" + text.slice(index,index+query.length) + "</mark>" + text.slice(index+query.length);
     const href = key === "iria" ? 'href="entity.html?theme=' + html.dataset.theme + '"' : 'href="#' + key + '" data-peek="' + key + '"';
-    const thumb = ["iria","port","fleet","oran"].includes(key)
-      ? '<img class="thumb" alt="" src="art/' + key + '.webp">'
-      : '<b class="thumb ' + kinds[kind][0] + '" aria-hidden="true">' + name[0] + '</b>';
-    results.push('<a class="row" ' + href + '>' + thumb + '<span><strong>' + name + '</strong><span>' + excerpt + '</span></span><small>' + source + '</small></a>');
+    results.push('<a class="row" ' + href + '>' + entryThumbnail(lore[key]) + '<span><strong>' + name + '</strong><span>' + excerpt + '</span></span><small>' + source + '</small></a>');
   }
   $("#matches").innerHTML = results.join("") ||
     '<div class="none"><h2>No results for “' + escapeText(value || "this world") +
@@ -220,7 +224,7 @@ function write(on) {
 if ($("#write")) $("#write").onclick = () => {
   const editing = $(".story p").isContentEditable;
   write(!editing);
-  $(".saved").textContent = editing ? "Saved" : "Editing";
+  $(".saved").hidden = editing;
   if (!editing) $(".story p").focus();
 };
 if (page === "edit") write(true);

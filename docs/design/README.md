@@ -59,6 +59,8 @@ The web sidebar is now an icon rail with pinned portraits. The cover spans the f
 
 On [world home](prototype/home.html), **Continue writing** opens [Iria Vale in edit mode](prototype/entity.html?edit=1). **Threads to pull** shows missing names in context. Choose **Create** to start a page with the name filled in, or follow the chart below to the Inner islands.
 
+On web, use **Entities** in the breadcrumb to browse every entry or choose the kind to see just that shelf. **Saved** appears only while editing. Below 1200 px, choose **4 sources** on Iria’s page to open Referenced By over the manuscript. Press Escape or choose the count again to close it. The command palette and phone mention sheet use kind icons for entries without artwork.
+
 Open [Iria Vale](prototype/entity.html) and choose **Ninth Bell**. Create entity shows the source and fills in the name. Choose a kind before creating, or use **Cancel**, × or Escape to return to the missing link. The map starts new markers as Locations.
 
 Choose **Entities** in the rail or dock to [browse cards](prototype/entities.html). On [phone](prototype/list.html), tap **Lore**. Web shelves keep pinned entries first within each kind. This fixed order replaces the sort menu. Type a kind, tag or allegiance and click a suggestion or press Down then Enter to add it. Press Enter in the field to jump straight to matching cards. Combine filters with a text search and remove a filter with its ×. Phone keeps its filter and sort menus. Use the arrow keys to move between cards. Click or press Enter once to preview and again to open the page. Escape returns to the card. Ctrl+K or Cmd+K still opens the web command palette.
@@ -87,6 +89,7 @@ The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the ph
 | Card preview | [Light](screenshots/entities-preview-light.webp) | [Dark](screenshots/entities-preview-dark.webp) |
 | No matching cards | [Light](screenshots/entities-no-results-light.webp) | [Dark](screenshots/entities-no-results-dark.webp) |
 | Entity page | [Light](screenshots/entity-light.webp) | [Dark](screenshots/entity-dark.webp) |
+| Entity with sources open at 1024 × 900 | [Light](screenshots/entity-sources-light.webp) | [Dark](screenshots/entity-sources-dark.webp) |
 | Create Ninth Bell from Iria Vale | [Light](screenshots/create-light.webp) | [Dark](screenshots/create-dark.webp) |
 | Lower manuscript | [Light](screenshots/entity-blocks-light.webp) | [Dark](screenshots/entity-blocks-dark.webp) |
 | Command palette | [Light](screenshots/palette-light.webp) | [Dark](screenshots/palette-dark.webp) |

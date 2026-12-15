@@ -207,6 +207,13 @@ th,td {border-bottom:1px solid var(--line);padding:var(--s-8)}
 .gallery img {width:100%;aspect-ratio:1.25;border-radius:var(--r-control)}
 figcaption {font-size:var(--t-14);color:var(--secondary)}
 .web .refs {position:sticky;top:0;min-height:calc(100dvh - 68px);padding:var(--s-48) var(--s-28)}
+.web .refs[popover] {
+ position:fixed;inset:68px 0 auto auto;margin:0;width:360px;min-height:0;max-height:calc(100dvh - 68px);
+ overflow:auto;overscroll-behavior:contain;border:0;padding:var(--s-24) var(--s-28);
+ color:var(--text);background:var(--surface);box-shadow:var(--elevation)
+}
+.workspace:has(.refs[popover]) {display:block}
+.web header:has(#sources) .actions {flex:none}
 .refs h2 {font-size:var(--t-18);line-height:var(--l-26);letter-spacing:-.02em;margin-bottom:var(--s-12)}
 .refs h2 span,.timeline h3 span {font-family:var(--family-ui);letter-spacing:normal}
 .refs h2 span {font-size:var(--t-14);font-weight:var(--weight-medium);color:var(--secondary);margin-left:auto}

@@ -1,7 +1,7 @@
 # 021. Web reading polish
 
 - Phase: 3 (prototype)
-- Status: todo
+- Status: done
 - Related ADRs: 0005
 
 ## Goal
@@ -16,11 +16,11 @@ Small inconsistencies on the web entity page and palette: a "Saved" indicator wh
 - Out: mention styling.
 
 ## Acceptance criteria
-- [ ] No saved indicator in read mode; it appears in edit mode.
-- [ ] Both breadcrumb links land on the right view.
-- [ ] No letter avatars for entries in the palette.
-- [ ] At 1024 px, sources open and close by mouse and keyboard, excerpts get at least 260 px, and the manuscript keeps its reading width.
-- [ ] Screenshots: entity and palette (light + dark), plus entity at 1024 px with sources open (light).
+- [x] No saved indicator in read mode; it appears in edit mode.
+- [x] Both breadcrumb links land on the right view.
+- [x] No letter avatars for entries in the palette.
+- [x] At 1024 px, sources open and close by mouse and keyboard, excerpts get at least 260 px, and the manuscript keeps its reading width.
+- [x] Screenshots: entity and palette (light + dark), plus entity at 1024 px with sources open (light).
 
 ## Shared rules (all prototype revision tasks)
 - Work only in `docs/design/prototype/`, `docs/design/screenshots/` and `docs/design/README.md` (short revision note), plus `contracts/design-tokens/tokens.json` when a token is added or changed (keep `tokens.css` in step by hand: it has no generator). Static HTML/CSS/vanilla JS, no build step, no network requests, colours from `tokens.css` only.

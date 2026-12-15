@@ -35,9 +35,9 @@ function displayEntry(key) {
       $(".jump").remove();
       $(".scroll details")?.remove();
     } else {
-      const link = $("header a:nth-of-type(2)");
+      const link = $("#kind-link");
       link.href = `entities.html?kind=${kind}&theme=${html.dataset.theme}`;
-      link.textContent = kind === "Species" || kind === "Custom" ? kind : kind + "s";
+      link.textContent = ({Species: "Species", Custom: "Custom entries"})[kind] || kind + "s";
       $("header strong").textContent = name;
     }
   }
@@ -56,4 +56,19 @@ if (["entity","read","edit"].includes(page)) {
   const key = params.get("id");
   if (key !== "iria" && Object.hasOwn(lore, key)) displayEntry(key);
   if (page === "entity" && params.has("edit")) $("#write").click();
+}
+
+// On compact web pages the same source list becomes a light-dismissible overlay.
+if ($("#sources") && $("#references")) {
+  const panel = $("#references");
+  const toggle = $("#sources");
+  const count = panel.querySelectorAll(".source").length;
+  toggle.textContent = count + (count === 1 ? " source" : " sources");
+  const compact = matchMedia("(width < 1200px)");
+  function layoutSources() {
+    toggle.hidden = !compact.matches || !count;
+    panel.popover = compact.matches ? "auto" : null;
+  }
+  compact.addEventListener("change", layoutSources);
+  layoutSources();
 }
