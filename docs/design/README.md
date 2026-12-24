@@ -1,0 +1,202 @@
+# Loremaster interface
+
+## Reading the contracts
+
+The project rules put shared vocabulary in contracts. ADRs 0001–0003 put React 19 behind Inertia and keep Flutter independent of it. ADR 0004 and the ERD make a distinction that shapes the page. An author writes mentions in prose, the server indexes incoming references and the author separately defines typed relationships. On the phone, derive references from cached documents. The TipTap catalogue makes a mention an inline atom and leaves several whole blocks editable only on web.
+
+## Plan
+
+Design around a writer asking “Where else did I say that?” Keep a line of prose and the sentences that cite it in view together. Give the world’s pictures room, then leave them behind when the writer scrolls. Keep names legible at a glance across a table and put capture within thumb reach.
+
+Six base inks are Salt `#ffffff`, Sound `#18272f`, Tide `#006960`, Shoal `#83e1cf`, Plum `#703e92` and Berry `#a32c49`. Begin with Salt on the page and Sound for text, reverse into blue slate at night. Use Tide/Shoal for actions, mentions and active navigation, Berry/rose for missing links and danger, green for saved, ochre for offline or pending, Plum/lilac for sync in progress. Give quiet surfaces a little of the world's colour.
+
+Set the interface in DM Sans. Set the writer’s words and major titles in Literata. Start at 16 and multiply by 1.125, rounding once. Use 18/30 for reading with a 64ch ceiling. Bundle both under SIL OFL 1.1.
+
+```
+Web 1440
++--------------------+--------------------------------+---------------------+
+| Icon rail          | World / Kind / Name            | saved   edit        |
+| world switcher     +--------------------------------+---------------------+
+| search    Ctrl K   | kind                  portrait | Referenced By       |
+| world views        | Name                           | source              |
+| entity browser     | fields                         | sentence in context |
+| pinned portraits   | prose [[Name]]                 | source              |
+| dock      Alt J    |                                | sentence in context |
+| theme and account  | blocks                         |                     |
++--------------------+--------------------------------+---------------------+
+
+Phone 390
++---------------------------+
+| back     context     edit |
+| name             portrait |
+| fields                    |
+| prose [[Name]]            |
+| Referenced By             |
++---------------------------+
+| Lore   Map   +   Sync  Worlds |
++---------------------------+
+```
+
+Align page text and block edges to one rail. Align sources to the start of the entry. At 1024 narrow the gutters before shortening the line further. At 360 keep 20 dp insets, wrap names, and let the page scroll above fixed navigation. In edit and capture, replace navigation with focused writing controls.
+
+## Self-review against defaults
+
+A fantasy atlas would put a crest and parchment in every world. Move that specificity into replaceable cover art and portraits. Drop the warm paper, terracotta and fine display serif in favour of cool white, sea glass and a sturdy text face designed for continuous reading. Raise the dark ground to blue slate and keep multiple functional inks instead of a single luminous highlight. Replace dashboard tiles with a continuous manuscript and ruled source excerpts. Cut the tracked section labels, counters on headings without data, italic emphasis, decorative arrows and entrance transitions. A date, a source sentence or an actual kind tells a writer more.
+
+## Signature
+
+Keep the paired brackets a writer types. A live name carries two close strokes at each end. Repeat those marks around the cited name in incoming excerpts so the reader can follow the same syntax in either direction. Break the baseline into dashes and add a question mark when the name has no page. Use the same doubled edge in the folded-page mark. Keep motion for actions.
+
+## Prototype and revision
+
+Open [the screen index](prototype/index.html) from disk. The sun or moon switches the theme and carries it into linked views. Use Ctrl+K or Cmd+K in the workspace. Search for “glass”, follow a source from Iria's entry or open the missing Ninth Bell. Select an event to read it, drag a zoomed map or tap a pin. On phone, tap Capture, enter text, then tap Save idea. The direct capture link shows a note in progress. This is a static study. Creation, saving and sync are illustrated interactions with no backing store. Reloading restores the sample data.
+
+The web sidebar is now an icon rail with pinned portraits. The cover spans the full workspace on [world home](prototype/home.html). Move the pointer to the bottom centre to reveal the arrow. Click it to open the navigation dock and click the same spot again to close it. You can also tab to the arrow and press Enter or Space, use **Alt+J** or select the rail button above the theme switch. Scroll or use Left and Right to choose, then press Enter or click an item to open it. Escape closes the dock and returns focus.
+
+Choose **Entities** in the rail or dock to [browse cards](prototype/entities.html). On [phone](prototype/list.html), tap **Lore**. Both show pinned entries first. Combine a search with kind, tag and allegiance, then remove a filter with its ×. Use the arrow keys to move between cards. Click or press Enter once to preview and again to open the page. Escape returns to the card. Ctrl+K or Cmd+K still opens the web command palette.
+
+In [Relationships](prototype/graph.html), drag an entity or focus it and press **Shift + an arrow key**. Select two entities and choose **Connect** to preview a label and direction. Select a label to edit or delete the connection. **Add entities** searches the remaining names by kind. Removing a node hides its connections until you add it back. Graph edits last for the tab session, including reloads. Drag empty space or use the arrows to pan, zoom with the wheel or **+ / −**, and press **F** to fit all.
+
+On the [Inner islands map](prototype/map.html), zoom around the pointer with the wheel or use **+ / −**. Drag the chart or use the arrow keys to pan. Press **0** to reset. Choose **Add marker** or press **M**, then click a spot or use the arrows and Enter. Link an existing entry or create one, choose a layer and save. Drag a pin or press **Shift + an arrow key** on it to move it, then confirm. **Escape** cancels. Removing a pin keeps the entry available in the map search until reload. Pins use the [ERD’s](../architecture/erd.md) normalised image coordinates, entity and layer links. The phone map stays view-only.
+
+The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the phone at 390 × 844. Playwright captures both in Chromium at twice the logical resolution. Lossy WebP at quality 82 keeps the full set small enough to browse offline.
+
+<details>
+<summary>Browse the screenshots by screen and theme</summary>
+
+| Screen | Light | Dark |
+| --- | --- | --- |
+| Screen index | [Light](screenshots/index-light.webp) | [Dark](screenshots/index-dark.webp) |
+| World home | [Light](screenshots/home-light.webp) | [Dark](screenshots/home-dark.webp) |
+| World home with dock arrow (bottom detail) | [Light](screenshots/home-handle-light.webp) | [Dark](screenshots/home-handle-dark.webp) |
+| World home with dock | [Light](screenshots/home-dock-light.webp) | [Dark](screenshots/home-dock-dark.webp) |
+| Entity browser | [Light](screenshots/entities-light.webp) | [Dark](screenshots/entities-dark.webp) |
+| Filtered cards | [Light](screenshots/entities-filtered-light.webp) | [Dark](screenshots/entities-filtered-dark.webp) |
+| Card preview | [Light](screenshots/entities-preview-light.webp) | [Dark](screenshots/entities-preview-dark.webp) |
+| No matching cards | [Light](screenshots/entities-no-results-light.webp) | [Dark](screenshots/entities-no-results-dark.webp) |
+| Entity page | [Light](screenshots/entity-light.webp) | [Dark](screenshots/entity-dark.webp) |
+| Lower manuscript | [Light](screenshots/entity-blocks-light.webp) | [Dark](screenshots/entity-blocks-dark.webp) |
+| Command palette | [Light](screenshots/palette-light.webp) | [Dark](screenshots/palette-dark.webp) |
+| Relationships | [Light](screenshots/graph-light.webp) | [Dark](screenshots/graph-dark.webp) |
+| Relationships with dock arrow | [Light](screenshots/graph-handle-light.webp) | — |
+| Connecting two entities | [Light](screenshots/graph-connect-light.webp) | [Dark](screenshots/graph-connect-dark.webp) |
+| Add entities to the graph | [Light](screenshots/graph-tray-light.webp) | [Dark](screenshots/graph-tray-dark.webp) |
+| Zoomed map | [Light](screenshots/map-zoomed-light.webp) | [Dark](screenshots/map-zoomed-dark.webp) |
+| Add marker | [Light](screenshots/map-marker-light.webp) | [Dark](screenshots/map-marker-dark.webp) |
+| Saved marker | [Light](screenshots/map-saved-light.webp) | [Dark](screenshots/map-saved-dark.webp) |
+| Timeline | [Light](screenshots/time-light.webp) | [Dark](screenshots/time-dark.webp) |
+| New world | [Light](screenshots/empty-light.webp) | [Dark](screenshots/empty-dark.webp) |
+| Empty search | [Light](screenshots/no-results-light.webp) | [Dark](screenshots/no-results-dark.webp) |
+| Phone worlds | [Light](screenshots/worlds-light.webp) | [Dark](screenshots/worlds-dark.webp) |
+| Entity list | [Light](screenshots/list-light.webp) | [Dark](screenshots/list-dark.webp) |
+| Read entity | [Light](screenshots/read-light.webp) | [Dark](screenshots/read-dark.webp) |
+| Incoming references | [Light](screenshots/read-sources-light.webp) | [Dark](screenshots/read-sources-dark.webp) |
+| Edit entity | [Light](screenshots/edit-light.webp) | [Dark](screenshots/edit-dark.webp) |
+| Mention suggestions | [Light](screenshots/edit-mention-light.webp) | [Dark](screenshots/edit-mention-dark.webp) |
+| Preserved blocks | [Light](screenshots/edit-blocks-light.webp) | [Dark](screenshots/edit-blocks-dark.webp) |
+| Quick capture | [Light](screenshots/capture-light.webp) | [Dark](screenshots/capture-dark.webp) |
+| Offline | [Light](screenshots/sync-light.webp) | [Dark](screenshots/sync-dark.webp) |
+| Back online | [Light](screenshots/sync-online-light.webp) | [Dark](screenshots/sync-online-dark.webp) |
+| Phone map | [Light](screenshots/atlas-light.webp) | [Dark](screenshots/atlas-dark.webp) |
+| Selected location | [Light](screenshots/atlas-location-light.webp) | [Dark](screenshots/atlas-location-dark.webp) |
+
+</details>
+
+In the first captures, a map layer covered a western pin at 1024, the handset's inline hit areas opened gaps in paragraphs and incoming sources were hard to discover below the fold. The final layout puts the layer key at bottom left, centres each 48 dp link on a reading line and offers a source count at the top of the phone. Direction marks clarify who taught whom in the graph. Removed the home page's saved indicator because nothing there is editable.
+
+On the phone, docking six writing controls above the keyboard keeps them within reach as the manuscript scrolls. Type `[[` or tap Mention to [search local names](prototype/edit.html?mention=1) with the insertion point still visible. Labelled fields make the Pilot details editable in place, while distinct icons help writers recognise each preserved web block. [Offline](prototype/sync.html), a note below the disabled Sync now button tells writers they need a connection. [Back online](prototype/sync.html?online=1), the button becomes available and the queue stays visible until sync finishes.
+
+## Implementation language
+
+### Colour and identity
+
+[Tokens](../../contracts/design-tokens/tokens.json) hold the exact hex values. Each theme defines the same roles. These are the measured WCAG 2.1 contrast ratios using relative luminance after sRGB linearisation, rounded to two decimal places. Require at least 4.5:1 for ordinary text and 3:1 for meaningful non-text boundaries and focus.
+
+| Foreground on background | Light | Dark |
+| --- | ---: | ---: |
+| text on surface | 15.33 | 14.14 |
+| text on ground | 14.04 | 15.19 |
+| text on raised | 15.33 | 11.79 |
+| secondary on surface | 6.30 | 8.49 |
+| secondary on ground | 5.77 | 9.11 |
+| secondary on tint | 5.22 | 5.53 |
+| accent or mention on surface | 6.58 | 9.95 |
+| accent on tint | 5.45 | 6.48 |
+| onAccent on accent | 6.58 | 10.69 |
+| broken or danger on surface | 6.97 | 8.31 |
+| success on surface | 7.05 | 9.95 |
+| offline on warning | 6.88 | 8.56 |
+| sync on lilac | 6.47 | 6.92 |
+| ocean on mist | 6.29 | 6.53 |
+| danger on blush | 5.98 | 6.42 |
+| control on surface (non-text) | 3.52 | 4.93 |
+
+The Glass Sea uses Tide as `worlds.theme.accent`. Follow its hue into the current navigation row, callout, linked names and primary action. For arbitrary world colours, start with the supplied hue, maintain the reference role's lightness and reduce chroma into sRGB. Test the resulting foreground against **every** surface on which it appears, including hover and selection. Retain the complete default accent group in that mode if any pair fails. Keep danger, missing, offline and sync roles fixed. Use the world cover at the top of home and in the switcher with a centre crop. Separate all type from artwork. Use a globe and the world name if the cover is missing. Only map pins sit on imagery and have opposing light and dark edges.
+
+### Type and structure
+
+The 1.125 scale, rounded to whole pixels, runs through 12, 13, 14, 16, 18, 20, 23, 26, 29, 32, 36, 41 and 46. Use native optical sizing and the local upright variable faces [DM Sans](prototype/fonts/DMSans.ttf) and [Literata](prototype/fonts/Literata.ttf), both SIL OFL 1.1.
+
+| Use | Face and weight | Size / line height |
+| --- | --- | --- |
+| Phone destinations, key hints | DM Sans 600, 500 | 12/16, 13/20 |
+| Navigation, field labels, excerpts | DM Sans 400–600 | 14/22 or 14/24 |
+| Controls, list names and callouts | DM Sans 400–700 | 16/24 |
+| Reading | Literata 400 | 18/30 web, 16/28 phone |
+| Manuscript headings | Literata 700 | 23/32 web, 20/28 phone |
+| World and entity titles | Literata 700 | 41/56 and 46/64 web, 32/44 phone |
+
+Use a 4 px grid with 2 px half-steps for optical spacing. Separate icon and label by 8, rows by 12–16, groups by 24–32. The web icon rail is 72 px wide. Give sources 23% of the viewport clamped to 260–360. Limit the central article including gutters to 830 px and its paragraphs to 64ch. At 1024, keep 24 px article insets. Phone uses 20 dp page insets, a 56 dp top bar and 72 dp navigation plus the safe area. Text may grow and wrap. Expand rows for long names and let long atomic labels wrap internally if the line is narrower than the name.
+
+Reserve 4 px corners for small labels, 8 for controls, 14 for images or dialogs and fully round shapes for identity nodes. Keep lists flat. Float only transient surfaces or controls over imagery with the theme shadow at (0, 8), blur 24 and spread 0. Draw icons on a 24-unit square, 1.8-unit strokes with rounded joins, normally 20 px. Pair kind colours with a person, pin, flag, calendar or cube and the kind name. No icon font.
+
+Use 120 ms for a pressed or hovered colour, 180 ms for opening a dialog and no automatic entrances. Reduce both to 0 with `prefers-reduced-motion` or Flutter's disableAnimations flag. Keep a visible 3 px focus outline with a 2 px offset. Use a two-tone ring over maps and a full-width rule for the focused search field. Keep phone controls at least 48 × 48 dp, including inline mentions. Where adjacent targets would overlap, allow more leading or put the next mention on a new line.
+
+### Component inventory and state rules
+
+| Component | States and behaviour |
+| --- | --- |
+| World switcher, home and icon rail | Current world, archived draft, empty and populated. Pinned names remain reachable while writing. The empty state starts with Create entity. Use local preferences for pins in this study. |
+| Browse and command palette | Idle, focused, typed, selected, empty. Use arrows and Enter, Esc to dismiss. Show the matching title, tag, field or body excerpt. Search within the authorised world. Phone combines name search with a kind filter and a clear recovery instruction. |
+| Entity | Read, edit, saved. Bind the Pilot template to `character`. Its `home_port` and `allegiance` are text values with a unique name lookup for navigation. `born` is a calendar date. Navigator and Saltborn are tags. Only inline content mentions contribute backlinks. |
+| Mention and source | Live targets display the current title. For a deleted or missing target retain the typed label, dashes and question mark. Offer creation for a new name and a picker for ambiguous matches. Resolve exact titles before aliases. Show one source per live entry. Derive sources locally on phone. On a public wiki render inaccessible targets as plain labels and omit their sources. |
+| Editor | Paragraphs, headings, images, lists, quotes, mentions and callouts are native. Web also edits columns, toggle (open or closed), stat block, table and gallery. Preserve each unsupported or unknown subtree in position on phone, including unknown attributes, marks and array order. Never serialise the placeholder itself. |
+| Graph, map and timeline | Directed relationship labels read from source to target. Open a node to inspect it. Map layers can be visible or hidden. Keep pins in normalised image coordinates through zoom and pan. A selected pin opens a Location preview. Phone supports viewing only. Show the calendar, era, tracks and selected event with its details. |
+| Capture and sync | Open a focused note in one tap and save in one more. Use a custom Field note template. Mark offline and pending with text and icon. Keep pending until server acknowledgement. If sync fails, tell the user to reconnect. Report the winning server write as information only. |
+
+The sample Tide calendar counts years Before Sounding and After Sounding (AS). Each year has six 30-day months from Rime through Drift, Swell, Flood, Ebb and Hush. Month placements use the original date parts for display and ticks for ordering. The Red Fleet, Brine Court and Sounding Choir all depend on the crossing at Vesper Quay. The timeline shows 55 AS, six years before Iria’s passage log.
+
+### Mapping to Tailwind and Flutter
+
+Read the JSON once during each client build. Resolve group types and brace references, select a mode for colours and shadow, then emit the projections. The offline prototype keeps [token CSS](prototype/tokens.css) alongside HTML to work under `file:`.
+
+| Contract | Tailwind theme config | Flutter |
+| --- | --- | --- |
+| color.light / dark | Expose the same CSS property names in each mode. Map `theme.extend.colors.mention` to `var(--mention)` and repeat for the other roles. Use `bg-surface text-text`, `text-mention` and `focus-visible:outline-accent`. | Build two `ThemeData` instances. Set `ColorScheme.surface/onSurface`, `primary/onPrimary` and `error` from surface/text, accent/onAccent and danger. Convert RRGGBBAA to AARRGGBB. |
+| family, size, leading, weight | Extend fontFamily with ui and book. Emit paired fontSize entries such as reading from size.18 and leading.30, divided by 16 for rem. | Declare the TTF assets in pubspec. Use `TextTheme.bodyLarge` for reading and `labelLarge` for controls. Set fontSize in logical pixels and height to leading divided by size. Respect the system text scaler. |
+| space, radius | Use numeric spacing keys with a prefix to avoid changing the meaning of existing utilities. Map radius keys to borderRadius. | Use generated doubles with EdgeInsets, SizedBox and BorderRadius. |
+| elevation, motion | Extend boxShadow with a reference to the active shadow. Map duration keys to transitionDuration and provide motion-reduce variants. | Emit BoxShadow and Duration values. Use zero duration when reduced motion is enabled. |
+
+Attach a typed `ThemeExtension<LoreTheme>` to both themes for mention, broken, offline, warning, success, sync, kind pairs, tints, shadows and geometry outside Material's scheme. Implement copyWith for world overrides and lerp for theme transitions. Read it with `Theme.of(context).extension<LoreTheme>()`. Keep semantic colours intact when a world changes.
+
+For phone editing, let `Scaffold` resize its body for the keyboard. Stack an `Expanded` manuscript list, a height-limited suggestions list and a bottom `SafeArea` in a `Column`. Give each of the six actions an equal share of the row and at least 48 × 48 dp. Keep the document selection while searching, then insert the chosen mention and return focus to the text.
+
+### Open questions
+
+Should each writer’s visible graph nodes and positions follow them across devices? The [schema](../architecture/erd.md) has no per-user layout. The prototype maps the label and source and target IDs to one `entity_relationships` row. One-way and two-way select types with `relationship_types.is_directed` true and false respectively. Swapping the endpoints reverses a one-way connection.
+
+Should entity pins follow a user across devices? Map pins describe places and cannot stand in for favourites. Should a conflict notice be available after a reinstall? The sample assumes the client can compare its base version with the server response. The exact conflict payload needs agreement in the sync protocol. Neither decision requires a schema edit in this study.
+
+
+<details>
+<summary>Sample artwork and generation prompts</summary>
+
+The built-in ImageGen tool supplied the world media. [The cover](prototype/art/sea.webp) and [the chart](prototype/art/chart.webp) are local WebP assets. The square sheet supplied [Iria](prototype/art/iria.webp), [Vesper Quay](prototype/art/port.webp), [the fleet](prototype/art/fleet.webp) and [Oran](prototype/art/oran.webp). The folded book mark, controls, graph and map overlays are drawn in the prototype itself.
+
+> Ultrawide panoramic environment illustration for the cover of The Glass Sea. A bright sunlit blue-green inland sea, sweeping monumental natural basalt arch with a delicate white lighthouse city built over it at right, distant hazy blue islands, birds, tumbling emerald headlands, one small graceful boat with vivid vermilion triangular sails left of center. Strong aqua and deep teal water with flecks of light, ivory clouds with apricot shadows. Sophisticated French graphic novel landscape, expressive gouache, tactile dry brush and angular screenprinted shapes, tiny intricate architectural details and lines. Bright and atmospheric, breathtaking sense of scale. Entire story in middle horizontal third, horizon at center, will crop as a very wide banner. Edge to edge, no border, no lettering or symbols. Landscape 3:1.
+
+> Square 2 by 2 illustration sheet, four square tiles of exactly equal size touching at the seams, zero gutters or borders. Four different beautiful editorial illustrations from the same French graphic novel about navigators of The Glass Sea, gouache with tactile broad angular planes, subtle texture, expressive thin ink linework and dramatic warm rim light. Top LEFT square: striking close bust portrait of Iria, a young adult female maritime navigator with warm brown skin, short tousled black bob blowing wildly in wind, looking left, brass hoop and bright vermilion scarf, dark navy high collar, bright pale seafoam sky behind. Top RIGHT square: white port city on a tall island of dark rock crowned with a single tall lighthouse surrounded by turquoise water and warm peach clouds. Bottom LEFT square: dramatic vermilion sailing ship flotilla with golden eye symbol on the central red sail in rough dark teal waves. Bottom RIGHT square: portrait of older dark skinned male seafarer with thick white beard, gold earring, deep blue coat, sunset orange background. No typography, no labels, no frames. Each subject centered in its own square.
+
+> Landscape 3:2 hand illustrated top down cartographic map of the Glass Sea archipelago. Full bleed, absolutely no text, no labels, no lines of text, no symbols or pins, no border, no compass. Stunning detailed illustrated atlas in flat gouache with fine dark blue ink outlines, clean stylized. Turquoise blue ocean with fine rippled bathymetry contour lines around coasts, tiny whitecaps, craggy island masses with sage green lowland forests, darker green patches, pale tan high peaks cream cliffs, winding rivers, tiny red roof white settlements and winding paths. Irregular large land mass hugging top left, large island center right with a beautiful bay opening to left, other islands off bottom left, smaller rocky islands. Like a professional illustrator's colorful travel poster mixed with a nautical chart. Orthographic view, no horizon.
+
+</details>

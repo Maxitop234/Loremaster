@@ -1,0 +1,56 @@
+.visual {min-height:0}
+header,.map-controls {flex:none}
+.quiet,.danger {min-height:36px;padding:0 var(--s-8)}
+.quiet svg {width:20px;height:20px}
+.danger {color:var(--danger)}
+.danger:hover {background:var(--blush);color:var(--danger)}
+.map-controls {min-height:60px;padding:var(--s-8) var(--s-24);font-size:var(--t-14);border-top:1px solid var(--line)}
+#layers,#placement {gap:var(--s-20)}
+#layers label {display:flex;align-items:center;gap:var(--s-8);min-height:36px;cursor:pointer}
+#layers input {width:16px;height:16px;margin:0;accent-color:var(--accent)}
+#percent {width:48px;text-align:center;font-variant-numeric:tabular-nums}
+#reset {margin-left:var(--s-8)}
+#keys dl {display:grid;grid-template-columns:1fr auto;gap:var(--s-12);margin-bottom:0}
+#keys dd {text-align:right}
+
+.atlas {overflow:clip;user-select:none}
+.atlas:focus-visible {outline:none}
+.atlas:focus-visible::after {content:"";position:absolute;inset:0;border:2px solid var(--paper);box-shadow:inset 0 0 0 3px var(--pin);pointer-events:none;z-index:2}
+.sea {inset:auto;left:0;top:0}
+.marker {transform:translate(-50%,-42px);cursor:grab}
+.marker span {position:absolute;top:46px;width:max-content;max-width:172px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:var(--s-2) var(--s-8);background:var(--raised);color:var(--text);border-radius:var(--r-small);font-size:var(--t-14);line-height:var(--l-22);box-shadow:var(--elevation)}
+.marker:is(:hover,:focus-visible,[aria-pressed=true]) {z-index:1}
+.marker:is(:hover,:focus-visible) span {color:var(--accent);background:var(--tint)}
+.marker span.above {top:auto;bottom:50px}
+.marker[aria-pressed=true] span,.dragging span {visibility:hidden}
+.marker.flipped {transform:translate(-50%,-6px)}
+.flipped svg {transform:rotate(180deg)}
+.flipped span {top:50px}
+.placing,.placing .marker {cursor:crosshair}
+.grabbing,.grabbing .marker {cursor:grabbing}
+#cursor {position:absolute;transform:translate(-50%,-50%);pointer-events:none;border:3px solid var(--pin);outline:3px solid var(--paper);border-radius:50%;width:26px;height:26px;display:grid;place-items:center}
+#cursor::after {content:"";width:6px;height:6px;background:var(--pin);outline:2px solid var(--paper);border-radius:50%}
+
+.popover,.pin-dialog {font-size:var(--t-14);padding:var(--s-20);width:304px;overflow-wrap:anywhere;border-radius:var(--r-image)}
+.popover {max-height:calc(100% - 24px);overflow:auto;padding-bottom:var(--s-12)}
+.popover .between {margin:var(--s-10) -8px 0}
+.popover img {height:112px;border-radius:var(--r-control)}
+.popover h2 {display:block;margin-bottom:var(--s-16)}
+#pin-info {color:var(--secondary);gap:var(--s-12)}
+#pin-info .kind {border-right:1px solid var(--line);padding-right:var(--s-12)}
+.pin-dialog {margin:0;inset:auto;width:332px;max-height:calc(100dvh - 152px)}
+.pin-dialog::backdrop {background:transparent}
+.pin-dialog .primary {flex:1}
+.pin-dialog .row {gap:var(--s-12)}
+#marker-form label {display:block;margin:var(--s-14) 0}
+#marker-form :is(input,select) {height:42px;padding:var(--s-8) var(--s-12);font-size:var(--t-16)}
+#mode {margin-top:var(--s-16);gap:var(--s-4);background:var(--ground);padding:var(--s-4)}
+#mode button {flex:1;min-height:36px;color:var(--secondary)}
+#mode [aria-pressed=true] {background:var(--tint);color:var(--accent)}
+#results {height:126px;overflow:auto}
+#results button {width:100%;min-height:40px;justify-content:space-between;padding:var(--s-6) var(--s-8);text-align:left}
+#results button:focus-visible {outline-offset:-3px}
+#results button[aria-pressed=true] {box-shadow:inset 0 0 0 2px var(--accent)}
+#results .kind {flex:none}
+#results p {margin:0;color:var(--secondary)}
+#peek [contenteditable] {white-space:pre-wrap;overflow-wrap:anywhere}

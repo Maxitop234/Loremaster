@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World home | Loremaster</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="lore.js"></script>
+<script defer src="shell.js"></script>
+<script defer src="interface.js"></script>
+</head>
+<body class="web" id="empty">
+<aside class="rail" aria-label="Workspace"></aside>
+<main class="">
+<header class="row"><a href="empty.html">The Glass Sea</a><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg><strong>World home</strong>
+<div class="actions row"></div>
+</header>
+<div class="start"><span class="brand"><svg aria-hidden="true" viewBox="0 0 36 36"><path d="M2 9v20c6-2 10-1 16 3 6-4 10-5 16-3V9M7 5v19q6-1 11 4 5-5 11-4V5Q23 5 18 10 13 5 7 5Z"/><path d="M18 10v17M11 11l3 2m8 0 3-2"/></svg>Loremaster</span>
+<h1>The Glass Sea</h1>
+<p>This world has no pages yet. Start with a character or place, then type <b>[[</b> in the story to link another page.</p>
+<button class="primary" data-create=""><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Create entity</button></div>
+<dialog id="finder" aria-label="Search The Glass Sea">
+<div class="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5"/></svg><input type="search" aria-label="Search" value="" placeholder="Search The Glass Sea" autofocus>
+<button data-close>Esc</button></div>
+<div id="matches" aria-live="polite"></div>
+<footer class="row"><kbd>↑ ↓</kbd>Choose<kbd>Enter</kbd>Open</footer>
+</dialog>
+</main>
+
+<dialog id="peek" aria-labelledby="peek-title">
+<button class="icon" aria-label="Close" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
+<div></div>
+</dialog>
+<dialog id="create" aria-label="Create entity">
+<button class="icon" aria-label="Close" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
+<h2>Create entity</h2>
+<form>
+<label>Name<input required maxlength="70" name="title" placeholder="Entity name"></label>
+<label>Kind<select name="kind"><option>Character</option><option>Location</option><option>Faction</option><option>Event</option><option>Item</option><option>Custom</option><option>Species</option><option>System</option></select></label>
+<button class="primary">Create entity</button>
+</form>
+</dialog>
+<div role="status" class="toast" hidden></div>
+</body></html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World home | Loremaster</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="lore.js"></script>
+<script defer src="shell.js"></script>
+<script defer src="interface.js"></script>
+</head>
+<body class="web" id="home">
+<aside class="rail" aria-label="Workspace"></aside>
+<main>
+<img class="cover" src="art/sea.webp" alt="A red sail crosses the Glass Sea under the pale arches of the coast.">
+<div class="home">
+<div class="between">
+<h1>The Glass Sea</h1>
+<button class="primary" data-create=""><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Create entity</button></div>
+<h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 3 12 12m-2-2-6 3-2 5-8-8 5-2 3-6m-4 12-5 5"/></svg>Pinned entities</h2>
+<div class="pins"><a href="entity.html"><img class="" src="art/iria.webp" alt=""><strong>Iria Vale</strong><span class="kind purple"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-1c0-8 16-8 16 0v1"/></svg>Character</span></a>
+<a href="#port" data-peek="port"><img class="" src="art/port.webp" alt=""><strong>Vesper Quay</strong><span class="kind blue"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>Location</span></a>
+<a href="#fleet" data-peek="fleet"><img class="" src="art/fleet.webp" alt=""><strong>Red Fleet</strong><span class="kind pink"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 22V4q4-3 8 0t7 0v10q-3 3-7 0t-8 0"/></svg>Faction</span></a>
+<a href="#oran" data-peek="oran"><img class="" src="art/oran.webp" alt=""><strong>Oran Pike</strong><span class="kind purple"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-1c0-8 16-8 16 0v1"/></svg>Character</span></a></div>
+<h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2"/></svg>Recent edits</h2><a class="entry row" href="#still" data-peek="still"><span class="thumb gold"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v15H3ZM3 10h18M8 3v5m8-5v5M8 15h2m4 0h2"/></svg></span><strong>The Stilling</strong><span class="kind gold"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v15H3ZM3 10h18M8 3v5m8-5v5M8 15h2m4 0h2"/></svg>Event</span><span class="muted">Just now</span></a>
+<a class="entry row" href="entity.html"><img class="thumb" src="art/iria.webp" alt=""><strong>Iria Vale</strong><span class="kind purple"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-1c0-8 16-8 16 0v1"/></svg>Character</span><span class="muted">12 min ago</span></a>
+<a class="entry row" href="#glass" data-peek="glass"><span class="thumb teal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 10 6-10 6L2 8Zm10 6v9l-10 5-10-5V8m10 6v8"/></svg></span><strong>Glass compass</strong><span class="kind teal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 10 6-10 6L2 8Zm10 6v9l-10 5-10-5V8m10 6v8"/></svg>Item</span><span class="muted">1 hour ago</span></a>
+<a class="entry row" href="#choir" data-peek="choir"><span class="thumb pink"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 22V4q4-3 8 0t7 0v10q-3 3-7 0t-8 0"/></svg></span><strong>Sounding Choir</strong><span class="kind pink"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 22V4q4-3 8 0t7 0v10q-3 3-7 0t-8 0"/></svg>Faction</span><span class="muted">Yesterday</span></a>
+<a class="entry row" href="#gate" data-peek="gate"><span class="thumb blue"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></span><strong>Salt Gate</strong><span class="kind blue"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>Location</span><span class="muted">Dec 10</span></a></div>
+</main>
+
+<dialog id="peek" aria-labelledby="peek-title">
+<button class="icon" aria-label="Close" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
+<div></div>
+</dialog>
+<dialog id="create" aria-label="Create entity">
+<button class="icon" aria-label="Close" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
+<h2>Create entity</h2>
+<form>
+<label>Name<input required maxlength="70" name="title" placeholder="Entity name"></label>
+<label>Kind<select name="kind"><option>Character</option><option>Location</option><option>Faction</option><option>Event</option><option>Item</option><option>Custom</option><option>Species</option><option>System</option></select></label>
+<button class="primary">Create entity</button>
+</form>
+</dialog>
+<div role="status" class="toast" hidden></div>
+</body></html>
