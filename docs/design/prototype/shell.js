@@ -29,8 +29,8 @@
       <svg aria-hidden="true" viewBox="0 0 36 36"><path d="M2 9v20c6-2 10-1 16 3 6-4 10-5 16-3V9M7 5v19q6-1 11 4 5-5 11-4V5Q23 5 18 10 13 5 7 5Z"/><path d="M18 10v17M11 11l3 2m8 0 3-2"/></svg>
     </a>
     <button data-switch aria-label="Switch world · The Glass Sea">${empty ? globe : '<img src="art/sea.webp" alt="">'}</button>
-    ${destination(destinations.find(([key]) => key === "search"))}
     <nav aria-label="World">
+      ${destination(destinations.find(([key]) => key === "search"))}
       ${destinations.filter(([key]) => key !== "create" && key !== "search").map(item => destination(item)).join("")}
     </nav>
     <footer>

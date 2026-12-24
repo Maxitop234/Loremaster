@@ -77,7 +77,7 @@ Both maps use a pin icon for Locations and a calendar for Events. The Add marker
 
 On the [timeline](prototype/time.html), both tracks share a daily scale. A point marks a single date. A span runs to the event’s end date when present, using the [ERD’s](../architecture/erd.md) `timeline_events.end_parts` and `end_tick`. Select an event to read its details. Left and Right follow dates within a track. Up and Down select the nearest start date on the other track.
 
-The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the phone at 390 × 844. Playwright captures both in Chromium at twice the logical resolution. The screenshots use lossy WebP. Refreshed workspace captures use quality 57, or 29 for the artwork-filled web map.
+The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the phone at 390 × 844. Playwright captures both in Chromium at twice the logical resolution. The screenshots use lossy WebP. Workspace captures use quality 57, with quality 29 for the artwork-filled web map and 70 for the empty world.
 
 <details>
 <summary>Browse the screenshots by screen and theme</summary>
@@ -239,7 +239,7 @@ The 1.125 scale, rounded to whole pixels, runs through 12, 13, 14, 16, 18, 20, 2
 | Manuscript headings | Literata 700 | 23/32 web, 20/28 phone |
 | World and entity titles | Literata 700 | 41/56 and 46/64 web, 32/44 phone |
 
-Use a 4 px grid with 2 px half-steps for optical spacing. Separate icon and label by 8, rows by 12–16, groups by 24–32. The web icon rail is 72 px wide. Give sources 23% of the viewport clamped to 260–360. Limit the central article including gutters to 830 px and its paragraphs to 64ch. At 1024, keep 24 px article insets. Phone uses 20 dp page insets, a 56 dp top bar and 72 dp navigation plus the safe area. Text may grow and wrap. Expand rows for long names and let long atomic labels wrap internally if the line is narrower than the name.
+Use a 4 px grid with 2 px half-steps for optical spacing. Separate icon and label by 8, rows by 12–16, groups by 24–32. The web icon rail is 72 px wide. Space Search and the five world views evenly between the world switcher and the dock button. Size their square tiles at 7% of viewport height (40–60 px) and their icons at 3.6% (22–36 px). Keep strokes at 1.8 px, or 2.4 px for the active view. Give sources 23% of the viewport clamped to 260–360. Limit the central article including gutters to 830 px and its paragraphs to 64ch. At 1024, keep 24 px article insets. Phone uses 20 dp page insets, a 56 dp top bar and 72 dp navigation plus the safe area. Text may grow and wrap. Expand rows for long names and let long atomic labels wrap internally if the line is narrower than the name.
 
 Keep primary actions filled and destructive actions in the danger ink. Use borderless text and icons for secondary actions, with a visible hover treatment and keyboard focus ring. Give tags a quiet fill without a border. Let spacing separate cards and manuscript sections, keeping field boundaries and table rules visible.
 
