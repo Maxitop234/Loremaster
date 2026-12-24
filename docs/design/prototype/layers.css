@@ -1,0 +1,56 @@
+#layers,#quick,#quick label,#pin-info,#change-layer,.edit-name {min-width:0}
+#layers button,#change-layer,.new-layer {color:var(--accent)}
+#layers button,.layer-heading,#quick small {flex:none}
+#quick {gap:16px}
+#quick label span,#change-layer span {white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#quick label span {max-width:135px}
+#layers small {color:var(--secondary);font-size:14px;font-variant-numeric:tabular-nums}
+#layer-menu {position:fixed;inset:auto auto 56px 0;margin:0;width:356px;padding:16px 20px;background:var(--raised);color:var(--text);border:1px solid var(--line);border-radius:var(--r-image);box-shadow:var(--elevation)}
+#layer-list,#order {overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;margin:8px 0;padding:6px;border-block:1px solid var(--line);max-height:46dvh}
+#layer-list label {min-height:44px;gap:12px}
+#layer-list label:hover {background:var(--tint)}
+#layer-list input {flex:none}
+#layer-list span,.edit-name span {overflow-wrap:anywhere;flex:1}
+#layer-list small {padding-inline:10px}
+#change-layer {gap:5px;justify-content:start;min-height:32px}
+#change-layer svg,.edit-name svg {width:16px;flex:none}
+#pin-info .kind {flex:none}
+#marker-form .select,#marker-form select,.layer-dialog select {min-width:0;max-width:100%;text-overflow:ellipsis}
+.layer-dialog {width:min(460px,94vw);overflow-wrap:anywhere}
+.layer-dialog label {display:block;font-weight:var(--weight-semi);margin:20px 0}
+.layer-dialog input,.layer-dialog select {display:block;width:100%;font-weight:400;background:var(--raised);color:var(--text);border:1px solid var(--control);border-radius:var(--r-control);height:48px;padding:0 10px;margin-top:6px}
+#layer-error:not(:empty) {color:var(--danger);margin-bottom:12px}
+#delete-layer {margin-top:20px}
+#order .row {gap:0;border-radius:0;border-bottom:1px solid var(--line)}
+#order .row:last-child {border:none}
+#order button:disabled {opacity:.4}
+#order .lifting {background:var(--tint)}
+#order .before {box-shadow:inset 0 3px var(--accent)}
+#order .after {box-shadow:inset 0 -3px var(--accent)}
+.grip {display:grid;place-items:center;font-size:24px;color:var(--secondary);width:40px;height:48px;cursor:grab;touch-action:none;user-select:none;flex:none}
+.edit-name {flex:1;text-align:left;padding:8px;min-height:44px}
+#layer-status:not(.toast) {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#atlas .layer-heading {padding-right:40px}
+#atlas #layer-list {max-height:34dvh;margin-left:8px}
+#atlas #layer-list label {gap:4px}
+#atlas .popover #pin-info {flex-wrap:nowrap;gap:8px}
+#atlas #pin-info .kind {padding-right:8px}
+#atlas .layer-dialog {margin:0 auto;inset:auto 0 max(0px,calc(100dvh - var(--visible,100dvh) - var(--offset,0px)));width:100%;border-radius:18px 18px 0 0}
+#atlas .grip {width:48px}
+#atlas #order {max-height:50dvh}
+#atlas .layer-dialog input,#atlas .layer-dialog select {font-size:16px}
+#atlas #layer-edit .primary {flex:1}
+#atlas #layer-edit .outline {flex:none}
+#atlas #layers .new-layer {margin-left:4px}
+#atlas #layer-list small {padding-right:4px}
+#layer-edit .primary,#layer-edit .outline {white-space:nowrap}
+
+.edit-name span {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#organize p {font-size:14px;color:var(--secondary)}
+#quick input {flex:none}
+#atlas #layers input {outline-offset:-4px}
+
+#layer-edit .row:has(.danger) {justify-content:space-between}
+#layer-edit .row .danger {padding:8px}
+#layer-status.toast {overflow-wrap:anywhere;pointer-events:none}
+#atlas #options:not(.panning)>.icon {top:20px}

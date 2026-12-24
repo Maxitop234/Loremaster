@@ -170,7 +170,7 @@ function phoneMap({pins,entries,show,dismiss,aim,zoom,pan,scale,place,draw}) {
     placeRows($("#places"),pins.keys());
     $("#places").hidden = !$("#cursor").hidden;
   }
-  $("#layers").addEventListener("change",listPlaces);
+  $("#layers").addEventListener("layers-updated",listPlaces);
   options.onclose = () => options.classList.remove("panning");
   $("#tools").onclick = () => {
     dismiss();

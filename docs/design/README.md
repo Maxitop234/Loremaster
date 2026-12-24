@@ -73,9 +73,13 @@ In [Relationships](prototype/graph.html), drag an entity or focus it and press *
 
 On the [Inner islands map](prototype/map.html), zoom around the pointer with the wheel or use **+ / −**. Drag the chart or use the arrow keys to pan. Press **0** to reset. Choose **Add marker** or press **M**, then click a spot or use the arrows and Enter. Link an existing entry or create one, choose a layer and save. Drag a pin or press **Shift + an arrow key** on it to move it, then confirm. **Escape** cancels. Removing a pin keeps the entry available in the map search. Pins use the [ERD’s](../architecture/erd.md) normalised image coordinates, entity and layer links.
 
+**Map layers** opens the visibility list. On the phone, use **Layers and map controls**. The web bar also shows the first three choices. Creating a layer from the list returns focus to its checkbox. Closing **Manage** returns to the list at the last edited layer. Counts refer to the displayed moment. Layer names, order and visibility apply across the map’s history. Hiding a layer is local to this browser and adds nothing to Sync. **Manage** lets you drag a grip or use the arrows to reorder. Select a name there to rename or delete the layer. Deleting it moves its markers across every moment to the destination you choose. The fleet line belongs to the original Fleet route layer even after renaming and disappears if you delete it.
+
+Use **New layer…** in Add marker to keep writing without losing the draft. The next marker starts on the last layer used to save or reassign a marker. Saving or moving a marker to a hidden layer makes that layer visible. Reassignment keeps the marker selected. If a move or deletion reveals a destination, including **No layer**, a brief message names it. **Keep layer** is the default when confirming deletion. Choose the layer name on a marker card to change its assignment. **No layer** is always a destination and appears in the visibility list while any moment has unassigned markers. On phone each layer edit or reassignment adds one pending change, including a deletion that moves many markers.
+
 Use **[** and **]** to turn back and forward through the charts. On the strip, use arrows, Home or End. Scroll with the wheel or swipe to browse a long history. Dots at either edge indicate more dates. Era headings stay visible as you scroll. Each stop is a snapshot of that date alone. **New moment** can use an uncharted timeline point or create one. Upload a chart or pick a moment whose image you want to reuse. Markers always start empty unless you explicitly copy them from a chosen moment. Image and marker sources can differ. Copies are independent. A point without a chart shows **No map** and offers **Add a map**. Editing a moment also edits its point. Deleting it keeps the point and its linked entries.
 
-On the timeline, step between populated years or choose **Add point**. Include a chart to **Place markers** directly. The prototype keeps points, chart files, map entries and markers together in this browser’s IndexedDB. Use one tab for edits. **Restore sample world** in the Timeline header resets the map and timeline after confirmation, including local uploads and map entries. The saved sample has a version number. Opening an older or incompatible version replaces that local snapshot with the bundled sample. If storage fails, changes stay on the open page only.
+On the timeline, step between populated years or choose **Add point**. Include a chart to **Place markers** directly. The prototype keeps points, chart files, map entries and markers together in this browser’s IndexedDB. Use one tab for edits. **Restore sample world** in the Timeline header resets the map and timeline after confirmation, including local uploads and map entries. Version 3 upgrades a version 2 snapshot in place. It adds the three original layers in display order, an empty hidden list and Landmarks as the initial choice. Existing markers keep their layer IDs. Array order represents the schema’s position column and an unassigned marker stores a null layer. An unknown version disables writes to protect the stored snapshot. If storage fails, changes stay on the open page only.
 
 Both maps use a pin icon for Locations and a calendar for Events. The Add marker form leaves the draft and its live name visible. On the [phone map](prototype/atlas.html), tap the dated title between the arrows to open **Map history**. Choose a stop, **New moment** or **Edit moment**. **Choose image** uses the device picker. The history sheet groups snapshots by era. The date control and the two step buttons stay within thumb reach above the five tabs.
 
@@ -89,7 +93,7 @@ For Flutter, use a gesture recognizer that cancels a tap after a drag or second 
 
 On the [timeline](prototype/time.html), both tracks share a daily scale. A point marks a single date. A span runs to the event’s end date when present, using the [ERD’s](../architecture/erd.md) `timeline_events.end_parts` and `end_tick`. Select an event to read its details. Left and Right follow dates within a track. Up and Down select the nearest start date on the other track.
 
-The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the phone at 390 × 844. Playwright captures both in Chromium at twice the logical resolution. The screenshots use lossy WebP. Workspace captures use quality 57, with quality 40 for the fitted phone chart, 22 for the artwork-filled web map and 70 for the empty world.
+The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the phone at 390 × 844. Playwright captures both in Chromium at twice the logical resolution. The screenshots use lossy WebP. Workspace captures use quality 57, with quality 40 for the fitted phone chart, 20 for the artwork-filled web map and 70 for the empty world.
 
 <details>
 <summary>Browse the screenshots by screen and theme</summary>
@@ -115,6 +119,7 @@ The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the ph
 | Relationships with dock arrow | [Light](screenshots/graph-handle-light.webp) | [Dark](screenshots/graph-handle-dark.webp) |
 | Connecting two entities with a two-way rivalry | [Light](screenshots/graph-connect-light.webp) | [Dark](screenshots/graph-connect-dark.webp) |
 | Add entities to the graph | [Light](screenshots/graph-tray-light.webp) | [Dark](screenshots/graph-tray-dark.webp) |
+| Web map layers | [Light](screenshots/map-layers-light.webp) | [Dark](screenshots/map-layers-dark.webp) |
 | Inner islands map | [Light](screenshots/map-light.webp) | [Dark](screenshots/map-dark.webp) |
 | Zoomed map | [Light](screenshots/map-zoomed-light.webp) | [Dark](screenshots/map-zoomed-dark.webp) |
 | Add marker | [Light](screenshots/map-marker-light.webp) | [Dark](screenshots/map-marker-dark.webp) |
@@ -142,6 +147,7 @@ The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the ph
 | Offline | [Light](screenshots/sync-light.webp) | [Dark](screenshots/sync-dark.webp) |
 | Compare Vesper Quay edits | [Light](screenshots/sync-compare-light.webp) | [Dark](screenshots/sync-compare-dark.webp) |
 | Back online | [Light](screenshots/sync-online-light.webp) | [Dark](screenshots/sync-online-dark.webp) |
+| Phone map layers | [Light](screenshots/atlas-layers-light.webp) | [Dark](screenshots/atlas-layers-dark.webp) |
 | Phone map | [Light](screenshots/atlas-light.webp) | [Dark](screenshots/atlas-dark.webp) |
 | Whole phone chart | [Light](screenshots/atlas-fit-light.webp) | [Dark](screenshots/atlas-fit-dark.webp) |
 | Phone map before Sounding | [Light](screenshots/atlas-history-light.webp) | [Dark](screenshots/atlas-history-dark.webp) |
@@ -298,6 +304,8 @@ For phone editing, let `Scaffold` resize its body for the keyboard. Stack an `Ex
 ### Open questions
 
 Where should a phone timeline live? The map can create a point or attach a chart to one, but the phone has no separate screen for browsing tracks or working with points that have no map.
+
+How should a shared layer’s `overlay_media_id` align with different moment images? A single overlay may miss its landmarks when a chart changes extent or proportions. Decide whether each moment needs its own overlay or alignment data before displaying one.
 
 How should we version a map? The [ERD](../architecture/erd.md) gives a map one image and gives its pins no date. A new `map_moments` table could link a map to a timeline event and image media, with a UUID and world-scoped foreign keys. Use the event’s name and start tick, with one independent snapshot per map and date. Backfill one initial moment per map and add `moment_id` to pins with a same-map foreign key. Keep all existing IDs and shared layers, and associate route artwork with the image it fits. Removing a moment would tombstone its pins while preserving events and entities.
 

@@ -14,13 +14,6 @@ $(".atlas").insertAdjacentHTML("afterbegin",`<div class="sea" hidden><img class=
   </div>
 </section>
 `);
-$("#layer-slot").outerHTML = `  <div class="row" id="layers" role="group" aria-label="Map layers">
-    <strong class="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>Map layers</strong>
-    <label><input type="checkbox" data-layer="town" checked>Ports</label>
-    <label><input type="checkbox" data-layer="wild" checked>Landmarks</label>
-    <label><input type="checkbox" data-layer="route" checked>Fleet route</label>
-  </div>
-`;
 document.body.insertAdjacentHTML("beforeend",String.raw`<dialog id="marker-form" class="pin-dialog" aria-labelledby="form-title">
   <button class="icon" aria-label="Close" commandfor="marker-form" command="request-close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
   <h2 id="form-title">Add marker</h2>

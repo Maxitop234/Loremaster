@@ -8,7 +8,7 @@ tide.ready.then(() => {
   const form = $("#marker-form form");
   const confirm = $("#confirm");
   const entries = new Map(Object.entries({...lore,...tide.entries}));
-  const layers = new Map(all("[data-layer]").map(input => [input.dataset.layer, input]));
+
   const pins = new Map();
   const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
   let scale = 1, left = 0, top = 0;
@@ -187,7 +187,7 @@ tide.ready.then(() => {
     image.hidden = !entry.art;
     if (entry.art) image.src = "art/" + entry.art + ".webp";
     $("#pin-info").innerHTML = kindLabel(entry);
-    $("#pin-info").append(layers.get(layer).parentElement.textContent);
+    layers.card(layer);
     $("#pin-title").textContent = entry.name;
     $("#open-entry").textContent = "Open " + entry.kind.toLowerCase();
     panel.hidden = false;
@@ -228,7 +228,7 @@ tide.ready.then(() => {
     const {entity} = point;
     labelMarker(pin,entries.get(entity));
     pins.set(pin,point);
-    pin.hidden = !layers.get(point.layer).checked;
+    pin.hidden = !tide.shown(point.layer);
     pin.dataset.pin = entity;
     if (phone) pin.dataset.name = pin.ariaLabel;
     pin.ariaPressed = "false";
@@ -244,18 +244,24 @@ tide.ready.then(() => {
       }
     };
   }
-  for (const [id,input] of layers) {
-    form.elements.layer.add(new Option(input.parentElement.textContent,id));
-    input.onchange = () => {
-      if (id === "route" && current?.image===tide.chart) $(".route").style.display = input.checked ? "" : "none";
-      for (const [pin,point] of pins) {
-        if (point.layer !== id) continue;
-        pin.hidden = !input.checked;
-        if (pin === selected && pin.hidden) dismiss();
-      }
-      draw();
-    };
+  function updateRoute() {
+    $(".route").style.display = current.image===tide.chart && tide.shown("route") ? "" : "none";
   }
+  function applyLayers() {
+    updateRoute();
+    for (const [pin,point] of pins) {
+      pin.hidden = !tide.shown(point.layer);
+      if (pin.hidden) pin.querySelector(".count")?.remove();
+    }
+    if (selected?.hidden) {
+      dismiss();
+      if (document.activeElement===document.body) atlas.focus({preventScroll:true});
+    }
+    if (selected) layers.card(pins.get(selected).layer);
+    draw();
+    if (phone && $("#options").open) $("#layers").dispatchEvent(new Event("layers-updated"));
+  }
+  const layers = mapLayers({moment:()=>current,selected:()=>pins.get(selected),refresh:applyLayers});
 
   function setPlacement(active) {
     $("#vacant").hidden = active || !!draft || !!pins.size;
@@ -323,6 +329,7 @@ tide.ready.then(() => {
       if (removing) {
         dismiss();
         tide.removeMarker(current,pins.get(pin));
+        layers.render();
         pins.delete(pin);
         pin.remove();
         atlas.focus();
@@ -422,7 +429,7 @@ tide.ready.then(() => {
       return;
     }
     const entry = title.disabled ? null : {name:title.value.trim(),kind:form.elements.kind.value};
-    const layer = form.elements.layer.value;
+    const layer = form.elements.layer.value || null;
     const {pin,x,y} = draft;
     const point = tide.addMarker(current,{x,y,entity,layer},entry);
     if (phone) pendingMapChange();
@@ -430,7 +437,8 @@ tide.ready.then(() => {
     editor.close();
     draft = null;
     savePin(point,pin);
-    if (!layers.get(layer).checked) layers.get(layer).click();
+    layers.render();
+    applyLayers();
     if (phone) {
       recent = pin;
       add.focus({preventScroll:true});
@@ -470,7 +478,7 @@ tide.ready.then(() => {
     draft.pin.ariaPressed = "true";
     form.reset();
     form.elements.kind.value = "Location";
-    form.elements.layer.value = "wild";
+    layers.start();
     editor.showModal();
     mode(false);
   }
@@ -676,6 +684,7 @@ tide.ready.then(() => {
     await image.decode();
     if (version!==request) return;
     const focus = $("#history").contains(document.activeElement) || sea.contains(document.activeElement) || panel.contains(document.activeElement);
+    layers.closeAll();
     if (!await discard()) return address(current,true);
     $(".sea[inert]")?.remove();
     const fade = current && !matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -688,7 +697,8 @@ tide.ready.then(() => {
     sea.hidden = false;
     address(p,replace);
     $(".chart").src = image.src;
-    $(".route").style.display = p.image===tide.chart && layers.get("route").checked ? "" : "none";
+    layers.render();
+    updateRoute();
     for (const pin of pins.keys()) pin.remove();
     pins.clear();
     for (const point of p.pins) savePin(point);
