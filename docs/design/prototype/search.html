@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search | Loremaster</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="lore.js"></script>
+<script defer src="interface.js"></script>
+<script defer src="entity.js"></script>
+<script defer src="browser.js"></script>
+</head>
+<body class="phone" id="search">
+<main>
+<header class="row"><strong>The Glass Sea</strong>
+</header>
+<div class="scroll">
+<h1>Search</h1>
+<div id="browser"></div>
+</div>
+</main>
+<dialog id="peek" aria-labelledby="peek-title">
+<button class="icon" aria-label="Close" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
+<div></div>
+</dialog>
+<dialog id="create" aria-label="Create entity">
+<button class="icon" aria-label="Close" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
+<h2>Create entity</h2>
+<p class="muted" id="create-origin" hidden></p>
+<form>
+<label>Name<input required maxlength="70" name="title" autofocus placeholder="Entity name"></label>
+<label>Kind<select name="kind" required aria-describedby="kind-error"><option value="">Choose a kind</option><option>Character</option><option>Location</option><option>Faction</option><option>Event</option><option>Item</option><option>Custom</option><option>Species</option><option>System</option></select></label>
+<p id="kind-error" role="alert" hidden>Choose a kind to create this entity.</p>
+<div class="row">
+<button class="primary">Create entity</button>
+<button type="button" class="outline" data-close>Cancel</button>
+</div>
+</form>
+</dialog>
+<div role="status" class="toast" hidden></div>
+</body></html>

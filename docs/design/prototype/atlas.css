@@ -1,0 +1,114 @@
+#atlas header {padding-top:max(4px,env(safe-area-inset-top))}
+#atlas .atlas {background:var(--ground);touch-action:none;min-height:0}
+#atlas .sea {translate:none;left:0;touch-action:none;min-width:0}
+#atlas .marker span {font-size:13px;line-height:20px}
+#atlas .marker[aria-pressed=true] span {visibility:visible}
+#atlas :is(button,a,select,input,.upload) {min-height:48px;min-width:48px}
+#atlas :is(.zoom button,button.icon,a.icon,.turn) {width:48px;height:48px}
+#atlas .zoom,#tools,#add-marker {position:absolute;bottom:16px;box-shadow:var(--elevation)}
+#atlas .zoom {right:12px;overflow:hidden}
+#atlas .zoom button {outline-offset:-4px}
+#tools {left:12px;background:var(--raised);color:var(--accent)}
+#add-marker {left:50%;translate:-50%;width:max-content;border-radius:28px}
+#atlas #vacant {bottom:82px;width:max-content;max-width:60%}
+#atlas:has(.popover:not([hidden])) :is(.zoom,#tools,#add-marker),
+#atlas:has(.placing) :is(#add-marker,#history) {display:none}
+#atlas .popover {inset:auto 0 0;width:100%;padding:16px 20px;background:var(--raised);border-radius:16px 16px 0 0}
+#atlas .popover h2 {padding-right:30px}
+#atlas .popover img {height:56px;width:56px}
+#atlas .popover .between {margin:8px 0 0}
+#atlas #history {padding:0 8px;height:94px;gap:0}
+#atlas #folio {flex:1;min-width:0;display:grid;justify-items:center;grid-template-columns:minmax(0,1fr);gap:1px;position:relative;height:100%;padding:6px 20px}
+#atlas #folio svg {position:absolute;right:0;color:var(--accent)}
+#atlas #folio strong {font-size:17px;max-width:100%}
+#atlas #era {font:500 12px/18px var(--family-book);color:var(--accent)}
+#era::before,#era::after {content:"";display:inline-block;vertical-align:middle;rotate:45deg;background:var(--accent);width:5px;height:5px;margin:0 10px}
+#announcement {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#atlas #placement {padding:6px 16px 10px;min-height:94px;text-align:center;font-size:14px}
+#placement .row {margin-top:6px}
+#atlas dialog {max-width:min(100%,460px);max-height:var(--visible,100dvh);padding:20px 20px max(20px,env(safe-area-inset-bottom))}
+#atlas :is(#dates,#options,#keys,#peek,#confirm,#decision) {margin:auto auto 0;inset:0;width:100%;border-radius:18px 18px 0 0}
+#atlas :is(#dates,#options) {max-height:min(85dvh,var(--visible));overflow:auto}
+#atlas #stops {display:block;overflow:visible;margin:12px 0;mask:none}
+#atlas #stops>div {display:block;min-width:0;box-shadow:none}
+#atlas #stops small {display:block;width:auto;text-align:left;font-size:14px}
+#atlas #stops button {width:100%;grid-template-columns:24px minmax(0,1fr);grid-template-rows:auto auto;padding:8px;white-space:normal;text-align:left;justify-items:start;overflow-wrap:anywhere}
+#atlas #stops strong {grid-column:2;font-size:16px}
+#atlas #stops i {grid-area:1/1/3/2}
+#atlas #stops [aria-current] {background:var(--tint)}
+#dates .row {position:sticky;bottom:0;background:var(--raised);padding:8px 0}
+#dates .row button {flex:1;font-size:14px;padding:4px}
+#atlas #layers {display:block;margin-bottom:12px}
+#atlas #layers strong {height:48px}
+#atlas #pan {justify-content:space-between}
+#atlas #pan button {background:var(--ground);flex:1}
+#atlas #places button {width:100%;justify-content:start;text-align:left;overflow-wrap:anywhere;border-top:1px solid var(--line)}
+#atlas #percent {font:500 14px var(--family-ui);margin-left:auto}
+#atlas :is(#marker-form,#compose) {position:fixed;inset:var(--offset,0px) 0 auto;margin:0 auto;width:100%;height:var(--visible,100dvh);border-radius:0;padding:16px 20px 0}
+#atlas :is(#marker-form,#compose)[open] {display:flex;flex-direction:column}
+#atlas :is(#marker-form,#compose) form {overflow:auto;min-height:0;flex:1;display:flex;flex-direction:column;padding:4px 6px 0;margin:0 -6px}
+#atlas :is(#marker-form,#compose) form>* {flex-shrink:0}
+#atlas :is(#marker-form,#compose) form>.row:last-child {position:sticky;bottom:0;margin-top:auto;background:var(--raised);padding:12px 0 max(12px,env(safe-area-inset-bottom));flex-wrap:wrap}
+#atlas #compose .primary {flex:1}
+#atlas #compose fieldset .row {display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+#atlas #compose fieldset .row:first-child {grid-template-columns:1fr}
+#atlas #compose :is(input,select) {font-size:16px;width:100%;min-width:0}
+#atlas #compose #sources {display:block}
+#atlas .upload {margin-right:4px}
+#atlas #marker-form h2 {margin-bottom:12px}
+#draft-view {height:108px;flex:none;position:relative;background-size:cover;border-radius:12px}
+#draft-view .marker {top:55%;left:50%;display:grid;place-items:center}
+#atlas #results button {min-height:48px;overflow-wrap:anywhere}
+#atlas :is(input,select) {scroll-margin-bottom:100px}
+@media(max-height:540px) {
+ #draft-view {height:78px}
+ #atlas #marker-form h2 {margin-bottom:4px}
+}
+#draft-view {background-repeat:no-repeat;background-color:var(--ground)}
+#draft-view .marker span {top:46px;bottom:auto}
+#atlas .popover {z-index:2}
+#atlas .zoom,#atlas #tools,#atlas #add-marker {z-index:1}
+#atlas #cursor {z-index:2}
+#atlas #compose .danger {width:100%;justify-content:center}
+#atlas #compose .row:last-child {gap:4px}
+#atlas #compose form {scroll-padding-bottom:100px}
+#atlas #compose #sources select {text-overflow:ellipsis}
+#atlas .popover #pin-info {padding-right:32px;flex-wrap:wrap}
+#atlas #vacant {padding:4px 10px;font-size:14px;border-radius:8px}
+#atlas #layers label {gap:0;min-height:48px}
+#atlas #layers input {appearance:none;position:relative;width:48px;height:48px;margin:0;border:none;display:grid;place-items:center}
+#atlas #layers input::before {content:"";width:18px;height:18px;border:2px solid var(--control);border-radius:4px}
+#atlas #layers input:checked::before {border-color:var(--accent);background:var(--accent)}
+#atlas #layers input:checked::after {content:"";position:absolute;width:5px;height:10px;transform:translateY(-1px) rotate(45deg);border:solid var(--onAccent);border-width:0 2px 2px 0}
+#atlas #places:not(:empty) {margin-top:12px}
+#atlas #places button {padding:8px}
+#atlas #layers label,#atlas #places button {cursor:pointer}
+#atlas #layers {margin-left:-12px}
+#atlas #layers strong {margin-left:12px}
+#atlas #compose [role=alert]:not(:empty) {scroll-margin-bottom:120px}
+#atlas #reset {display:flex;flex-direction:column;gap:0;padding:0;font-size:12px;line-height:16px}
+#atlas .zoom button:disabled {opacity:.45}
+#atlas .sea .grouped {visibility:hidden}
+#atlas .marker .count {position:absolute;right:0;top:0;background:var(--accent);color:var(--onAccent);border-radius:16px;min-width:21px;padding:0 3px;font-size:12px;line-height:21px;box-shadow:0 0 0 1px var(--surface)}
+#atlas #cluster {margin:auto auto 0;inset:0;width:100%;max-height:75dvh;border-radius:18px 18px 0 0}
+#nearby button {width:100%;justify-content:start;overflow-wrap:anywhere}
+#atlas .sea .marker::after {pointer-events:none;content:"";position:absolute;top:42px;width:2px;height:var(--stem);transform-origin:top;rotate:var(--angle);background:var(--pin);box-shadow:0 0 0 1px var(--paper);z-index:-1}
+#atlas #placement {height:auto;overflow-wrap:anywhere}
+#atlas #placement span {display:block;max-height:72px;overflow:auto}
+#atlas #map-toast {display:flex;align-items:center;gap:12px;top:calc(68px + env(safe-area-inset-top));bottom:auto;padding:8px 14px;max-width:min(90vw,400px)}
+#map-toast span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#atlas #map-toast:has(button) {padding-block:0}
+#map-toast button {text-decoration:underline}
+#map-toast button:focus-visible {outline-color:var(--surface)}
+#atlas #options h2 {margin-bottom:12px}
+#atlas #options.panning :is(#layers,#shortcuts,#places) {display:none}
+#atlas #options.panning::backdrop {background:transparent}
+#atlas #stops small {margin:8px 0}
+#atlas #results {margin-bottom:12px}
+#atlas #link-entry {display:flow-root}
+#atlas #options.panning h2 {padding-right:48px}
+#atlas #options.panning .icon {top:10px}
+#atlas #placement .outline {flex:none;white-space:nowrap}
+#atlas #placement .primary {flex:1}
+#atlas .sea .marker {transition:opacity var(--motion-press)}
+#atlas .sea .outside {opacity:0;pointer-events:none;visibility:hidden;transition-property:opacity,visibility}

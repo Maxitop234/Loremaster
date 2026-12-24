@@ -1,16 +1,32 @@
+// Renders and controls the relationship graph on web and phone.
 (() => {
   const canvas = $(".network");
-  const lines = $(".network>svg");
+  const lines = $(".network>svg>g");
   const tray = $("#tray");
   const editor = $("#editor");
   const form = $("#editor form");
   const wording = $("#wording");
+  const family = form.elements.family;
+  const families = new Map();
+  // Share the editor's family names with the legend and the SVG markers.
+  for (const option of family.options) {
+    families.set(option.value, option.text);
+    const sample = document.createElement("span");
+    sample.className = option.value;
+    sample.textContent = option.text;
+    $("#edge-key").append(sample);
+    $(".network defs").insertAdjacentHTML("beforeend", `
+      <marker id="arrow-${option.value}" class="${option.value}" markerUnits="userSpaceOnUse"
+        markerWidth="13" markerHeight="12" refX="13" refY="6" orient="auto-start-reverse">
+        <path d="M0 0 13 6 0 12 3 6Z"/>
+      </marker>`);
+  }
   const query = $("#tray input");
   const kind = $("#tray select");
   const storageKey = "glass-sea-graph";
   // The two type keys stand for world relationship types with is_directed true and false.
-  function relationship(source, target, label, type = "one") {
-    return {source, target, label, type};
+  function relationship(source, target, label, family = "other", type = "one") {
+    return {source, target, label, type, family};
   }
   const initial = {
     positions: {
@@ -18,11 +34,11 @@
       glass:[-360,180], choir:[-24,-270], court:[-24,270]
     },
     edges: [
-      relationship("oran","iria","taught"), relationship("iria","port","born in"),
-      relationship("iria","fleet","pilots for"), relationship("iria","glass","carries"),
-      relationship("oran","choir","leads"), relationship("choir","port","guards"),
-      relationship("court","fleet","taxes"), relationship("court","glass","seeks"),
-      relationship("oran","glass","made"), relationship("port","fleet","hosts")
+      relationship("oran","iria","taught","mentor"), relationship("iria","port","born in","other"),
+      relationship("iria","fleet","pilots for","alliance"), relationship("iria","glass","carries","other"),
+      relationship("oran","choir","leads","alliance"), relationship("choir","port","guards","alliance"),
+      relationship("court","fleet","taxes","rivalry"), relationship("court","glass","seeks","other"),
+      relationship("oran","glass","made","other"), relationship("port","fleet","hosts","alliance")
     ]
   };
   let state = initial;
@@ -30,6 +46,13 @@
     state = JSON.parse(sessionStorage.getItem(storageKey)) || initial;
   } catch { /* Some file viewers disallow storage. Keep the graph in memory. */ }
   const {positions, edges} = state;
+  // Older sessions have no family. Only recognise intact sample relationships.
+  for (const edge of edges) {
+    if (families.has(edge.family)) continue;
+    const sample = initial.edges.find(e => e.source === edge.source && e.target === edge.target &&
+      e.label === edge.label && e.type === edge.type);
+    edge.family = sample?.family || "other";
+  }
   function save() {
     try {
       sessionStorage.setItem(storageKey, JSON.stringify(state));
@@ -79,6 +102,23 @@
   $("#zoom-out").onclick = () => zoom(1/1.2);
   $("#fit").onclick = fit;
 
+  // Clip along the tangent towards the control point. A downward edge
+  // can leave through the name below the portrait instead of the circle.
+  function boundary(key, tx, ty) {
+    const [x,y] = point(key);
+    const node = nodes.get(key);
+    const radius = node.firstElementChild.offsetHeight/2;
+    const angle = Math.atan2(ty-y,tx-x);
+    const dx = Math.cos(angle), dy = Math.sin(angle);
+    let distance = radius+6;
+    if (dy > 0) {
+      const side = (node.offsetWidth/2+2)/Math.abs(dx);
+      const bottom = (node.offsetHeight-radius+2)/dy;
+      if (side*dy >= radius) distance = Math.max(distance,Math.min(side,bottom));
+    }
+    return [x+distance*dx,y+distance*dy];
+  }
+
   // Keep lines distinct when two relationships share endpoints, and bend
   // around portraits that would otherwise look like extra endpoints.
   function drawLinks(occupied) {
@@ -88,7 +128,7 @@
       const angle = Math.atan2(v-y,u-x);
       const pair = [edge.source,edge.target].sort().join("/");
       const blocked = pairs.has(pair) || occupied.some(r => {
-        if (!r.key || r.key === edge.source || r.key === edge.target) return false;
+        if (!r.radius || r.key === edge.source || r.key === edge.target) return false;
         const [a,b] = point(r.key);
         const t = ((a-x)*(u-x) + (b-y)*(v-y)) / ((u-x)**2 + (v-y)**2);
         return t > 0 && t < 1 && Math.hypot(a-x-t*(u-x), b-y-t*(v-y)) < r.radius+6;
@@ -97,8 +137,12 @@
       const width = chip.offsetWidth/2;
       const mx = (x+u)/2, my = (y+v)/2;
       const height = chip.offsetHeight/2;
-      const free = (a,b) => !occupied.some(r => a+width+3 > r.left && a-width-3 < r.right &&
-        b+height+3 > r.top && b-height-3 < r.bottom);
+      // Leave enough space between labels and nodes for a full arrowhead.
+      const free = (a,b) => !occupied.some(r => {
+        const gap = r.key ? 18 : 3;
+        return a+width+gap > r.left && a-width-gap < r.right &&
+          b+height+gap > r.top && b-height-gap < r.bottom;
+      });
       let cx = mx, cy = my, bend = 0;
       for (const t of [0,0.1,-0.1,0.2,-0.2]) {
         cx = mx + t*(u-x);
@@ -114,9 +158,10 @@
         }
       }
       occupied.push({left:cx-width,right:cx+width,top:cy-height,bottom:cy+height});
-      path.setAttribute("d", bend ? `M${x} ${y} Q${2*cx-mx} ${2*cy-my} ${u} ${v}` : `M${x} ${y} L${u} ${v}`);
+      const tx = bend ? 2*cx-mx : mx, ty = bend ? 2*cy-my : my;
+      const start = boundary(edge.source,tx,ty), end = boundary(edge.target,tx,ty);
+      path.setAttribute("d", bend ? `M${start} Q${tx} ${ty} ${end}` : `M${start} L${end}`);
       place(chip,cx,cy);
-      chip.querySelector("svg").style.transform = `rotate(${angle}rad)`;
     }
   }
   function draw() {
@@ -132,7 +177,7 @@
       place(node,x,y);
       const half = node.offsetWidth/2, radius = node.firstElementChild.offsetHeight/2;
       occupied.push({key,radius,left:x-radius,right:x+radius,top:y-radius,bottom:y+radius});
-      occupied.push({left:x-half,right:x+half,top:y+radius,bottom:y-radius+node.offsetHeight});
+      occupied.push({key,left:x-half,right:x+half,top:y+radius,bottom:y-radius+node.offsetHeight});
     }
     drawLinks(occupied);
   }
@@ -169,7 +214,11 @@
       const path = document.createElementNS("http://www.w3.org/2000/svg","path");
       const chip = document.createElement("button");
       chip.className = "edge";
-      chip.innerHTML = '<span></span><svg aria-hidden="true" viewBox="0 0 12 12"><path d="M2 1 10 6 2 11Z"/></svg>';
+      chip.innerHTML = "<span></span>";
+      const arrow = `url(#arrow-${edge.family})`;
+      path.classList.add(edge.family);
+      path.setAttribute("marker-end",arrow);
+      if (edge.type === "both") path.setAttribute("marker-start",arrow);
       if (edge === draft) {
         chip.disabled = !editor.hidden;
         chip.onclick = () => openEditor();
@@ -184,14 +233,11 @@
         chip.onmouseenter = chip.onfocus = () => path.classList.add("active");
         chip.onmouseleave = chip.onblur = () => path.classList.remove("active");
       }
-      const both = edge.type === "both";
-      const title = lore[edge.source].name + " " + edge.label + " " + lore[edge.target].name;
-      chip.title = chip.ariaLabel = title + (both ? " (two-way)" : "");
-      chip.querySelector("span").textContent = edge.label || (editor.hidden ? "Connect" : "New label");
-      if (both) {
-        chip.querySelector("svg").setAttribute("viewBox","0 0 20 12");
-        chip.querySelector("path").setAttribute("d","M8 1 0 6 8 11Z M12 1 20 6 12 11Z");
-      }
+      const label = edge.label || (editor.hidden ? "Connect" : "New label");
+      const title = lore[edge.source].name + " " + label + " " + lore[edge.target].name;
+      const group = families.get(edge.family);
+      chip.title = chip.ariaLabel = title + ` (${edge.type === "both" ? "two-way" : "one-way"}, ${group})`;
+      chip.querySelector("span").textContent = label;
       lines.append(path);
       $("#edges").append(chip);
       links.set(edge,{path,chip});
@@ -239,6 +285,7 @@
   // Work on a copy so Escape restores the original direction and label.
   function updateDraft() {
     draft.label = wording.value.trim();
+    draft.family = family.value;
     draft.type = form.elements.direction.value;
     const both = draft.type === "both";
     $("#source").innerHTML = identity(draft.source, both ? lore[draft.source].kind : "From");
@@ -256,6 +303,7 @@
     $("#editor .primary").textContent = edge ? "Save changes" : "Connect";
     $("#delete-edge").hidden = !edge;
     wording.value = draft.label;
+    family.value = draft.family;
     form.elements.direction.value = draft.type;
     select([draft.source,draft.target]);
     updateDraft();

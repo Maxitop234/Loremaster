@@ -7,6 +7,38 @@ These rules apply to humans and AI agents alike. App-specific rules live in `app
 - Shared, language-neutral contracts go in `contracts/`. Shared Dart code goes in `packages/`.
 - Do not add a new top-level directory without an ADR.
 
+## Who does what
+Several AI agents work on this repository. Each piece of work has one builder and one reviewer.
+
+| Who | Does | Does not |
+|-----|------|----------|
+| Owner | Decides what gets built, approves merges | |
+| Claude | Writes the task spec, reviews and tests the result, keeps the documentation in order, commits, opens pull requests | Build features or fix bugs |
+| GPT Astra | First build of a big feature | Commit, or edit task READMEs |
+| GPT Sol | Bug fixes, fixes from a review, small tweaks, code clean-up | Commit, or edit task READMEs |
+
+- **Astra or Sol?** New behaviour across several screens or files goes to Astra. Everything else goes to Sol. If a fix turns out to need a new design, stop and hand it to Astra.
+- **One builder at a time** in the same files.
+- **A brief must stand alone.** Sol has not seen the feature being built: give steps to reproduce, the expected result, the files involved and what must not change.
+- **Say what was not checked.** Every hand-off lists the files changed, how each criterion was tested and what was not verified.
+- Conversations and review logs between agents stay out of the repository and out of pull requests.
+
+## Readable documentation
+- One topic per file. A folder's `README.md` is a short index that says where to look.
+- Say how things are now. History belongs in git, and reasons for big decisions in an ADR.
+- Keep each fact in one place and link to it. Do not paste shared rules into every file.
+- Short paragraphs, four sentences at most. Use numbered steps for instructions, tables for keys and options.
+- Use the same word for the same thing everywhere, in documents, screens and code. The map's words are in `docs/design/maps-and-timeline.md`.
+- A task that changes behaviour updates the matching document in the same task.
+
+## Readable code
+- Start each file with one or two lines: what it is for and who uses it.
+- Name things for what they mean in Loremaster. Avoid single letters outside coordinates and very short callbacks.
+- One job per function. If a function needs headings to be followed, split it.
+- Prefer plain statements to clever one-liners and nested conditions.
+- Comments explain why, not what.
+- Clean-up and behaviour changes are separate tasks and separate commits.
+
 ## Decisions
 - Significant decisions (new dependency, new pattern, schema strategy, API shape) need an ADR in `docs/ADR/` (copy `docs/ADR/template.md`, next free number).
 - Read the ADRs related to an area before changing it.
