@@ -50,6 +50,7 @@ How the [web map](prototype/map.html), the [phone map](prototype/atlas.html) and
 - A marker creates a new entry or links an existing one.
 - On the phone, dragging always pans the map, even when it starts on a marker.
 - After saving on the phone, **Add marker** is ready for the next one.
+- One tap does one thing. The tap that opens a card or list never presses what appears under the finger.
 
 ### Crowded markers on the phone
 - When markers are too close to tap separately, they share a pin with a number. Tap it to choose by name.
