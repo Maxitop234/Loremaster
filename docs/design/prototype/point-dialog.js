@@ -59,12 +59,12 @@ const composePoint = (() => {
         <label class="drop"><strong>Map image${timeline?" (optional)":""}</strong>
           <img hidden alt="Map preview">
           <span class="upload">
-            <input type="file" accept="image/png,image/jpeg,image/webp" aria-label="${edit?"Replace map":"Upload map"}">
+            <input type="file" accept="image/png,image/jpeg,image/webp" aria-label="${phone?"Choose image":edit?"Replace map":"Upload map"}">
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>
-            ${edit?"Replace map":"Upload map"}
+            ${phone?"Choose image":edit?"Replace map":"Upload map"}
           </span>
           <span id="filename" role="status"></span><br>
-          Drop a PNG, JPEG or WebP here · 20 MB maximum
+          ${phone?"PNG, JPEG or WebP":"Drop a PNG, JPEG or WebP here"} · 20 MB maximum
         </label>
         <button type="button" id="clear-upload" hidden>Remove upload</button>
         <div id="inherit"></div>
@@ -141,6 +141,7 @@ const composePoint = (() => {
         }
       }
       submit.disabled = !!error.textContent;
+      if (phone && submit.disabled) error.scrollIntoView({block:"center"});
       update();
     }
     $("#clear-upload").onclick = () => { file.value = ""; load(); file.focus(); };
@@ -185,7 +186,7 @@ const composePoint = (() => {
     };
     update();
     dialog.showModal();
-    (attach ? file : f.title).focus();
+    (phone ? (timeline || edit ? f.title : f.when) : attach ? file : f.title).focus();
   }
   return compose;
 })();

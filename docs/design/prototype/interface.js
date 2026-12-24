@@ -394,6 +394,16 @@ if (page === "sync") {
 
   function updateQueue() {
     const count = queue.pending.length;
+    const maps = queue.pending.filter(key=>key.startsWith("atlas:"));
+    $("#map-queue")?.remove();
+    if (maps.length) {
+      const link = document.createElement("a");
+      link.id = "map-queue";
+      link.className = "quiet";
+      link.href = "atlas.html?theme="+html.dataset.theme;
+      link.textContent = "Inner islands · "+maps.length+" pending";
+      $("#queue").append(link);
+    }
     for (const entry of entries) entry.hidden = !queue.pending.includes(entry.dataset.key);
     $(".conflict").hidden = !!queue.resolution;
     $("#kept").hidden = queue.resolution !== "web";
@@ -457,118 +467,4 @@ function labelMarker(pin, {name,kind}) {
   pin.ariaLabel = name + ", " + kind;
   pin.innerHTML = `<svg class="${color}" aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg><span></span>`;
   pin.lastElementChild.textContent = name;
-}
-
-// Keep the pins and the route in map coordinates, even during a drag.
-if (page === "atlas") {
-  const atlas = $(".atlas");
-  const sea = $(".sea");
-  const markers = all(".marker");
-  const bounds = el => el.getBoundingClientRect();
-  let scale = 1, x = 0, y = 0, drag, selected;
-
-  function labels() {
-    const box = bounds(atlas);
-    const bottom = peek.open ? Math.min(box.bottom,bounds(peek).top) : box.bottom;
-    const occupied = markers.map(bounds);
-    if (!peek.open) occupied.push(bounds($(".zoom")));
-    // Reserve space for the selection first, then the remaining names in map order.
-    const priority = selected ? [selected,...markers.filter(pin => pin !== selected)] : markers;
-    for (const pin of priority) {
-      const r = bounds(pin), label = pin.querySelector("span");
-      const center = r.left+r.width/2;
-      label.hidden = true;
-      if (center < box.left || center > box.right || r.bottom < box.top || r.top > bottom) continue;
-      label.hidden = false;
-      const half = label.offsetWidth/2 + 6;
-      label.style.translate = Math.max(box.left+half-center,Math.min(0,box.right-half-center)) + "px";
-      let fallback;
-      for (const above of [false,true]) {
-        label.style.top = above ? -label.offsetHeight-6 + "px" : "54px";
-        const rect = bounds(label);
-        if (rect.top < box.top+4 || rect.bottom > bottom-4) continue;
-        if (pin === selected) fallback = label.style.top;
-        if (occupied.some(b => rect.left < b.right+4 && rect.right > b.left-4 &&
-            rect.top < b.bottom+4 && rect.bottom > b.top-4)) continue;
-        fallback = label.style.top;
-        break;
-      }
-      label.hidden = !fallback;
-      if (fallback) {
-        label.style.top = fallback;
-        occupied.push(bounds(label));
-      }
-    }
-  }
-  function place() {
-    const clamp = (v,max) => Math.max(-max, Math.min(max,v));
-    const width = sea.offsetWidth*scale, height = sea.offsetHeight*scale;
-    const limitX = (width-atlas.clientWidth)/2, limitY = (height-atlas.clientHeight)/2;
-    x = clamp(x,limitX);
-    y = clamp(y,limitY);
-    // Centre the selection above the sheet without changing the underlying pan.
-    let dx = x, dy = y;
-    if (selected) {
-      const covered = Math.max(0,bounds(atlas).bottom-bounds(peek).top);
-      dx = clamp((0.5-parseFloat(selected.style.left)/100)*width,limitX);
-      dy = clamp((0.5-parseFloat(selected.style.top)/100)*height,limitY+covered/2)-covered/2;
-    }
-    sea.style.transformOrigin = "center";
-    sea.style.transform = "translate(" + dx + "px," + dy + "px) scale(" + scale + ")";
-    sea.style.setProperty("--inverse",1/scale);
-    labels();
-  }
-  for (const pin of markers) {
-    labelMarker(pin,lore[pin.dataset.pin]);
-    pin.onfocus = () => {
-      if (!pin.matches(":focus-visible") || selected) return;
-      const r = bounds(pin), box = bounds(atlas);
-      x += box.left+box.width/2-r.left-24;
-      y += box.top+box.height/2-r.top-24;
-      place();
-    };
-    pin.onclick = () => {
-      selected = pin;
-      pin.ariaPressed = "true";
-      preview(pin.dataset.pin);
-      place();
-    };
-  }
-  peek.onclose = () => {
-    selected.ariaPressed = "false";
-    selected = null;
-    place();
-  };
-  document.addEventListener("keydown", e => {
-    if (peek.open || e.altKey || e.metaKey || e.ctrlKey) return;
-    if (e.key === "ArrowLeft") x += 48;
-    else if (e.key === "ArrowRight") x -= 48;
-    else if (e.key === "ArrowUp") y += 48;
-    else if (e.key === "ArrowDown") y -= 48;
-    else return;
-    e.preventDefault();
-    place();
-  });
-  document.fonts.ready.then(place);
-  new ResizeObserver(place).observe(atlas);
-  all("[data-zoom]").forEach(el => el.onclick = () => {
-    scale = Math.min(3,Math.max(1,scale+Number(el.dataset.zoom)*0.5));
-    place();
-  });
-  sea.onpointerdown = e => {
-    // Let the browser handle a pinch without also dragging the chart.
-    if (!e.isPrimary) {
-      drag = null;
-      return;
-    }
-    if (e.target.closest("button")) return;
-    drag = [e.clientX-x,e.clientY-y];
-    sea.setPointerCapture(e.pointerId);
-  };
-  sea.onpointermove = e => {
-    if (!drag) return;
-    x = e.clientX-drag[0]; y = e.clientY-drag[1];
-    place();
-  };
-  sea.onlostpointercapture = () => drag = null;
 }

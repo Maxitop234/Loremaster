@@ -1,32 +1,80 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Inner islands | Loremaster</title>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="style.css">
 <script defer src="lore.js"></script>
 <script defer src="interface.js"></script>
+<link rel="stylesheet" href="map.css">
+<link rel="stylesheet" href="history.css">
+<link rel="stylesheet" href="atlas.css">
+<script defer src="tide.js"></script>
+<script defer src="point-dialog.js"></script>
+<script defer src="entity.js"></script>
+<script defer src="map-parts.js"></script>
+<script defer src="atlas.js"></script>
+<script defer src="map.js"></script>
 </head>
 <body class="phone" id="atlas">
 <main>
 <header class="row"><a class="icon" href="list.html" aria-label="Go back"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a><strong>Inner islands</strong>
 </header>
-<div class="scroll">
-<div class="atlas">
-<div class="sea"><img class="chart" src="art/chart.webp" alt="Islands of the Glass Sea"><svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M18 24Q15 35 27 42T36 55C45 75 44 46 59 54" vector-effect="non-scaling-stroke"/></svg>
-<button class="marker" data-pin="gate" style="left:18%;top:24%"></button>
-<button class="marker" data-pin="needle" style="left:36%;top:55%"></button>
-<button class="marker" data-pin="port" style="left:59%;top:54%"></button>
-<button class="marker" data-pin="still" style="left:49%;top:39%"></button>
-<button class="marker" data-pin="deep" style="left:71%;top:73%"></button>
-<button class="marker" data-pin="hollow" style="left:82%;top:32%"></button></div>
- <div class="zoom">
-<button aria-label="Zoom in" data-zoom="1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
-<button aria-label="Zoom out" data-zoom="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
-</div></div>
+<div class="atlas" tabindex="0" role="region" aria-label="Inner islands map">
+  <button class="floating" id="tools" aria-label="Layers and map controls"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg></button>
+  <div class="zoom">
+    <button class="icon" aria-label="Zoom in" data-zoom="1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button class="icon" aria-label="Zoom out" data-zoom="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button id="reset" aria-label="Reset view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span></span></button>
+  </div>
+  <button id="add-marker" class="primary" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Add marker</button>
+</div>
+<section id="history" aria-label="Map history">
+<button class="quiet turn" aria-label="Previous moment"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button id="folio" aria-haspopup="dialog">
+  <span id="era"></span><strong></strong><span id="when"></span>
+  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 14 5-5 5 5"/></svg>
+</button>
+<button class="quiet turn" aria-label="Next moment"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+</section>
+<div id="placement" hidden>
+  <span role="status">Tap a spot or drag the map to aim.</span>
+  <div class="row"><button class="outline">Cancel</button><button id="use-spot" class="primary">Use this spot</button></div>
+</div>
 </main>
-
+<dialog id="dates" aria-labelledby="date-heading">
+  <h2 id="date-heading">Map history</h2>
+  <div id="stops"></div>
+  <div class="row"><button id="edit-moment" class="quiet">Edit moment</button><button class="primary" id="new-moment">New moment</button></div>
+</dialog>
+<dialog id="cluster" aria-labelledby="cluster-title">
+  <h2 id="cluster-title">Choose marker</h2>
+  <div id="nearby"></div>
+</dialog>
+<dialog id="options" aria-label="Map controls">
+  <div id="layer-slot"></div>
+  <h2>Pan map <output id="percent" aria-label="Zoom">100%</output></h2>
+  <div class="row" id="pan"></div>
+  <button class="quiet" id="shortcuts">Keyboard shortcuts</button>
+  <div id="places"></div>
+</dialog>
+<dialog id="keys" aria-labelledby="keys-title">
+  <button class="icon" aria-label="Close" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
+  <h2 id="keys-title">Map shortcuts</h2>
+  <dl>
+    <dt>Previous / next moment</dt><dd>[ &nbsp; ]</dd>
+    <dt>On time strip</dt><dd>Arrows, Home, End</dd>
+    <dt>Add marker</dt><dd><kbd>M</kbd></dd>
+    <dt>Focus a marker</dt><dd><kbd>Tab</kbd></dd>
+    <dt>Move focused marker</dt><dd><kbd>Shift</kbd> + arrows</dd>
+    <dt>Pan or position marker</dt><dd>Arrow keys</dd>
+    <dt>Place or open marker</dt><dd><kbd>Enter</kbd></dd>
+    <dt>Zoom</dt><dd><kbd>+</kbd> <kbd>−</kbd></dd>
+    <dt>Reset view</dt><dd><kbd>0</kbd></dd>
+    <dt>Cancel or close</dt><dd><kbd>Esc</kbd></dd>
+  </dl>
+</dialog>
 <dialog id="peek" aria-labelledby="peek-title">
 <button class="icon" aria-label="Close" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
 <div></div>
@@ -46,4 +94,5 @@
 </form>
 </dialog>
 <div role="status" class="toast" hidden></div>
+<div id="map-toast" class="toast" role="status" hidden></div>
 </body></html>
