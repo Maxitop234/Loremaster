@@ -20,7 +20,7 @@ Web 1440
 | search    Ctrl K   | kind                  portrait | Referenced By       |
 | world views        | Name                           | source              |
 | entity browser     | fields                         | sentence in context |
-| pinned portraits   | prose [[Name]]                 | source              |
+|                    | prose [[Name]]                 | source              |
 | dock      Alt J    |                                | sentence in context |
 | theme and account  | blocks                         |                     |
 +--------------------+--------------------------------+---------------------+
@@ -55,7 +55,9 @@ On phone, [Search](prototype/search.html) finds titles, tags, fields, passages a
 
 On phone, tap **Capture**, write an idea and choose **Save idea**. **New idea** clears and focuses the writing area. **View ideas** opens [Ideas](prototype/list.html?ideas=1), also available from **Lore**. The newest idea comes first, with its first line as the title. Ideas last for the tab session, including reloads. If storage is unavailable, View ideas shows the list on the capture page until you leave it.
 
-The web sidebar is now an icon rail with pinned portraits. The cover spans the full workspace on [world home](prototype/home.html). Move the pointer to the bottom centre to reveal the arrow. The raised arrow takes clicks across its full square, including the corners. Scroll to the end to bring the last row clear of it. Click it to open the navigation dock and click the same spot again to close it. You can also tab to the arrow and press Enter or Space, use **Alt+J** or select the rail button above the theme switch. Scroll or use Left and Right to choose, then press Enter or click an item to open it. Escape closes the dock and returns focus.
+Pinned portraits have moved from the web icon rail to a floating dock. Move to the top centre and click the down arrow or press **Alt+P**. Choose Iria Vale to open her page or any other pin to preview it. Empty worlds have no top dock. Both docks use the same controls. The highlight moves through the pins in world-home order, while the navigation dock rotates to centre the selection.
+
+The web sidebar is an icon rail. The cover spans the full workspace on [world home](prototype/home.html). Move the pointer to the bottom centre to reveal the arrow. The raised arrow takes clicks across its full square, including the corners. Scroll to the end to bring the last row clear of it. Click it to open the navigation dock and click the same spot again to close it. You can also tab to the arrow and press Enter or Space, use **Alt+J** or select the rail button above the theme switch. Scroll or use Left and Right to choose, then press Enter or click an item to open it. Escape closes the dock and returns focus.
 
 On [world home](prototype/home.html), **Continue writing** opens [Iria Vale in edit mode](prototype/entity.html?edit=1). **Threads to pull** shows missing names in context. Choose **Create** to start a page with the name filled in, or follow the chart below to the Inner islands.
 
@@ -75,7 +77,7 @@ Both maps use a pin icon for Locations and a calendar for Events. The Add marker
 
 On the [timeline](prototype/time.html), both tracks share a daily scale. A point marks a single date. A span runs to the event’s end date when present, using the [ERD’s](../architecture/erd.md) `timeline_events.end_parts` and `end_tick`. Select an event to read its details. Left and Right follow dates within a track. Up and Down select the nearest start date on the other track.
 
-The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the phone at 390 × 844. Playwright captures both in Chromium at twice the logical resolution. The screenshots use lossy WebP at quality 70, or 42 for the artwork-filled web map.
+The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the phone at 390 × 844. Playwright captures both in Chromium at twice the logical resolution. The screenshots use lossy WebP. Refreshed workspace captures use quality 57, or 29 for the artwork-filled web map.
 
 <details>
 <summary>Browse the screenshots by screen and theme</summary>
@@ -84,6 +86,8 @@ The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the ph
 | --- | --- | --- |
 | Screen index | [Light](screenshots/index-light.webp) | [Dark](screenshots/index-dark.webp) |
 | World home | [Light](screenshots/home-light.webp) | [Dark](screenshots/home-dark.webp) |
+| Pinned entities | [Light](screenshots/home-pins-light.webp) | [Dark](screenshots/home-pins-dark.webp) |
+| Top arrow | [Light](screenshots/home-pins-handle-light.webp) | [Dark](screenshots/home-pins-handle-dark.webp) |
 | World home with dock arrow (bottom detail) | [Light](screenshots/home-handle-light.webp) | [Dark](screenshots/home-handle-dark.webp) |
 | World home with dock | [Light](screenshots/home-dock-light.webp) | [Dark](screenshots/home-dock-dark.webp) |
 | Entity browser | [Light](screenshots/entities-light.webp) | [Dark](screenshots/entities-dark.webp) |

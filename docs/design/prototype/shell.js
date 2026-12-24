@@ -33,11 +33,6 @@
     <nav aria-label="World">
       ${destinations.filter(([key]) => key !== "create" && key !== "search").map(item => destination(item)).join("")}
     </nav>
-    ${empty ? "" : `<nav aria-label="Pinned entities">
-      <a href="entity.html" aria-label="Iria Vale"><img alt="" src="art/iria.webp"></a>
-      <a href="#port" data-peek="port" aria-label="Vesper Quay"><img alt="" src="art/port.webp"></a>
-      <a href="#fleet" data-peek="fleet" aria-label="Red Fleet"><img alt="" src="art/fleet.webp"></a>
-    </nav>`}
     <footer>
       <button id="launcher" aria-label="Open navigation dock" aria-keyshortcuts="Alt+J" aria-haspopup="dialog" aria-controls="dock">
         ${icon("M3 14h18v6H3ZM8 9l4-4 4 4M8 17h.1m4 0h.1m4 0h.1")}
@@ -52,78 +47,96 @@
   document.body.insertAdjacentHTML("beforeend", `
     <div popover id="account" class="flyout">
       <h3>Mara Lin</h3><button class="row" data-switch>${globe} Your worlds</button>
-    </div>
-    <button id="dock-handle" aria-label="Open navigation dock" aria-haspopup="dialog" aria-controls="dock">
-      ${icon("m5 15 7-7 7 7")}
-    </button>
-    <dialog id="dock" aria-label="Navigation dock" aria-describedby="dock-help">
-      <nav aria-label="Workspace actions">${destinations.map(item => destination(item, true)).join("")}</nav>
-      <div id="dock-help"><span><kbd>←</kbd> <kbd>→</kbd> or scroll to choose</span>
-        <span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Close</span>
-      </div>
-    </dialog>`);
+    </div>`);
 
-  const dock = document.querySelector("#dock");
-  const launcher = document.querySelector("#launcher");
-  const handle = document.querySelector("#dock-handle");
-  const items = Array.from(dock.querySelector("nav").children);
-  let selected;
-  function select(index) {
-    const count = items.length;
-    selected = (index + count) % count;
-    // Keep the current action in the middle without reordering the DOM.
-    items.forEach((item, i) => {
-      item.style.order = (i - selected + Math.floor(count / 2) + count) % count;
-      item.tabIndex = i === selected ? 0 : -1;
+  buildDock("dock", "Navigation dock", "J", destinations.map(item => destination(item, true)).join(""),
+    destinations.findIndex(([key]) => key === current), document.querySelector("#launcher"));
+
+  if (!empty) {
+    const pins = Object.entries(lore).slice(0, 4).map(([key, {name, kind, art}]) => {
+      const content = `<img src="art/${art}.webp" alt="">${name}<small>${kind}</small>`;
+      return key === "iria" ? `<a href="entity.html">${content}</a>`
+        : `<button data-peek="${key}">${content}</button>`;
     });
-    items[selected].focus({preventScroll:true});
+    buildDock("pins-dock", "Pinned entities", "P", pins.join(""), 0);
   }
-  function openDock() {
-    if (document.querySelector("dialog[open], :popover-open")) return;
-    if (document.activeElement === document.body) launcher.focus({preventScroll:true});
-    dock.showModal();
-    select(destinations.findIndex(([key]) => key === current));
-  }
-  launcher.onclick = openDock;
-  handle.onclick = openDock;
-  document.addEventListener("keydown", e => {
-    if (e.altKey && e.code === "KeyJ" && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
-      e.preventDefault();
-      if (!e.repeat) openDock();
-    }
-  });
-  dock.onkeydown = e => {
-    if (!["ArrowLeft","ArrowRight","Tab"].includes(e.key)) return;
-    e.preventDefault();
-    const backwards = e.key === "ArrowLeft" || (e.key === "Tab" && e.shiftKey);
-    select(selected + (backwards ? -1 : 1));
-  };
-  document.addEventListener("wheel", e => {
-    if (!dock.open || e.ctrlKey) return;
-    e.preventDefault();
-    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    if (delta) select(selected + Math.sign(delta));
-  }, {passive:false});
-  // Close before the shared click handlers open Search or Create entity.
-  dock.onclick = e => {
-    // The modal covers the handle. A second click can land on the help row.
-    const {left, right, top, bottom} = handle.getBoundingClientRect();
-    if (e.clientX >= left && e.clientX <= right && e.clientY >= top && e.clientY <= bottom) {
-      e.preventDefault();
-      e.stopPropagation();
-      dock.close();
-    } else if (e.target === dock || e.target.closest("a,button")) dock.close();
-    else items[selected].focus({preventScroll:true});
-  };
 
-  document.addEventListener("pointermove", e => {
-    const near = e.pointerType === "mouse" && !e.buttons && e.clientY >= innerHeight - 64
-      && e.clientX >= innerWidth / 3 && e.clientX <= 2 * innerWidth / 3;
-    handle.classList.toggle("near", near);
-  });
-  function leaveZone() {
-    handle.classList.remove("near");
+  function buildDock(id, label, shortcut, content, initial, launcher) {
+    const topEdge = id === "pins-dock";
+    document.body.insertAdjacentHTML("beforeend", `
+      <button id="${id}-handle" class="dock-handle" aria-label="Open ${label.toLowerCase()}" aria-keyshortcuts="Alt+${shortcut}" aria-haspopup="dialog" aria-controls="${id}">
+        ${icon("m5 15 7-7 7 7")}
+      </button>
+      <dialog id="${id}" class="dock" aria-label="${label}" aria-describedby="${id}-help">
+        <nav aria-label="${topEdge ? label : "Workspace actions"}">${content}</nav>
+        <div id="${id}-help" class="dock-help"><span><kbd>←</kbd> <kbd>→</kbd> or scroll to choose</span>
+          <span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Close</span>
+        </div>
+      </dialog>`);
+
+    const dock = document.getElementById(id);
+    const handle = document.getElementById(id + "-handle");
+    const items = Array.from(dock.querySelector("nav").children);
+    let selected;
+    function select(index) {
+      const count = items.length;
+      selected = (index + count) % count;
+      // Only navigation rotates. Pins stay in world-home order.
+      items.forEach((item, i) => {
+        if (!topEdge) item.style.order = (i - selected + Math.floor(count / 2) + count) % count;
+        item.tabIndex = i === selected ? 0 : -1;
+      });
+      items[selected].focus({preventScroll:true});
+    }
+    function openDock() {
+      // The palette and empty search screens start with the finder open.
+      const blocked = topEdge ? "dialog[open]:not(#finder), :popover-open" : "dialog[open], :popover-open";
+      if (document.querySelector(blocked)) return;
+      if (document.activeElement === document.body) (launcher || handle).focus({preventScroll:true});
+      dock.showModal();
+      select(initial);
+    }
+    if (launcher) launcher.onclick = openDock;
+    handle.onclick = openDock;
+    document.addEventListener("keydown", e => {
+      if (e.altKey && e.code === "Key" + shortcut && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+        e.preventDefault();
+        if (!e.repeat) openDock();
+      }
+    });
+    dock.onkeydown = e => {
+      if (!["ArrowLeft","ArrowRight","Tab"].includes(e.key)) return;
+      e.preventDefault();
+      const backwards = e.key === "ArrowLeft" || (e.key === "Tab" && e.shiftKey);
+      select(selected + (backwards ? -1 : 1));
+    };
+    document.addEventListener("wheel", e => {
+      if (!dock.open || e.ctrlKey) return;
+      e.preventDefault();
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (delta) select(selected + Math.sign(delta));
+    }, {passive:false});
+    // Close before the shared click handlers open Search or Create entity.
+    dock.onclick = e => {
+      // The modal covers the handle. A second click can land on the help row.
+      const {left, right, top, bottom} = handle.getBoundingClientRect();
+      if (e.clientX >= left && e.clientX <= right && e.clientY >= top && e.clientY <= bottom) {
+        e.preventDefault();
+        e.stopPropagation();
+        dock.close();
+      } else if (e.target === dock || e.target.closest("a,button")) dock.close();
+      else items[selected].focus({preventScroll:true});
+    };
+
+    document.addEventListener("pointermove", e => {
+      const near = e.pointerType === "mouse" && !e.buttons && (topEdge ? e.clientY <= 64 : e.clientY >= innerHeight - 64)
+        && e.clientX >= innerWidth / 3 && e.clientX <= 2 * innerWidth / 3;
+      handle.classList.toggle("near", near);
+    });
+    function leaveZone() {
+      handle.classList.remove("near");
+    }
+    document.documentElement.addEventListener("pointerleave", leaveZone);
+    window.addEventListener("blur", leaveZone);
   }
-  document.documentElement.addEventListener("pointerleave", leaveZone);
-  window.addEventListener("blur", leaveZone);
 })();

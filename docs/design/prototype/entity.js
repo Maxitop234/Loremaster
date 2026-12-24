@@ -55,6 +55,7 @@ function displayEntry(key) {
 if (["entity","read","edit"].includes(page)) {
   const key = params.get("id");
   if (key !== "iria" && Object.hasOwn(lore, key)) displayEntry(key);
+  if (page === "entity") $("header strong").title = $("header strong").textContent;
   if (page === "entity" && params.has("edit")) $("#write").click();
 }
 
