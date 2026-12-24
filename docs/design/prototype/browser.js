@@ -1,3 +1,4 @@
+// Renders and filters the entry browser on web and phone.
 (() => {
   const empty = !phone && params.has("empty");
   const entries = empty ? [] : Object.values(lore);

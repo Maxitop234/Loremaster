@@ -1,3 +1,4 @@
+// Renders and controls the relationship graph on web and phone.
 (() => {
   const canvas = $(".network");
   const lines = $(".network>svg>g");

@@ -1,3 +1,4 @@
+// Binds navigation, theme, search and shared controls across prototype pages.
 const $ = selector => document.querySelector(selector);
 const all = selector => Array.from(document.querySelectorAll(selector));
 const phone = document.body.classList.contains("phone");
