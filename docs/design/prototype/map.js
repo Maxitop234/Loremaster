@@ -1,4 +1,4 @@
-(() => {
+tide.ready.then(() => {
   const atlas = $(".atlas");
   const sea = $(".sea");
   const panel = $(".popover");
@@ -7,16 +7,17 @@
   const editor = $("#marker-form");
   const form = $("#marker-form form");
   const confirm = $("#confirm");
-  const entries = new Map(Object.entries(lore));
+  const entries = new Map(Object.entries({...lore,...tide.entries}));
   const layers = new Map(all("[data-layer]").map(input => [input.dataset.layer, input]));
   const pins = new Map();
   const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
   let scale = 1, left = 0, top = 0;
   let selected, drag, moving, draft;
 
+  let width, height, ratio, current;
   // Resize the image plane. Pin tips use fractions of it, icons and labels use CSS pixels.
-  const screenX = x => left + x*atlas.clientWidth*scale;
-  const screenY = y => top + y*atlas.clientHeight*scale;
+  const screenX = x => left + x*width*scale;
+  const screenY = y => top + y*height*scale;
   function position(pin, {x,y}) {
     pin.style.left = x*100 + "%";
     pin.style.top = y*100 + "%";
@@ -33,20 +34,31 @@
 
   function coordinates(x,y) {
     return {
-      x:clamp((x-left)/(atlas.clientWidth*scale),0,1),
-      y:clamp((y-top)/(atlas.clientHeight*scale),0,1)
+      x:clamp((x-left)/(width*scale),0,1),
+      y:clamp((y-top)/(height*scale),0,1)
     };
   }
 
   function draw() {
+    if (!current) return;
     const {clientWidth:w, clientHeight:h} = atlas;
-    left = clamp(left,w*(1-scale),0);
-    top = clamp(top,h*(1-scale),0);
+    const fit = typeof current.image==="string" ? Math.max : Math.min;
+    const oldWidth = width, oldHeight = height;
+    height = fit(w/ratio,h);
+    width = height*ratio;
+    if (oldWidth && oldWidth!==width) {
+      left = w/2+(left-w/2)*width/oldWidth;
+      top = h/2+(top-h/2)*height/oldHeight;
+    }
+    const bound = (offset,gap) => gap>0 ? gap/2 : clamp(offset,gap,0);
+    left = bound(left,w-width*scale);
+    top = bound(top,h-height*scale);
     if (draft && !moving) {
       left += clamp(screenX(draft.x),0,w)-screenX(draft.x);
       top += clamp(screenY(draft.y),0,h)-screenY(draft.y);
     }
-    sea.style.width = sea.style.height = scale*100 + "%";
+    sea.style.width = width*scale+"px";
+    sea.style.height = height*scale+"px";
     sea.style.transform = "translate(" + left + "px," + top + "px)";
     $("#percent").value = Math.round(scale*100) + "%";
     for (const [pin,point] of pins) position(pin, pin === moving && draft ? draft : point);
@@ -63,6 +75,10 @@
     left = x - (x-left)*next/scale;
     top = y - (y-top)*next/scale;
     scale = next;
+    if (scale===1) {
+      left = (atlas.clientWidth-width)/2;
+      top = (atlas.clientHeight-height)/2;
+    }
     draw();
   }
   atlas.addEventListener("wheel", e => {
@@ -159,7 +175,7 @@
     $("#peek-title").textContent = entry.name;
     const body = $("#peek p");
     body.textContent = entry.body;
-    body.oninput = () => entry.body = body.innerText;
+    body.oninput = () => { entry.body = body.innerText; tide.save(); };
     peek.showModal();
     body.focus();
   };
@@ -175,6 +191,7 @@
     const {entity} = point;
     labelMarker(pin,entries.get(entity));
     pins.set(pin,point);
+    pin.hidden = !layers.get(point.layer).checked;
     pin.dataset.pin = entity;
     pin.ariaPressed = "false";
     position(pin,point);
@@ -183,8 +200,8 @@
       if (selected && selected !== pin) dismiss();
       const rect = pin.getBoundingClientRect(), box = atlas.getBoundingClientRect();
       if (rect.left < box.left || rect.right > box.right || rect.top < box.top || rect.bottom > box.bottom) {
-        left = box.width*(0.5-point.x*scale);
-        top = box.height*(0.5-point.y*scale);
+        left = box.width/2-width*point.x*scale;
+        top = box.height/2-height*point.y*scale;
         draw();
       }
     };
@@ -192,7 +209,7 @@
   for (const [id,input] of layers) {
     form.elements.layer.add(new Option(input.parentElement.textContent,id));
     input.onchange = () => {
-      if (id === "route") $(".route").style.display = input.checked ? "" : "none";
+      if (id === "route" && current?.image===tide.chart) $(".route").style.display = input.checked ? "" : "none";
       for (const [pin,point] of pins) {
         if (point.layer !== id) continue;
         pin.hidden = !input.checked;
@@ -203,6 +220,7 @@
   }
 
   function setPlacement(active) {
+    $("#vacant").hidden = active || !!draft || !!pins.size;
     cursor.hidden = $("#placement").hidden = !active;
     $("#layers").hidden = active;
     sea.classList.toggle("placing",active);
@@ -211,10 +229,11 @@
     else atlas.removeAttribute("aria-describedby");
   }
   function aim(x,y) {
-    cursor.style.left = clamp(x,0,atlas.clientWidth) + "px";
-    cursor.style.top = clamp(y,0,atlas.clientHeight) + "px";
+    cursor.style.left = clamp(x,Math.max(0,left),Math.min(atlas.clientWidth,left+width*scale)) + "px";
+    cursor.style.top = clamp(y,Math.max(0,top),Math.min(atlas.clientHeight,top+height*scale)) + "px";
   }
   function begin(pin) {
+    if (!current) return;
     dismiss();
     moving = pin;
     setPlacement(true);
@@ -255,14 +274,16 @@
       confirm.close();
       if (removing) {
         dismiss();
+        tide.removeMarker(current,pins.get(pin));
         pins.delete(pin);
         pin.remove();
         atlas.focus();
       } else {
-        Object.assign(pins.get(pin),draft);
+        tide.moveMarker(current,pins.get(pin),draft);
         draft = moving = null;
         show(pin);
       }
+      $("#vacant").hidden = !!pins.size;
     };
     confirm.showModal();
     anchor(confirm,pin);
@@ -349,22 +370,21 @@
       query.setCustomValidity("");
       return;
     }
-    if (!title.disabled) {
-      entity = "new-" + entries.size;
-      entries.set(entity,{name:title.value.trim(),kind:form.elements.kind.value,body:"Start writing here."});
-    }
+    const entry = title.disabled ? null : {name:title.value.trim(),kind:form.elements.kind.value};
     const layer = form.elements.layer.value;
     const {pin,x,y} = draft;
+    const point = tide.addMarker(current,{x,y,entity,layer},entry);
+    if (entry) entries.set(point.entity,tide.entries[point.entity]);
     editor.close();
     draft = null;
-    savePin({x,y,entity,layer},pin);
+    savePin(point,pin);
     if (!layers.get(layer).checked) layers.get(layer).click();
     show(pin);
   };
 
   function drop(x,y) {
-    setPlacement(false);
     draft = coordinates(x,y);
+    setPlacement(false);
     if (moving) {
       position(moving,draft);
       ask(moving);
@@ -381,7 +401,7 @@
 
   // Keep the grab offset so grabbing the head of a pin never moves its tip on click.
   sea.onpointerdown = e => {
-    if (e.button !== 0 || drag) return;
+    if (!current || e.button !== 0 || drag) return;
     const pin = cursor.hidden && e.target.closest(".marker");
     const target = pin || sea;
     target.setPointerCapture(e.pointerId);
@@ -439,6 +459,12 @@
   const arrows = {ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1]};
   document.addEventListener("keydown", e => {
     if (e.ctrlKey || e.metaKey || e.altKey || $("dialog[open], :popover-open")) return;
+    if (!current || e.target.matches("input:not([type=checkbox]),textarea,select,[contenteditable]")) return;
+    if (e.key==="[" || e.key==="]") {
+      e.preventDefault();
+      step(e.key==="[" ? -1:1);
+      return;
+    }
     if (e.key === "Escape") {
       if (drag) {
         endDrag();
@@ -470,13 +496,141 @@
     e.preventDefault();
   });
 
-  savePin({entity:"gate",layer:"wild",x:0.18,y:0.24});
-  savePin({entity:"needle",layer:"wild",x:0.36,y:0.55});
-  savePin({entity:"port",layer:"town",x:0.59,y:0.54});
-  savePin({entity:"still",layer:"wild",x:0.49,y:0.39});
-  savePin({entity:"deep",layer:"wild",x:0.71,y:0.73});
-  savePin({entity:"hollow",layer:"wild",x:0.82,y:0.32});
-  draw();
-  new ResizeObserver(draw).observe(atlas);
-  document.fonts.ready.then(draw);
-})();
+  const stops = $("#stops"), [back,next] = all(".turn");
+  atlas.insertAdjacentHTML("beforeend",'<button class="outline" id="vacant" hidden>No markers yet · Add marker</button>');
+  $("#vacant").onclick = () => begin();
+  function scrollCue() {
+    stops.classList.toggle("more-left",stops.scrollLeft>1);
+    stops.classList.toggle("more-right",stops.scrollLeft+stops.clientWidth<stops.scrollWidth-1);
+  }
+  stops.onscroll = scrollCue;
+  stops.addEventListener("wheel",e=>{
+    if (e.ctrlKey || Math.abs(e.deltaX)>=Math.abs(e.deltaY) || stops.scrollWidth<=stops.clientWidth) return;
+    e.preventDefault();
+    stops.scrollLeft += e.deltaY*(e.deltaMode===1?16:1);
+  },{passive:false});
+  function reveal() {
+    const active = $("#stops [aria-current]");
+    stops.scrollLeft = active.offsetLeft+(active.offsetWidth-stops.clientWidth)/2;
+    scrollCue();
+  }
+  function strip() {
+    const list = tide.moments();
+    back.disabled = current===list[0];
+    next.disabled = current===list.at(-1);
+    const title = $("#folio strong");
+    title.textContent = title.title = current.name;
+    $("#folio span").textContent = tide.snapshotDate(current);
+    stops.replaceChildren();
+    let group;
+    for (const [i,p] of list.entries()) {
+      if (!i || tide.era(list[i-1])!==tide.era(p)) {
+        group = document.createElement("div");
+        group.innerHTML = "<small>"+tide.era(p)+"</small>";
+        group.style.setProperty("--count",list.filter(m=>tide.era(m)===tide.era(p)).length);
+        stops.append(group);
+      }
+      const button = document.createElement("button");
+      button.innerHTML = "<i></i>"+tide.snapshotDate(p);
+      button.title = button.ariaLabel = p.name+", "+tide.snapshotDate(p);
+      if (p===current) button.setAttribute("aria-current","date");
+      else button.tabIndex = -1;
+      button.onclick = () => openMoment(p);
+      group.append(button);
+    }
+    reveal();
+  }
+  async function discard() {
+    if (draft || moving || !cursor.hidden || drag?.pin) {
+      if (!await confirmChange(moving || drag?.pin ? "Discard move?" : "Discard marker?",
+        "Your unfinished changes on this map will be lost.","Discard","Keep editing")) {
+        if (!editor.open && !confirm.open) atlas.focus({preventScroll:true});
+        return false;
+      }
+      editor.close();
+      confirm.close();
+      cancel();
+    }
+    if (drag) endDrag();
+    dismiss();
+    return true;
+  }
+  function address(p,replace) {
+    const url = new URL(location.href);
+    url.searchParams.set("moment",p.id);
+    url.searchParams.delete("place");
+    history[replace?"replaceState":"pushState"](null,"",url);
+  }
+  let request = 0;
+  async function openMoment(p,replace=false) {
+    if (!p) return;
+    const version = ++request;
+    const image = new Image();
+    image.src = tide.source(p.image);
+    await image.decode();
+    if (version!==request) return;
+    const focus = $("#history").contains(document.activeElement) || sea.contains(document.activeElement) || panel.contains(document.activeElement);
+    if (!await discard()) return address(current,true);
+    $(".sea[inert]")?.remove();
+    const fade = current && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const old = fade && sea.cloneNode(true);
+    const reset = ratio!==image.naturalWidth/image.naturalHeight;
+    ratio = image.naturalWidth/image.naturalHeight;
+    current = p;
+    sea.hidden = false;
+    address(p,replace);
+    $(".chart").src = image.src;
+    $(".route").style.display = p.image===tide.chart && layers.get("route").checked ? "" : "none";
+    for (const pin of pins.keys()) pin.remove();
+    pins.clear();
+    for (const point of p.pins) savePin(point);
+    $("#vacant").hidden = !!pins.size;
+    if (reset) {
+      scale = 1;
+      draw();
+      zoom(1);
+    } else draw();
+    if (old) {
+      old.setAttribute("aria-hidden","true");
+      old.inert = true;
+      old.querySelectorAll(".marker,.route").forEach(el=>el.remove());
+      sea.after(old);
+      old.animate({opacity:[1,0]},180).onfinish = () => old.remove();
+    }
+    strip();
+    if (focus) $("#stops [aria-current]").focus({preventScroll:true});
+  }
+  function step(delta) {
+    const list = tide.moments();
+    openMoment(list[list.indexOf(current)+delta]);
+  }
+  back.onclick = () => step(-1);
+  next.onclick = () => step(1);
+  $("#history").onkeydown = e=>{
+    const list = tide.moments();
+    if (e.key==="Home") openMoment(list[0]);
+    else if (e.key==="End") openMoment(list.at(-1));
+    else if (e.key.startsWith("Arrow")) step(/Left|Up/.test(e.key)?-1:1);
+    else return;
+    e.stopPropagation();
+    e.preventDefault();
+  };
+  $("#new-moment").onclick = async () => { if (await discard()) composePoint(p=>openMoment(p)); };
+  $("#folio button").onclick = async () => { if (await discard()) composePoint(p=>openMoment(p,true),current); };
+  function fromAddress() {
+    const id = new URLSearchParams(location.search).get("moment");
+    const list = tide.moments();
+    if (id && !tide.find(id)?.image) {
+      location.replace("time.html?point="+encodeURIComponent(id)+"&theme="+html.dataset.theme);
+      return Promise.resolve();
+    }
+    return openMoment(tide.find(id) || list.find(p=>p.id==="0") || list[0],true);
+  }
+  window.onpopstate = fromAddress;
+  fromAddress().then(()=>{
+    if (!current) return;
+    if (params.has("place")) begin();
+    new ResizeObserver(()=>{ draw(); reveal(); }).observe(atlas);
+    document.fonts.ready.then(draw);
+  });
+});

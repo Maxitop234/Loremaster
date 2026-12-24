@@ -452,40 +452,6 @@ if (page === "sync") {
     }, 900);
   };
 }
-if (page === "time") {
-  // Ticks count days from 1 Rime. Each river is ordered by start tick.
-  const days = 30 * all(".months span").length;
-  const tracks = all(".river").map(river => Array.from(river.querySelectorAll("button")));
-  const details = all(".event-detail");
-  tracks.forEach((track, row) => track.forEach((button, index) => {
-    const {start, end, event} = button.dataset;
-    button.style.left = start / days * 100 + "%";
-    if (end) button.style.width = (end - start) / days * 100 + "%";
-    button.setAttribute("aria-controls", "event-" + event);
-    button.onclick = () => {
-      $('.river [aria-pressed="true"]').ariaPressed = "false";
-      button.ariaPressed = "true";
-      details.forEach(card => card.hidden = card.id !== button.getAttribute("aria-controls"));
-    };
-    button.onkeydown = e => {
-      if (e.altKey || e.ctrlKey || e.metaKey) return;
-      let next;
-      if (e.key === "ArrowLeft") next = track[index - 1];
-      else if (e.key === "ArrowRight") next = track[index + 1];
-      else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
-        const other = tracks[row + (e.key === "ArrowUp" ? -1 : 1)];
-        const distance = item => Math.abs(item.dataset.start - start);
-        next = other?.reduce((a, b) => distance(a) <= distance(b) ? a : b);
-      } else return;
-      e.preventDefault();
-      if (next) {
-        next.focus();
-        next.click();
-      }
-    };
-  }));
-}
-
 function labelMarker(pin, {name,kind}) {
   const [color,path] = kinds[kind];
   pin.ariaLabel = name + ", " + kind;

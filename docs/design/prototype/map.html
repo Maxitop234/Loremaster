@@ -9,8 +9,11 @@
 <script defer src="lore.js"></script>
 <script defer src="shell.js"></script>
 <script defer src="interface.js"></script>
+<script defer src="tide.js"></script>
+<script defer src="point-dialog.js"></script>
 <script defer src="entity.js"></script>
 <script defer src="map.js"></script>
+<link rel="stylesheet" href="history.css">
 </head>
 <body class="web" id="map">
 <aside class="rail" aria-label="Workspace"></aside>
@@ -23,7 +26,7 @@
 </div>
 </header>
 <div class="atlas" tabindex="0" role="region" aria-label="Inner islands map">
-<div class="sea"><img class="chart" src="art/chart.webp" alt="Islands of the Glass Sea"><svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M18 24Q15 35 27 42T36 55C45 75 44 46 59 54" vector-effect="non-scaling-stroke"/></svg>
+<div class="sea" hidden><img class="chart" alt="Islands of the Glass Sea"><svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M18 24Q15 35 27 42T36 55C45 75 44 46 59 54" vector-effect="non-scaling-stroke"/></svg>
 </div>
 <div id="cursor" hidden></div>
 <section class="popover" aria-labelledby="pin-title" hidden>
@@ -38,6 +41,13 @@
   </div>
 </section>
 </div>
+<nav id="history" aria-label="Map history">
+<div id="folio"><div aria-live="polite" aria-atomic="true"><strong></strong><span></span></div><button class="quiet">Edit moment</button></div>
+<button class="quiet turn" aria-label="Previous moment"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+<div id="stops"></div>
+<button class="quiet turn" aria-label="Next moment"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+<button class="outline" id="new-moment">+ New moment</button>
+</nav>
 <footer class="between map-controls">
   <div class="row" id="layers" role="group" aria-label="Map layers">
     <strong class="row"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>Map layers</strong>
@@ -46,7 +56,7 @@
     <label><input type="checkbox" data-layer="route" checked>Fleet route</label>
   </div>
   <div class="row" id="placement" hidden>
-    <span role="status">Click the map or use the arrow keys and press Enter.</span>
+    <span role="status">Click the map or use arrows and Enter.</span>
     <button class="outline">Cancel</button>
   </div>
   <div class="row">
@@ -93,6 +103,8 @@
   <button class="icon" aria-label="Close" data-close><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
   <h2 id="keys-title">Map shortcuts</h2>
   <dl>
+    <dt>Previous / next moment</dt><dd>[ &nbsp; ]</dd>
+    <dt>On time strip</dt><dd>Arrows, Home, End</dd>
     <dt>Add marker</dt><dd><kbd>M</kbd></dd>
     <dt>Focus a marker</dt><dd><kbd>Tab</kbd></dd>
     <dt>Move focused marker</dt><dd><kbd>Shift</kbd> + arrows</dd>

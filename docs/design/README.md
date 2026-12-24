@@ -71,13 +71,17 @@ Choose **Entities** in the rail or dock to [browse cards](prototype/entities.htm
 
 In [Relationships](prototype/graph.html), drag an entity or focus it and press **Shift + an arrow key**. Select two entities and choose **Connect** to preview a label and direction. One arrowhead points to the target. Two-way links have an arrowhead at each end. Swap the endpoints to reverse a one-way link. Choose a relationship family to match the legend. New links default to **Other**. The family maps to `relationship_types.category`. Select a label to edit or delete the connection. **Add entities** searches the remaining names by kind. Removing a node hides its connections until you add it back. Graph edits last for the tab session, including reloads. Drag empty space or use the arrows to pan, zoom with the wheel or **+ / −**, and press **F** to fit all.
 
-On the [Inner islands map](prototype/map.html), zoom around the pointer with the wheel or use **+ / −**. Drag the chart or use the arrow keys to pan. Press **0** to reset. Choose **Add marker** or press **M**, then click a spot or use the arrows and Enter. Link an existing entry or create one, choose a layer and save. Drag a pin or press **Shift + an arrow key** on it to move it, then confirm. **Escape** cancels. Removing a pin keeps the entry available in the map search until reload. Pins use the [ERD’s](../architecture/erd.md) normalised image coordinates, entity and layer links. The phone map stays view-only.
+On the [Inner islands map](prototype/map.html), zoom around the pointer with the wheel or use **+ / −**. Drag the chart or use the arrow keys to pan. Press **0** to reset. Choose **Add marker** or press **M**, then click a spot or use the arrows and Enter. Link an existing entry or create one, choose a layer and save. Drag a pin or press **Shift + an arrow key** on it to move it, then confirm. **Escape** cancels. Removing a pin keeps the entry available in the map search. Pins use the [ERD’s](../architecture/erd.md) normalised image coordinates, entity and layer links. The phone map stays view-only.
+
+Use **[** and **]** to turn back and forward through the charts. On the strip, use arrows, Home or End. Scroll with the wheel or swipe to browse a long history. Dots at either edge indicate more dates. Era headings stay visible as you scroll. Each stop is a snapshot of that date alone. **New moment** can use an uncharted timeline point or create one. Upload a chart or pick a moment whose image you want to reuse. Markers always start empty unless you explicitly copy them from a chosen moment. Image and marker sources can differ. Copies are independent. A point without a chart shows **No map** and offers **Add a map**. Editing a moment also edits its point. Deleting it keeps the point and its linked entries.
+
+On the timeline, step between populated years or choose **Add point**. Include a chart to **Place markers** directly. The prototype keeps points, chart files, map entries and markers together in this browser’s IndexedDB. Use one tab for edits. **Restore sample world** in the Timeline header resets the map and timeline after confirmation, including local uploads and map entries. The saved sample has a version number. Opening an older or incompatible version replaces that local snapshot with the bundled sample. If storage fails, changes stay on the open page only. The phone still shows The Stilling.
 
 Both maps use a pin icon for Locations and a calendar for Events. The Add marker form leaves the draft and its live name visible. On the [phone map](prototype/atlas.html), zoom in to separate crowded labels or tap a pin to give its name priority above the sheet.
 
 On the [timeline](prototype/time.html), both tracks share a daily scale. A point marks a single date. A span runs to the event’s end date when present, using the [ERD’s](../architecture/erd.md) `timeline_events.end_parts` and `end_tick`. Select an event to read its details. Left and Right follow dates within a track. Up and Down select the nearest start date on the other track.
 
-The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the phone at 390 × 844. Playwright captures both in Chromium at twice the logical resolution. The screenshots use lossy WebP. Workspace captures use quality 57, with quality 29 for the artwork-filled web map and 70 for the empty world.
+The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the phone at 390 × 844. Playwright captures both in Chromium at twice the logical resolution. The screenshots use lossy WebP. Workspace captures use quality 57, with quality 22 for the artwork-filled web map and 70 for the empty world.
 
 <details>
 <summary>Browse the screenshots by screen and theme</summary>
@@ -108,6 +112,9 @@ The [screenshots](screenshots/) show the web workspace at 1440 × 900 and the ph
 | Add marker | [Light](screenshots/map-marker-light.webp) | [Dark](screenshots/map-marker-dark.webp) |
 | Saved marker | [Light](screenshots/map-saved-light.webp) | [Dark](screenshots/map-saved-dark.webp) |
 | Timeline | [Light](screenshots/time-light.webp) | [Dark](screenshots/time-dark.webp) |
+| Early chart | [Light](screenshots/map-history-light.webp) | [Dark](screenshots/map-history-dark.webp) |
+| New moment | [Light](screenshots/map-moment-new-light.webp) | [Dark](screenshots/map-moment-new-dark.webp) |
+| Add point | [Light](screenshots/time-point-new-light.webp) | [Dark](screenshots/time-point-new-dark.webp) |
 | New world | [Light](screenshots/empty-light.webp) | [Dark](screenshots/empty-dark.webp) |
 | Empty search | [Light](screenshots/no-results-light.webp) | [Dark](screenshots/no-results-dark.webp) |
 | New world on phone | [Light](screenshots/new-world-light.webp) | [Dark](screenshots/new-world-dark.webp) |
@@ -278,6 +285,8 @@ For phone editing, let `Scaffold` resize its body for the keyboard. Stack an `Ex
 
 ### Open questions
 
+How should we version a map? The [ERD](../architecture/erd.md) gives a map one image and gives its pins no date. A new `map_moments` table could link a map to a timeline event and image media, with a UUID and world-scoped foreign keys. Use the event’s name and start tick, with one independent snapshot per map and date. Backfill one initial moment per map and add `moment_id` to pins with a same-map foreign key. Keep all existing IDs and shared layers, and associate route artwork with the image it fits. Removing a moment would tombstone its pins while preserving events and entities.
+
 How should a writer turn a saved idea into an entity?
 
 Bold and italic are standard TipTap marks. Should the [document schema](../../contracts/tiptap/schema.md) list `bold` and `italic` as core marks for phone editing? Neither appears in the catalogue yet.
@@ -290,7 +299,7 @@ Should entity pins follow a user across devices? Map pins describe places and ca
 <details>
 <summary>Sample artwork and generation prompts</summary>
 
-The built-in ImageGen tool supplied the world media. [The cover](prototype/art/sea.webp) and [the chart](prototype/art/chart.webp) are local WebP assets. The square sheet supplied [Iria](prototype/art/iria.webp), [Vesper Quay](prototype/art/port.webp), [the fleet](prototype/art/fleet.webp) and [Oran](prototype/art/oran.webp). The folded book mark, controls, graph and map overlays are drawn in the prototype itself.
+I drew the [early chart](prototype/art/sounding.webp) with Canvas, using the modern chart as a guide for hand-plotted shores, Needle Isle and the mountain ranges. I spaced the hatched peaks along the ridges, left the plains open and drew rivers and compass lines over paper grain. I checked all five early place coordinates against the land outlines. The built-in ImageGen tool supplied the original world media. [The cover](prototype/art/sea.webp) and [the chart](prototype/art/chart.webp) are local WebP assets. The square sheet supplied [Iria](prototype/art/iria.webp), [Vesper Quay](prototype/art/port.webp), [the fleet](prototype/art/fleet.webp) and [Oran](prototype/art/oran.webp). The folded book mark, controls, graph and map overlays are drawn in the prototype itself.
 
 > Ultrawide panoramic environment illustration for the cover of The Glass Sea. A bright sunlit blue-green inland sea, sweeping monumental natural basalt arch with a delicate white lighthouse city built over it at right, distant hazy blue islands, birds, tumbling emerald headlands, one small graceful boat with vivid vermilion triangular sails left of center. Strong aqua and deep teal water with flecks of light, ivory clouds with apricot shadows. Sophisticated French graphic novel landscape, expressive gouache, tactile dry brush and angular screenprinted shapes, tiny intricate architectural details and lines. Bright and atmospheric, breathtaking sense of scale. Entire story in middle horizontal third, horizon at center, will crop as a very wide banner. Edge to edge, no border, no lettering or symbols. Landscape 3:1.
 

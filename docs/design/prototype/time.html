@@ -8,58 +8,52 @@
 <script defer src="lore.js"></script>
 <script defer src="shell.js"></script>
 <script defer src="interface.js"></script>
+<script defer src="tide.js"></script>
+<script defer src="point-dialog.js"></script>
+<link rel="stylesheet" href="history.css">
+<script defer src="time.js"></script>
 </head>
 <body class="web" id="time">
 <aside class="rail" aria-label="Workspace"></aside>
 <main class="">
 <header class="row"><a href="home.html">The Glass Sea</a><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg><strong>Timeline</strong>
-<div class="actions row"></div>
+<div class="actions row"><button class="quiet" id="restore">Restore sample world</button><button class="primary" id="add-point">+ Add point</button></div>
 </header>
 <div class="timeline">
 <div class="between">
 <h1>Year of still water</h1><span class="quiet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v15H3ZM3 10h18M8 3v5m8-5v5M8 15h2m4 0h2"/></svg>Tide calendar</span></div>
-<h3>55 AS <span class="muted">After Sounding</span></h3>
-<div class="months"><span>Rime</span><span>Drift</span><span>Swell</span><span>Flood</span><span>Ebb</span><span>Hush</span></div>
-<div class="lane" role="group" aria-label="Inner islands"><strong>Inner islands</strong>
-<div class="river">
-<button data-event="0" data-start="0" aria-pressed="true"><span><small>1 Rime</small>The Stilling</span></button>
-<button data-event="1" data-start="60" aria-pressed="false"><span><small>1 Swell</small>Salt Gate closes</span></button>
-<button data-event="2" data-start="120" aria-pressed="false"><span><small>1 Ebb</small>The first toll</span></button>
-</div></div>
-<div class="lane" role="group" aria-label="Pilots"><strong>Pilots</strong>
-<div class="river">
-<button data-event="3" data-start="30" aria-pressed="false"><span><small>1 Drift</small>Oran departs</span></button>
-<button data-event="5" data-start="60" data-end="85" aria-pressed="false"><span><small>1–26 Swell</small>Channel soundings</span></button>
-<button data-event="4" data-start="90" aria-pressed="false"><span><small>1 Flood</small>Fleet crossing</span></button>
-</div></div>
+<h3 class="row"><button class="quiet" aria-label="Previous year"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b aria-live="polite"></b><button class="quiet" aria-label="Next year"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></h3>
+<div class="months"></div>
+<div class="lane"><strong></strong><div class="river"></div></div>
+<div class="lane"><strong></strong><div class="river"></div></div>
 <article class="event-detail" id="event-0" ><img class="" src="art/sea.webp" alt="">
 <div><span class="kind k-event"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v15H3ZM3 10h18M8 3v5m8-5v5M8 15h2m4 0h2"/></svg>Event</span>
-<h2>The Stilling</h2><b>1 Rime, 55 AS</b>
+<h2></h2><b></b>
 <p>Every ship on the Glass Sea stopped at noon. Only the lightship kept moving.</p><a href="#still" data-peek="still" class="quiet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6V20"/></svg>Open The Stilling</a></div>
 </article>
 <article class="event-detail" id="event-1" hidden><img class="" src="art/sea.webp" alt="">
 <div><span class="kind k-location"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>Location</span>
-<h2>Salt Gate closes</h2><b>1 Swell, 55 AS</b>
+<h2></h2><b></b>
 <p>The Court stretched a chain across the strait. The singers marked a safe way around.</p><a href="#gate" data-peek="gate" class="quiet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6V20"/></svg>Open Salt Gate</a></div>
 </article>
 <article class="event-detail" id="event-2" hidden><img class="" src="art/sea.webp" alt="">
 <div><span class="kind k-event"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v15H3ZM3 10h18M8 3v5m8-5v5M8 15h2m4 0h2"/></svg>Event</span>
-<h2>The first toll</h2><b>1 Ebb, 55 AS</b>
+<h2></h2><b></b>
 <p>The bell rang nine times under the quay. Each note lasted a full watch.</p><a href="#bell" data-peek="bell" class="quiet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6V20"/></svg>Open The first toll</a></div>
 </article>
 <article class="event-detail" id="event-3" hidden><img class="" src="art/oran.webp" alt="">
 <div><span class="kind k-character"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-1c0-8 16-8 16 0v1"/></svg>Character</span>
-<h2>Oran departs</h2><b>1 Drift, 55 AS</b>
+<h2></h2><b></b>
 <p>Oran put his boat in the water before dawn and let the last of the ebb take him.</p><a href="#oran" data-peek="oran" class="quiet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6V20"/></svg>Open Oran Pike</a></div>
 </article>
 <article class="event-detail" id="event-5" hidden><img class="" src="art/sea.webp" alt="">
 <div><span class="kind k-location"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>Location</span>
-<h2>Channel soundings</h2><b>1–26 Swell, 55 AS</b>
+<h2></h2><b></b>
 <p>For twenty-six mornings the pilots sounded the west channel, tying a white shell above each safe passage.</p><a href="#gate" data-peek="gate" class="quiet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6V20"/></svg>Open Salt Gate</a></div>
 </article>
 <article class="event-detail" id="event-4" hidden><img class="" src="art/fleet.webp" alt="">
 <div><span class="kind k-faction"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 22V4q4-3 8 0t7 0v10q-3 3-7 0t-8 0"/></svg>Faction</span>
-<h2>Fleet crossing</h2><b>1 Flood, 55 AS</b>
+<h2></h2><b></b>
 <p>Seven sails set out for the reef. None of the pilots carried a chart.</p><a href="#fleet" data-peek="fleet" class="quiet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6V20"/></svg>Open Red Fleet</a></div>
 </article></div>
 </main>

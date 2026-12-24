@@ -1,0 +1,63 @@
+#storage-warning {background:var(--warning);color:var(--text);text-align:center;padding:8px}
+#history {display:flex;align-items:center;gap:8px;padding:0 20px;background:var(--ground);border-top:1px solid var(--line)}
+#folio {width:clamp(156px,16vw,260px)}
+#folio strong {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 18px/28px var(--family-book)}
+#folio span {display:block;font-size:13px;color:var(--secondary);line-height:18px}
+#folio button {font-size:14px;padding:0;min-height:28px}
+.turn,.timeline h3 button {width:36px;height:36px;padding:0;align-items:center}
+:is(#history,.timeline,#compose) button:disabled {color:var(--secondary);cursor:default;background:none;text-decoration:none}
+.turn:disabled svg,.timeline h3 button:disabled svg {opacity:.42}
+.timeline h3 {align-items:center}
+.timeline h3 b {line-height:28px}
+#restore {font-size:14px;padding:6px}
+#decision {overflow-wrap:anywhere}
+#decision .danger {color:var(--danger);padding:8px}
+#decision .danger:hover {background:var(--blush)}
+#stops {display:flex;position:relative;flex:1;overflow-x:auto;scrollbar-width:none;--left:0px;--right:0px;
+ mask-image:linear-gradient(to right,transparent,var(--text) var(--left),var(--text) calc(100% - var(--right)),transparent)}
+.turn {position:relative}
+.turn:has(+ .more-left)::after,.more-right + .turn::before {
+ content:"";position:absolute;width:4px;height:4px;border-radius:50%;background:var(--secondary);
+ box-shadow:0 -7px var(--secondary),0 7px var(--secondary);top:calc(50% - 2px)
+}
+.turn:has(+ .more-left)::after {right:-5px}
+.more-right + .turn::before {left:-5px}
+#stops.more-left {--left:24px}
+#stops.more-right {--right:24px}
+#stops::-webkit-scrollbar {display:none}
+#stops button {min-width:0;display:grid;grid-template-columns:1fr;grid-template-rows:20px 22px;white-space:nowrap;gap:2px;justify-items:center;padding:4px 0 10px;font-size:13px;outline-offset:-5px}
+#stops>div {flex:var(--count) 0 0;display:grid;grid-template-columns:repeat(var(--count),1fr);min-width:calc(var(--count)*124px);padding-top:8px}
+#stops>div+div {box-shadow:inset 1px 0 var(--line)}
+#stops small {grid-column:1/-1;justify-self:start;position:sticky;left:12px;text-align:center;
+ width:calc(100% / var(--count));min-width:116px;white-space:nowrap;font:500 13px/20px var(--family-book);color:var(--secondary)}
+#stops i {display:grid;place-items:center}
+#stops i::after {content:"";width:8px;height:8px;rotate:45deg;border:2px solid var(--secondary);background:var(--ground)}
+#stops button:hover {background:var(--tint)}
+#stops [aria-current] {color:var(--accent);font-weight:700}
+#stops [aria-current] i::after {background:var(--accent);border-color:var(--ground);outline:2px solid var(--accent)}
+#vacant {position:absolute;bottom:16px;left:50%;translate:-50%;background:var(--raised);box-shadow:var(--elevation)}
+#map .atlas {background:var(--ground)}
+#compose {width:min(560px,94vw);overflow-wrap:anywhere}
+#compose fieldset {border:none;padding:0;margin:0;min-width:0}
+#compose label {margin:12px 0 0;font-size:14px;min-width:0;flex:1}
+#compose label:has([name=title]) {flex:2}
+#compose :is(input,select) {padding:8px;min-width:0;height:42px}
+#compose .drop {background:var(--ground);border:1px dashed var(--control);padding:12px;border-radius:8px;color:var(--secondary);font-weight:400;display:flow-root}
+.drop strong {display:block;color:var(--text)}
+.drop img {float:right;width:29%;height:80px;object-fit:contain}
+.upload {position:relative;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;margin:6px 6px 6px 0;border:1px solid var(--control);border-radius:8px;color:var(--accent);background:var(--surface)}
+.upload:hover {background:var(--tint)}
+.upload:focus-within {outline:3px solid var(--accent);outline-offset:2px}
+#compose .upload input {position:absolute;inset:0;opacity:0;margin:0;padding:0;height:100%;cursor:pointer}
+#filename {font-size:13px}
+#inherit {margin-top:8px;color:var(--secondary);font-size:14px}
+#compose [role=alert],#compose .danger {color:var(--danger)}
+#compose .danger {margin-left:auto}
+#compose .danger:hover {text-decoration:underline}
+.river svg {width:16px;height:16px;vertical-align:middle;margin-left:6px}
+.river button span {max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.event-detail .destination {margin:8px 0 0;display:flex}
+.event-detail h2 {overflow-wrap:anywhere}
+#clear-upload {font-size:14px;color:var(--accent);margin-top:8px}
+
+.event-detail .primary.destination {width:fit-content;margin-top:16px}
