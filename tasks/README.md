@@ -16,6 +16,7 @@ Each task README contains:
 
 - Phase: N
 - Status: todo | in progress | done
+- Builder: Astra | Sol | Claude (documentation only)
 - Related ADRs: 0001, 0002
 
 ## Goal
@@ -25,6 +26,10 @@ Each task README contains:
 ## Validation
 Commands that must pass before committing (e.g. `make test-web`).
 ```
+
+- Rules shared by every task in a phase live in `tasks/<phase>/README.md`. Link to them instead of copying them.
+- [`AGENTS.md`](../AGENTS.md) says who builds, who reviews and how to write readable documents and code.
+- A problem the owner decides to leave goes in the task under **Known issue**.
 
 Phases (from the project plan):
 
